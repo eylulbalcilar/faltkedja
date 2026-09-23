@@ -132,6 +132,36 @@ describe("NeuroIdentityProvider", () => {
     });
   });
 
+  it("stores a private record, reads it back, and refuses an id the vault cannot return", async () => {
+    const good = fakeNeuron({
+      "Account/Login": { jwt: "token", expires: Math.floor(Date.now() / 1000) + 3600 },
+      "Storage/StoreInVault": { created: 1, updated: 1, vaultId: "v-1" },
+      "Storage/GetFromVault": { vaultId: "v-1", type: "t", Tags: [{ name: "reference", value: "R1" }] },
+    });
+    const provider = new NeuroIdentityProvider({
+      client: new NeuroClient({ ...options, fetchImpl: good.fetchImpl }),
+      keyId: "k",
+      keyPassword: "kpw",
+      accountPassword: "pw",
+    });
+    expect(await provider.storePrivate("t", { reference: "R1" })).toEqual({ id: "v-1" });
+    const store = good.requests.find((r) => r.resource === "Storage/StoreInVault")!;
+    expect(store.body).toEqual({ type: "t", Tags: [{ name: "reference", value: "R1" }] });
+    expect(await provider.loadPrivate("v-1")).toEqual({ id: "v-1", type: "t", tags: { reference: "R1" } });
+
+    const bad = fakeNeuron({
+      "Account/Login": { jwt: "token", expires: Math.floor(Date.now() / 1000) + 3600 },
+      "Storage/StoreInVault": { created: 1, updated: 1, vaultId: "v-2" },
+    });
+    const broken = new NeuroIdentityProvider({
+      client: new NeuroClient({ ...options, fetchImpl: bad.fetchImpl }),
+      keyId: "k",
+      keyPassword: "kpw",
+      accountPassword: "pw",
+    });
+    await expect(broken.storePrivate("t", { reference: "R1" })).rejects.toThrow(/cannot return it/);
+  });
+
   it("surfaces API errors with status and resource", async () => {
     const neuron = fakeNeuron({});
     const client = new NeuroClient({ ...options, fetchImpl: neuron.fetchImpl });

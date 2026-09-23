@@ -14,6 +14,14 @@ Tasks for Verified Messages (ToR 2.1), each returning a `Suggestion` with the la
 
 The flag is a heuristic. Only the on-chain proof decides whether a message is authentic, and every prompt says so.
 
+Tasks for Cash Trail (ToR 2.2), fed only with the public ledger view (never a recipient record):
+
+| Task | Input | Output |
+| --- | --- | --- |
+| `flagCashAnomalies` | one distribution's steps | overall (no_concerns, review, urgent), findings with step indexes, summary |
+| `draftDonorReport` | one distribution's steps | title, report text, figures, caveats |
+| `answerCashQuery` | a question and all distributions | answer, referenced distributions, confidence |
+
 ## Providers
 
 - `AnthropicProvider`: Anthropic Messages API with structured outputs, so the model answers in the task's schema. Default model `claude-opus-5`. The key lives in this package's `.env` and is read server-side only.
@@ -25,7 +33,8 @@ Documented target for SRC: a Swedish sovereign cloud or a self-hosted model behi
 
 - `src/types.ts`: `AiProvider` interface and `AiError`.
 - `src/suggestion.ts`: the `Suggestion` wrapper and the label text.
-- `src/messages.ts`: the three tasks with their prompts and schemas.
+- `src/messages.ts`: the message tasks with their prompts and schemas.
+- `src/cash.ts`: the cash tasks with their prompts and schemas.
 - `src/anthropic.ts`, `src/mock.ts`: the providers.
 - `src/index.ts`: exports and `createAiProvider(env)`.
 - `src/check.ts`: command line check on a sample scam text.

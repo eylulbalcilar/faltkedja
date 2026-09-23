@@ -3,13 +3,39 @@
 // Tasks: flag (fake message check), draft, translate.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { AiError, createAiProvider, draftMessage, flagFakeMessage, translateMessage } from "@faltkedja/ai";
+import {
+  AiError,
+  answerCashQuery,
+  createAiProvider,
+  draftDonorReport,
+  draftMessage,
+  flagCashAnomalies,
+  flagFakeMessage,
+  translateMessage,
+  type CashDistribution,
+} from "@faltkedja/ai";
 
 // The AI service's own .env is the single place for the provider setting and key.
 const AI_ENV = resolve(process.cwd(), "../../packages/ai/.env");
 if (!process.env.AI_PROVIDER && existsSync(AI_ENV)) process.loadEnvFile(AI_ENV);
 
 const provider = createAiProvider();
+const RELAYER_URL = process.env.RELAYER_URL ?? "http://127.0.0.1:4000";
+
+/// Reads one distribution (or all) from the relayer for the cash tasks. The relayer's
+/// public view never contains recipient records, so nothing personal reaches the model.
+async function loadDistribution(id: string): Promise<CashDistribution> {
+  const res = await fetch(`${RELAYER_URL}/cash/distributions/${encodeURIComponent(id)}`, { cache: "no-store" });
+  if (!res.ok) throw new RangeError("unknown distribution");
+  return (await res.json()) as CashDistribution;
+}
+
+async function loadAllDistributions(): Promise<CashDistribution[]> {
+  const res = await fetch(`${RELAYER_URL}/cash/distributions`, { cache: "no-store" });
+  if (!res.ok) throw new RangeError("could not list distributions");
+  const { distributions } = (await res.json()) as { distributions: Array<{ id: string }> };
+  return Promise.all(distributions.slice(0, 20).map((d) => loadDistribution(d.id)));
+}
 
 export async function POST(request: Request, context: { params: Promise<{ task: string }> }): Promise<Response> {
   const { task } = await context.params;
@@ -30,6 +56,14 @@ export async function POST(request: Request, context: { params: Promise<{ task: 
         const languages = Array.isArray(body.languages) ? body.languages.map((l) => asText(l, 16)).slice(0, 5) : [];
         if (!languages.length) return Response.json({ error: "languages is required" }, { status: 400 });
         return Response.json(await translateMessage(provider, { text, languages }));
+      }
+      case "cash-anomalies":
+        return Response.json(await flagCashAnomalies(provider, await loadDistribution(asText(body.id, 66))));
+      case "cash-report":
+        return Response.json(await draftDonorReport(provider, await loadDistribution(asText(body.id, 66))));
+      case "cash-query": {
+        const question = asText(body.question, 500);
+        return Response.json(await answerCashQuery(provider, { question, distributions: await loadAllDistributions() }));
       }
       default:
         return Response.json({ error: "unknown AI task" }, { status: 404 });

@@ -30,6 +30,10 @@ The registry stores the user's address as the actor, not the relayer's, because 
 | POST | `/messages` | Record the official text of a message whose hash is already on-chain |
 | GET | `/messages` | Recorded messages with their on-chain status |
 | GET | `/messages/:hashOrShortCode` | One recorded message with its on-chain status |
+| POST | `/cash/distributions` | Create the off-chain allocation record; returns the id and hash to sign |
+| GET | `/cash/distributions` | Known distributions with ledger state |
+| GET | `/cash/distributions/:idOrReference` | Ledger steps merged with public step detail |
+| POST | `/cash/distributions/:id/steps/prepare` | Prepare a step payload; recipient records go to the identity vault |
 
 The `/verify` endpoints are public and read-only. Anyone can call them without contacting SRC.
 
@@ -56,12 +60,14 @@ The `/verify` endpoints are public and read-only. Anyone can call them without c
 - `src/footprint.ts`: in-memory gas and fee log.
 - `src/messages/hash.ts`: message canonicalisation, hash and short code (same as the web app).
 - `src/messages/index.ts`: JSON-backed index of published message texts by hash and short code.
+- `src/cash/hash.ts`: canonical JSON hashing, distribution ids, salted recipient payloads.
+- `src/cash/index.ts`: JSON-backed index of distributions and step payloads; recipient secrets never leave it.
 - `src/abi.ts`: generated from the compiled contracts, do not edit.
 - `test/`: unit tests and an end-to-end test on a local anvil chain.
 
 ## Commands
 
-Copy `.env.example` to `.env` and set `RELAYER_PRIVATE_KEY`. `.env` is never committed.
+Copy `.env.example` to `.env` and set `RELAYER_PRIVATE_KEY`. `.env` is never committed. The identity provider for recipient records is read from `packages/identity/.env` (`IDENTITY_PROVIDER=mock` or `neuro`).
 
 ```bash
 pnpm sync-abi

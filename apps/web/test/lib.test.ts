@@ -117,3 +117,13 @@ describe("messageHash and verifier input", async () => {
     expect(formatChainTime("1790000000")).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/);
   });
 });
+
+describe("cash helpers", async () => {
+  const { formatAmount, STEP_ENUM } = await import("@/lib/cashApi");
+
+  it("formats minor units with two decimals and maps step types to the contract enum", () => {
+    expect(formatAmount("250050", "SEK")).toBe("2500.50 SEK");
+    expect(formatAmount("5", "EUR")).toBe("0.05 EUR");
+    expect(STEP_ENUM).toEqual({ allocation: 0, financial_service_provider: 1, partner: 2, recipient: 3 });
+  });
+});

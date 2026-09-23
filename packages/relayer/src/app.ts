@@ -1,18 +1,22 @@
 // Assembles the Express app from its parts. Kept separate from index.ts so tests can
 // build an app against a local chain without starting a listener from the command line.
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
+import type { IdentityProvider } from "@faltkedja/identity";
+import { CashIndex } from "./cash/index.js";
 import type { Clients } from "./chain.js";
 import type { Config } from "./config.js";
 import { Footprint } from "./footprint.js";
 import { createRelayer } from "./forwarder.js";
 import { sendJson } from "./json.js";
 import { MessageIndex } from "./messages/index.js";
+import { cashRoutes } from "./routes/cash.js";
 import { footprintRoutes } from "./routes/footprint.js";
 import { messageRoutes } from "./routes/messages.js";
 import { relayRoutes } from "./routes/relay.js";
 import { verifyRoutes } from "./routes/verify.js";
 
-export function createApp(config: Config, clients: Clients): Express {
+/// `identity` is the provider that keeps recipient records off-chain (Neuro vault or the mock).
+export function createApp(config: Config, clients: Clients, identity: IdentityProvider): Express {
   const app = express();
   app.use(express.json({ limit: "64kb" }));
 
@@ -33,6 +37,7 @@ export function createApp(config: Config, clients: Clients): Express {
   app.use("/verify", verifyRoutes(clients.publicClient, config.deployment));
   app.use("/footprint", footprintRoutes(footprint));
   app.use("/messages", messageRoutes(clients.publicClient, config.deployment, new MessageIndex(config.messageIndexFile)));
+  app.use("/cash", cashRoutes(clients.publicClient, config.deployment, new CashIndex(config.cashIndexFile), identity));
 
   /// Last resort: anything a route did not handle becomes a 500 with a short message,
   /// never a stack trace to the client.

@@ -9,7 +9,8 @@ import type { Server } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { encodeFunctionData, keccak256, stringToHex, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { messageRegistryAbi } from "../src/abi.js";
+import { MockIdentityProvider } from "@faltkedja/identity";
+import { cashTrailRegistryAbi, messageRegistryAbi } from "../src/abi.js";
 import { createApp } from "../src/app.js";
 import { createClients } from "../src/chain.js";
 import { loadConfig, type Config } from "../src/config.js";
@@ -75,9 +76,10 @@ beforeAll(async () => {
     DEPLOYMENT_FILE,
     PORT: "0",
     MESSAGE_INDEX_FILE: "",
+    CASH_INDEX_FILE: "",
   });
   clients = createClients(config);
-  const app = createApp(config, clients);
+  const app = createApp(config, clients, new MockIdentityProvider());
   await new Promise<void>((resolveListen) => {
     server = app.listen(0, () => resolveListen());
   });
@@ -94,6 +96,12 @@ afterAll(async () => {
 /// Signs a publish(contentHash) call the way the web app will: EIP-712 over the
 /// forwarder's domain, nonce fetched from the relayer.
 async function signedPublish(signerKey: Hex, contentHash: Hex) {
+  const data = encodeFunctionData({ abi: messageRegistryAbi, functionName: "publish", args: [contentHash] });
+  return signedCall(signerKey, config.deployment.messageRegistry, data);
+}
+
+/// Signs any registry call: EIP-712 over the forwarder's domain, nonce from the relayer.
+async function signedCall(signerKey: Hex, to: Address, data: Hex) {
   const signer = privateKeyToAccount(signerKey);
   const domain = (await (await fetch(`${baseUrl}/relay/domain`)).json()) as {
     name: string;
@@ -102,11 +110,10 @@ async function signedPublish(signerKey: Hex, contentHash: Hex) {
     verifyingContract: Address;
   };
   const { nonce } = (await (await fetch(`${baseUrl}/relay/nonce/${signer.address}`)).json()) as { nonce: string };
-  const data = encodeFunctionData({ abi: messageRegistryAbi, functionName: "publish", args: [contentHash] });
   const deadline = Math.floor(Date.now() / 1000) + 3600;
   const message = {
     from: signer.address,
-    to: config.deployment.messageRegistry,
+    to,
     value: 0n,
     gas: 200_000n,
     nonce: BigInt(nonce),
@@ -209,6 +216,45 @@ describe("relayer against a local chain", () => {
 
     const list = (await (await fetch(`${baseUrl}/messages`)).json()) as { messages: Array<{ hash: string }> };
     expect(list.messages.map((m) => m.hash)).toContain(contentHash);
+  });
+
+  it("runs a cash distribution from allocation to recipient with the recipient record off-chain", async () => {
+    const created = await post("/cash/distributions", { reference: "CVA-2026-001", currency: "sek", notes: "winter cash" });
+    expect(created.status, JSON.stringify(created.body)).toBe(200);
+    const id = created.body.id as Hex;
+    const allocationHash = created.body.allocationHash as Hex;
+    expect(created.body.currency).toBe("SEK");
+
+    // Programme (admin holds every role here) opens the distribution on-chain.
+    const open = encodeFunctionData({ abi: cashTrailRegistryAbi, functionName: "openDistribution", args: [id, allocationHash, 100_000n] });
+    const opened = await post("/relay", await signedCall(ADMIN_KEY, config.deployment.cashTrailRegistry, open));
+    expect(opened.status, JSON.stringify(opened.body)).toBe(200);
+
+    // Recipient step: the record goes to the identity vault, only a salted hash is signed.
+    const prepared = await post(`/cash/distributions/${id}/steps/prepare`, {
+      stepType: "recipient",
+      detail: { batch: "B1" },
+      recipient: { reference: "HH-0042", note: "household of four" },
+    });
+    expect(prepared.status, JSON.stringify(prepared.body)).toBe(200);
+    expect(prepared.body.recipientStored).toBe("mock");
+    expect(JSON.stringify(prepared.body)).not.toContain("HH-0042");
+    const payloadHash = prepared.body.payloadHash as Hex;
+
+    const step = encodeFunctionData({ abi: cashTrailRegistryAbi, functionName: "recordStep", args: [id, 3, payloadHash, 2_500n] });
+    const recorded = await post("/relay", await signedCall(ADMIN_KEY, config.deployment.cashTrailRegistry, step));
+    expect(recorded.status, JSON.stringify(recorded.body)).toBe(200);
+
+    const view = (await (await fetch(`${baseUrl}/cash/distributions/CVA-2026-001`)).json()) as Record<string, unknown>;
+    expect(view.opened).toBe(true);
+    const steps = view.steps as Array<Record<string, unknown>>;
+    expect(steps.map((s) => s.stepType)).toEqual(["allocation", "recipient"]);
+    expect(steps[1].detail).toEqual({ batch: "B1" });
+    expect(JSON.stringify(view)).not.toContain("HH-0042");
+    expect(JSON.stringify(view)).not.toContain("vaultId");
+
+    const missing = await post(`/cash/distributions/${id}/steps/prepare`, { stepType: "recipient", detail: {} });
+    expect(missing.status).toBe(400);
   });
 
   it("validates the body shape", async () => {

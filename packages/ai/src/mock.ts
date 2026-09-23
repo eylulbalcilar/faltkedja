@@ -35,4 +35,20 @@ export const DEFAULT_ANSWERS: Record<string, unknown> = {
     translations: [],
     notes: ["Mock provider: no translation was generated."],
   },
+  "cash-anomalies": {
+    overall: "review",
+    findings: [],
+    summary: "Mock provider: no analysis was made.",
+  },
+  "cash-donor-report": {
+    title: "Mock report",
+    report: "Mock provider: no report was generated.",
+    figures: [],
+    caveats: ["Mock provider."],
+  },
+  "cash-query": {
+    answer: "Mock provider: no answer was generated.",
+    referencedDistributions: [],
+    confidence: "low",
+  },
 };

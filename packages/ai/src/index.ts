@@ -22,6 +22,19 @@ export {
   type Draft,
   type Translations,
 } from "./messages";
+export {
+  flagCashAnomalies,
+  draftDonorReport,
+  answerCashQuery,
+  AnomaliesSchema,
+  DonorReportSchema,
+  QueryAnswerSchema,
+  type Anomalies,
+  type DonorReport,
+  type QueryAnswer,
+  type CashDistribution,
+  type CashStep,
+} from "./cash";
 
 /// Builds the provider named by AI_PROVIDER ("anthropic" or "mock", default mock).
 export function createAiProvider(env: NodeJS.ProcessEnv = process.env): AiProvider {

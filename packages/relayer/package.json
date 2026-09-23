@@ -14,6 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@faltkedja/identity": "workspace:*",
     "express": "^5.1.0",
     "viem": "^2.37.0",
     "zod": "^4.1.0"

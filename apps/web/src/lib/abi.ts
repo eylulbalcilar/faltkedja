@@ -16,3 +16,29 @@ export const messageRegistryAbi = [
     outputs: [],
   },
 ] as const;
+
+export const cashTrailRegistryAbi = [
+  {
+    type: "function",
+    name: "openDistribution",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "distributionId", type: "bytes32" },
+      { name: "allocationHash", type: "bytes32" },
+      { name: "amount", type: "uint256" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "recordStep",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "distributionId", type: "bytes32" },
+      { name: "stepType", type: "uint8" },
+      { name: "payloadHash", type: "bytes32" },
+      { name: "amount", type: "uint256" },
+    ],
+    outputs: [],
+  },
+] as const;

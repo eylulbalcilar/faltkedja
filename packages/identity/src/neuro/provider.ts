@@ -91,11 +91,19 @@ export class NeuroIdentityProvider implements IdentityProvider {
   }
 
   /// Storage/StoreInVault: encrypted storage on the Neuron. Returns the opaque vault id.
+  /// The item is read back at once before the id is returned: the sandbox accepts items
+  /// it then cannot return (observed above roughly 100 characters of tag content), and
+  /// an id that cannot be read must never end up hashed on the ledger.
   async storePrivate(type: string, tags: Record<string, string>): Promise<{ id: string }> {
     const { vaultId } = await this.options.client.call<{ vaultId: string }>("Storage/StoreInVault", {
       type,
       Tags: Object.entries(tags).map(([name, value]) => ({ name, value })),
     });
+    try {
+      await this.options.client.call("Storage/GetFromVault", { vaultId, masked: false });
+    } catch (error) {
+      throw new Error("the vault accepted the record but cannot return it; keep records short", { cause: error });
+    }
     return { id: vaultId };
   }
 

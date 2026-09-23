@@ -48,11 +48,16 @@ Contract set with role management, relayer, web app, public verifier, AI service
 ### Data protection decisions
 
 - 2026-09-23, recipient identity never touches the ledger. The recipient step carries only the hash of a salted off-chain receipt record and the amount. The salt and the record live off-chain, so the hash cannot be reversed to a person even by brute force over a list of names.
+- 2026-09-23, a vault id is only used once the record has been read back. The sandbox vault accepts items it then cannot return; hashing such an id onto the ledger would leave a recipient step with no record behind it. The provider verifies the item and fails the step otherwise, so every recipient hash on the ledger has a readable record behind it.
+- 2026-09-23, the recipient record is written to the identity layer's protected storage (Neuro vault, or the mock) by the relayer, and what is hashed for the ledger is the pair of the returned vault id and a random salt. The relayer keeps that pair in its index but never returns it; public views of a distribution show only step type, amount, time, actor address and public detail such as a batch label. The recipient record itself can only be read back by the account that stored it.
+- 2026-09-23, step detail that is public is limited by shape: at most eight short labelled strings (provider name, transfer reference, partner reference, batch). The forms name the fields, and the recipient form is the only place where anything about a person is entered, marked as off-chain.
+- 2026-09-23, the AI tasks for Cash Trail only ever receive the public view: step types, addresses, amounts, times and public detail. No recipient record reaches the model, and the prompts say recipient identity is never in the data.
 - 2026-09-23, amounts are on-chain, currency is not. An amount in minor units without a currency or a recipient is not personal data; the currency and programme details stay in the off-chain payload.
 
 ### Humanitarian principles decisions
 
 - 2026-09-23, step recording follows the party that holds the money. Programme staff record allocation and the financial service provider step; the partner society records partner and recipient steps. Each party attests only to what it did, so the chain shows independent confirmations rather than one organisation's account.
+- 2026-09-23, the AI anomaly check is a suggestion for a reviewer, never an automatic block. It reports no concerns, review or urgent with the step indexes it refers to; a person decides whether to act. Same for the donor report and question answers: they carry the suggestion label and the reviewer checks them against the ledger, which is one click away on the verifier.
 - 2026-09-23, "visible to authorised parties" is met by design, not by access control on a public ledger. Base Sepolia is public; what is visible is hashes, addresses and amounts. The meaning of a record (which programme, which partner, which recipient) requires the off-chain records that SRC controls.
 
 ## Supply Trail (ToR 2.4)
