@@ -69,3 +69,22 @@ export const supplyTrailRegistryAbi = [
   { type: "function", name: "accept", stateMutability: "nonpayable", inputs: [{ name: "itemId", type: "bytes32" }], outputs: [] },
   { type: "function", name: "cancelHandOver", stateMutability: "nonpayable", inputs: [{ name: "itemId", type: "bytes32" }], outputs: [] },
 ] as const;
+
+export const whiteFlagRegistryAbi = [
+  {
+    type: "function",
+    name: "register",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "notificationId", type: "bytes32" },
+      { name: "entityType", type: "uint8" },
+      { name: "entityId", type: "bytes32" },
+      { name: "protectionHash", type: "bytes32" },
+      { name: "externalRef", type: "bytes32" },
+      { name: "validFrom", type: "uint64" },
+      { name: "validUntil", type: "uint64" },
+    ],
+    outputs: [],
+  },
+  { type: "function", name: "withdraw", stateMutability: "nonpayable", inputs: [{ name: "notificationId", type: "bytes32" }], outputs: [] },
+] as const;

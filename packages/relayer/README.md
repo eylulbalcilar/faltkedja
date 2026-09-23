@@ -39,6 +39,9 @@ The registry stores the user's address as the actor, not the relayer's, because 
 | GET | `/supply/items` | Known items with custody state |
 | GET | `/supply/items/:idOrReference` | Custody history with location labels |
 | GET | `/supply/can-receive/:address` | Whether an address may take custody |
+| POST | `/whiteflag/notifications` | Create the notification record, sign it with the legal identity, return what to sign into register |
+| GET | `/whiteflag/notifications` | Known notifications with current status |
+| GET | `/whiteflag/notifications/:idOrReference?at=` | Record, status now or at a unix time, signature check |
 
 The `/verify` endpoints are public and read-only. Anyone can call them without contacting SRC.
 
@@ -68,6 +71,7 @@ The `/verify` endpoints are public and read-only. Anyone can call them without c
 - `src/cash/hash.ts`: canonical JSON hashing, distribution ids, salted recipient payloads.
 - `src/cash/index.ts`: JSON-backed index of distributions and step payloads; recipient secrets never leave it.
 - `src/supply/index.ts`: JSON-backed index of items, planned routes and location labels.
+- `src/whiteflag/index.ts`: JSON-backed index of protection notifications with their legal identity signatures.
 - `src/abi.ts`: generated from the compiled contracts, do not edit.
 - `test/`: unit tests and an end-to-end test on a local anvil chain.
 

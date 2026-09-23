@@ -45,6 +45,7 @@ export {
   type SupplyItem,
   type SupplyTransfer,
 } from "./supply";
+export { checkWhiteFlagText, WhiteFlagCheckSchema, type WhiteFlagCheck, type NotificationDraft } from "./whiteflag";
 
 /// Builds the provider named by AI_PROVIDER ("anthropic" or "mock", default mock).
 export function createAiProvider(env: NodeJS.ProcessEnv = process.env): AiProvider {

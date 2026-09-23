@@ -61,4 +61,10 @@ export const DEFAULT_ANSWERS: Record<string, unknown> = {
     summary: "Mock provider: no forecast was made.",
     dataGaps: ["Mock provider."],
   },
+  "whiteflag-check": {
+    overall: "revise",
+    issues: [],
+    suggestedText: "",
+    summary: "Mock provider: no check was made.",
+  },
 };

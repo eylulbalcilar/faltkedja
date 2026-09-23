@@ -1,12 +1,13 @@
 // Server-side AI route. The browser never holds the API key: it posts the text here, this
 // handler runs the task through the AI service and returns the labelled suggestion.
 // Tasks: flag, draft, translate (messages); cash-anomalies, cash-report, cash-query;
-// supply-inconsistencies, supply-shortages.
+// supply-inconsistencies, supply-shortages; whiteflag-check.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   AiError,
   answerCashQuery,
+  checkWhiteFlagText,
   createAiProvider,
   draftDonorReport,
   draftMessage,
@@ -86,6 +87,20 @@ export async function POST(request: Request, context: { params: Promise<{ task: 
         return Response.json(await flagSupplyInconsistencies(provider, await loadItem(asText(body.id, 66))));
       case "supply-shortages":
         return Response.json(await forecastShortages(provider, await loadAllItems()));
+      case "whiteflag-check": {
+        const entityType = asText(body.entityType, 16);
+        if (!["site", "team", "convoy"].includes(entityType)) return Response.json({ error: "unknown entity type" }, { status: 400 });
+        return Response.json(
+          await checkWhiteFlagText(provider, {
+            entityType: entityType as "site" | "team" | "convoy",
+            entityLabel: asText(body.entityLabel, 120),
+            document: asText(body.document, 4000),
+            validFrom: typeof body.validFrom === "string" ? body.validFrom : "0",
+            validUntil: typeof body.validUntil === "string" ? body.validUntil : "0",
+            externalRef: typeof body.externalRef === "string" ? body.externalRef.slice(0, 120) : "",
+          }),
+        );
+      }
       default:
         return Response.json({ error: "unknown AI task" }, { status: 404 });
     }

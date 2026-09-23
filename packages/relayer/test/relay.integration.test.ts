@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { encodeFunctionData, keccak256, stringToHex, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { MockIdentityProvider } from "@faltkedja/identity";
-import { cashTrailRegistryAbi, messageRegistryAbi, supplyTrailRegistryAbi, rolesAbi } from "../src/abi.js";
+import { cashTrailRegistryAbi, messageRegistryAbi, supplyTrailRegistryAbi, rolesAbi, whiteFlagRegistryAbi } from "../src/abi.js";
 import { createWalletClient, http } from "viem";
 import { foundry } from "viem/chains";
 import { ROLE_IDS } from "../src/roles.js";
@@ -81,6 +81,7 @@ beforeAll(async () => {
     MESSAGE_INDEX_FILE: "",
     CASH_INDEX_FILE: "",
     SUPPLY_INDEX_FILE: "",
+    WHITEFLAG_INDEX_FILE: "",
   });
   clients = createClients(config);
   const app = createApp(config, clients, new MockIdentityProvider());
@@ -301,6 +302,46 @@ describe("relayer against a local chain", () => {
     transfers = view.transfers as Array<Record<string, unknown>>;
     expect(transfers[0].status).toBe("accepted");
     expect((view.plan as string[])).toEqual(["Warehouse Stockholm", "Distribution point A"]);
+  });
+
+  it("registers a protection notification signed by the legal identity, answers status at a time, and withdraws", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    const created = await post("/whiteflag/notifications", {
+      reference: "WF-2026-001",
+      entityType: "site",
+      entityLabel: "Field hospital north",
+      document: "Field hospital north is a protected medical facility under the emblem from the stated time.",
+      externalRef: "WFP-TEST-1",
+      validFrom: String(now - 60),
+      validUntil: String(now + 3600),
+    });
+    expect(created.status, JSON.stringify(created.body)).toBe(200);
+    expect(created.body.entityTypeEnum).toBe(0);
+    expect((created.body.signature as Record<string, unknown>).provider).toBe("mock");
+    expect((created.body.signatureCheck as Record<string, unknown>).state).toBe("not_verifiable");
+    const id = created.body.id as Hex;
+
+    const register = encodeFunctionData({
+      abi: whiteFlagRegistryAbi,
+      functionName: "register",
+      args: [id, 0, created.body.entityId as Hex, created.body.protectionHash as Hex, created.body.externalRefHash as Hex, BigInt(now - 60), BigInt(now + 3600)],
+    });
+    expect((await post("/relay", await signedCall(ADMIN_KEY, config.deployment.whiteFlagRegistry, register))).status).toBe(200);
+
+    let view = (await (await fetch(`${baseUrl}/whiteflag/notifications/WF-2026-001`)).json()) as Record<string, unknown>;
+    expect(view.status).toBe("active");
+    expect(view.entityTypeOnChain).toBe("site");
+    const before = (await (await fetch(`${baseUrl}/whiteflag/notifications/${id}?at=${now - 120}`)).json()) as Record<string, unknown>;
+    expect(before.status).toBe("not_yet_valid");
+    const after = (await (await fetch(`${baseUrl}/whiteflag/notifications/${id}?at=${now + 7200}`)).json()) as Record<string, unknown>;
+    expect(after.status).toBe("expired");
+
+    const withdraw = encodeFunctionData({ abi: whiteFlagRegistryAbi, functionName: "withdraw", args: [id] });
+    expect((await post("/relay", await signedCall(ADMIN_KEY, config.deployment.whiteFlagRegistry, withdraw))).status).toBe(200);
+    view = (await (await fetch(`${baseUrl}/whiteflag/notifications/${id}`)).json()) as Record<string, unknown>;
+    expect(view.status).toBe("withdrawn");
+    const list = (await (await fetch(`${baseUrl}/whiteflag/notifications`)).json()) as { notifications: Array<{ reference: string }> };
+    expect(list.notifications.map((n) => n.reference)).toContain("WF-2026-001");
   });
 
   it("validates the body shape", async () => {

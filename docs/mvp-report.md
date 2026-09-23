@@ -79,10 +79,13 @@ Contract set with role management, relayer, web app, public verifier, AI service
 ### Data protection decisions
 
 - 2026-09-23, entity ids identify a site, a team or a convoy, never a person. Team notifications must not be built from personal names; the off-chain notification document is hashed and only the hash and an external protocol reference go on-chain.
+- 2026-09-23, the notification text is public by design and must stay free of personal data. It is what a third party reads to know what is protected; the form says so, the AI check flags names of individuals and information that would endanger people, and the programme officer is the one who registers. The entity label is a site, team or convoy name, hashed for the ledger; the label itself is kept in the off-chain index.
 
 ### Humanitarian principles decisions
 
 - 2026-09-23, the registry answers "was this entity under registered protection at time t" from the same record for any t. This supports the ToR need to prove after the fact that a notification was made, without depending on SRC's own systems.
+- 2026-09-23, every notification carries two independent proofs: the ledger record, anchored by a programme role's wallet, and a signature over the notification hash made with SRC's legal identity in the identity layer (Neuro in the prototype). The verifier checks the signature locally with the identity's published public key and shows "verified"; anyone can repeat that check without Neuro or SRC. A party that disputes a notification faces both a public timestamp and an institutional signature.
+- 2026-09-23, the AI text check is advisory and cannot block or approve a registration. It reports ready, revise or do not register with the requirement each issue relates to (identification, period, basis, neutrality, personal data, clarity) and a suggested text the officer may take or ignore. Neutrality is one of the checks: the prompt asks for no statement that takes sides and no operational information about any party.
 - 2026-09-23, this registry is an entry point compatible with the Japanese Red Cross White Flag Protocol, not a reimplementation. The `externalRef` field carries the protocol's identifier so SRC contributes to and tests that work rather than building a parallel one.
 - 2026-09-23, withdrawal keeps the record with the time and the account that withdrew it. Nothing is deleted.
 

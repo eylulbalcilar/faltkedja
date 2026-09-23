@@ -127,3 +127,14 @@ describe("cash helpers", async () => {
     expect(STEP_ENUM).toEqual({ allocation: 0, financial_service_provider: 1, partner: 2, recipient: 3 });
   });
 });
+
+describe("white flag helpers", async () => {
+  const { toUnixSeconds, ENTITY_ENUM } = await import("@/lib/whiteflagApi");
+
+  it("turns a datetime-local value into unix seconds and empty into open-ended", () => {
+    expect(toUnixSeconds("")).toBe("0");
+    expect(toUnixSeconds("2026-09-23T12:00")).toBe(String(Math.floor(new Date("2026-09-23T12:00").getTime() / 1000)));
+    expect(toUnixSeconds("nonsense")).toBe("0");
+    expect(ENTITY_ENUM).toEqual({ site: 0, team: 1, convoy: 2 });
+  });
+});
