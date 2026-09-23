@@ -10,7 +10,7 @@ export type { AiProvider, GenerateRequest, ProviderName } from "./types";
 export { AiError } from "./types";
 export { AnthropicProvider } from "./anthropic";
 export { MockAiProvider, DEFAULT_ANSWERS } from "./mock";
-export { SUGGESTION_LABEL, suggestion, type Suggestion } from "./suggestion";
+export { SUGGESTION_LABEL, suggestion, withoutDashes, type Suggestion } from "./suggestion";
 export {
   flagFakeMessage,
   draftMessage,

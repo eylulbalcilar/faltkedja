@@ -23,6 +23,20 @@ export function suggestion<T>(task: string, provider: { name: string; model: str
     provider: provider.name,
     model: provider.model,
     generatedAt: new Date().toISOString(),
-    content,
+    content: withoutDashes(content),
   };
+}
+
+/// The product never shows em or en dashes (docs/product.md rule 1). Models still produce them
+/// now and then, so every string in a result is rewritten: a spaced dash becomes a comma,
+/// an unspaced one a hyphen.
+export function withoutDashes<T>(value: T): T {
+  if (typeof value === "string") {
+    return value.replace(/\s*[\u2013\u2014]\s*/g, (m) => (/\s/.test(m) ? ", " : "-")) as T;
+  }
+  if (Array.isArray(value)) return value.map(withoutDashes) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withoutDashes(v)])) as T;
+  }
+  return value;
 }

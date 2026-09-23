@@ -11,6 +11,7 @@ const SYSTEM_BASE = [
   "Official messages are short, factual and actionable: what to do, where, when.",
   "Never invent facts, places, times or contact details that are not in the input.",
   "Never include personal data about individuals.",
+  "Do not use em dashes or en dashes; use commas, colons or full stops.",
   "Answer in the JSON shape you are given.",
 ].join(" ");
 

@@ -40,6 +40,16 @@ describe("MockAiProvider and tasks", () => {
     expect(draft.system).toContain("Never include personal data");
   });
 
+  it("strips em and en dashes from every string in a result", async () => {
+    const provider = new MockAiProvider({
+      "flag-fake-message": { verdict: "suspicious", reasons: ["asks for money \u2013 twice"], advice: "Do not pay\u2014verify first. A well\u2013known scam." },
+    });
+    const flag = await flagFakeMessage(provider, "x");
+    expect(flag.content.reasons[0]).toBe("asks for money, twice");
+    expect(flag.content.advice).toBe("Do not pay-verify first. A well-known scam.");
+    expect(JSON.stringify(flag)).not.toMatch(/[\u2013\u2014]/);
+  });
+
   it("rejects a canned answer that does not match the schema", async () => {
     const provider = new MockAiProvider({ "flag-fake-message": { verdict: "maybe" } });
     await expect(flagFakeMessage(provider, "x")).rejects.toBeInstanceOf(AiError);
