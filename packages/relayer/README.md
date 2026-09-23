@@ -1,3 +1,73 @@
 # relayer
 
 Node and Express relayer: verifies signatures and writes to the contracts so users never pay gas.
+
+## How a relayed call works
+
+1. The user signs an EIP-712 `ForwardRequest` in the web app. No transaction, no gas.
+2. The web app posts the signed request to `POST /relay`.
+3. The relayer checks the target is one of the four registries and the deadline is in the future.
+4. It asks the forwarder (free view call) whether signature and nonce are valid.
+5. It simulates the inner call as the user, so a contract revert such as a missing role comes back with its real reason before any gas is spent.
+6. It submits `forwarder.execute` from the relayer wallet and waits for the receipt.
+7. It records gas and fee for the environmental counter.
+
+The registry stores the user's address as the actor, not the relayer's, because the forwarder verified the user's signature on-chain.
+
+## Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Liveness, chain id, relayer wallet, forwarder address |
+| GET | `/relay/domain` | EIP-712 domain to sign against |
+| GET | `/relay/nonce/:address` | Forwarder nonce for the next request |
+| POST | `/relay` | Submit a signed forward request |
+| GET | `/verify/message/:hash` | authentic, revoked or not_found with role and times |
+| GET | `/verify/cash/:id` | Distribution header and steps |
+| GET | `/verify/supply/:id` | Item header and custody history |
+| GET | `/verify/whiteflag/:id?at=` | Protection status now or at a unix time |
+| GET | `/footprint` | Gas and fee totals of relayed transactions |
+
+The `/verify` endpoints are public and read-only. Anyone can call them without contacting SRC.
+
+`POST /relay` body, numbers as decimal strings:
+
+```json
+{
+  "from": "0x...",
+  "to": "0x...",
+  "value": "0",
+  "gas": "200000",
+  "deadline": 1790000000,
+  "data": "0x...",
+  "signature": "0x..."
+}
+```
+
+## Contents
+
+- `src/config.ts`: environment and deployment file.
+- `src/chain.ts`: viem public and wallet clients.
+- `src/forwarder.ts`: the relay flow above, plus the shared EIP-712 types.
+- `src/routes/`: relay, verify, footprint.
+- `src/footprint.ts`: in-memory gas and fee log.
+- `src/abi.ts`: generated from the compiled contracts, do not edit.
+- `test/`: unit tests and an end-to-end test on a local anvil chain.
+
+## Commands
+
+Copy `.env.example` to `.env` and set `RELAYER_PRIVATE_KEY`. `.env` is never committed.
+
+```bash
+pnpm sync-abi
+```
+
+```bash
+pnpm dev
+```
+
+```bash
+pnpm test
+```
+
+`pnpm sync-abi` needs `forge` on the path and regenerates `src/abi.ts` after any contract change. `pnpm test` needs `anvil` and `forge` for the end-to-end test.

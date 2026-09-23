@@ -1,0 +1,197 @@
+// End-to-end test against a local anvil chain: deploy the contracts with the Foundry
+// script, start the relayer, sign a forward request as a communicator and relay it, then
+// read it back through the public verifier. Uses anvil's published test keys only.
+import { spawn, execFileSync, type ChildProcess } from "node:child_process";
+import { existsSync, rmSync } from "node:fs";
+import { resolve } from "node:path";
+import type { AddressInfo } from "node:net";
+import type { Server } from "node:http";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { encodeFunctionData, keccak256, stringToHex, type Address, type Hex } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { messageRegistryAbi } from "../src/abi.js";
+import { createApp } from "../src/app.js";
+import { createClients } from "../src/chain.js";
+import { loadConfig, type Config } from "../src/config.js";
+import { FORWARD_REQUEST_TYPES } from "../src/forwarder.js";
+
+const CONTRACTS_DIR = resolve(import.meta.dirname, "../../contracts");
+const DEPLOYMENT_FILE = resolve(CONTRACTS_DIR, "deployments/local-31337.json");
+const ANVIL_PORT = 8546;
+const RPC_URL = `http://127.0.0.1:${ANVIL_PORT}`;
+
+// Anvil's default, publicly known test accounts. Never used outside a local chain.
+const RELAYER_KEY = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
+const ADMIN_KEY = "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d";
+const STRANGER_KEY = "0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a";
+
+let anvil: ChildProcess;
+let server: Server;
+let baseUrl: string;
+let config: Config;
+let clients: ReturnType<typeof createClients>;
+
+async function waitForRpc(): Promise<void> {
+  for (let i = 0; i < 100; i++) {
+    try {
+      const res = await fetch(RPC_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }),
+      });
+      if (res.ok) return;
+    } catch {
+      // not up yet
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error("anvil did not start");
+}
+
+beforeAll(async () => {
+  anvil = spawn("anvil", ["--port", String(ANVIL_PORT), "--silent"], { stdio: "ignore" });
+  await waitForRpc();
+
+  // Admin is anvil account 1 and, because the role addresses are empty, also holds
+  // every module role. The deployer (account 0) hands admin over and steps down.
+  execFileSync("forge", ["script", "script/Deploy.s.sol", "--rpc-url", RPC_URL, "--broadcast"], {
+    cwd: CONTRACTS_DIR,
+    env: {
+      ...process.env,
+      DEPLOYER_PRIVATE_KEY: RELAYER_KEY,
+      ADMIN_ADDRESS: privateKeyToAccount(ADMIN_KEY).address,
+      COMMUNICATOR_ADDRESS: "",
+      LOGISTICS_ADDRESS: "",
+      PROGRAMME_ADDRESS: "",
+      PARTNER_SOCIETY_ADDRESS: "",
+    },
+    stdio: "ignore",
+  });
+
+  config = loadConfig({
+    RPC_URL,
+    CHAIN_ID: "31337",
+    RELAYER_PRIVATE_KEY: RELAYER_KEY,
+    DEPLOYMENT_FILE,
+    PORT: "0",
+  });
+  clients = createClients(config);
+  const app = createApp(config, clients);
+  await new Promise<void>((resolveListen) => {
+    server = app.listen(0, () => resolveListen());
+  });
+  baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+});
+
+afterAll(async () => {
+  await new Promise<void>((r) => server?.close(() => r()));
+  anvil?.kill();
+  if (existsSync(DEPLOYMENT_FILE)) rmSync(DEPLOYMENT_FILE);
+  rmSync(resolve(CONTRACTS_DIR, "broadcast/Deploy.s.sol/31337"), { recursive: true, force: true });
+});
+
+/// Signs a publish(contentHash) call the way the web app will: EIP-712 over the
+/// forwarder's domain, nonce fetched from the relayer.
+async function signedPublish(signerKey: Hex, contentHash: Hex) {
+  const signer = privateKeyToAccount(signerKey);
+  const domain = (await (await fetch(`${baseUrl}/relay/domain`)).json()) as {
+    name: string;
+    version: string;
+    chainId: number;
+    verifyingContract: Address;
+  };
+  const { nonce } = (await (await fetch(`${baseUrl}/relay/nonce/${signer.address}`)).json()) as { nonce: string };
+  const data = encodeFunctionData({ abi: messageRegistryAbi, functionName: "publish", args: [contentHash] });
+  const deadline = Math.floor(Date.now() / 1000) + 3600;
+  const message = {
+    from: signer.address,
+    to: config.deployment.messageRegistry,
+    value: 0n,
+    gas: 200_000n,
+    nonce: BigInt(nonce),
+    deadline,
+    data,
+  };
+  const signature = await signer.signTypedData({
+    domain,
+    types: FORWARD_REQUEST_TYPES,
+    primaryType: "ForwardRequest",
+    message,
+  });
+  return {
+    from: message.from,
+    to: message.to,
+    value: "0",
+    gas: "200000",
+    deadline,
+    data,
+    signature,
+  };
+}
+
+async function post(path: string, body: unknown) {
+  const res = await fetch(`${baseUrl}${path}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+}
+
+describe("relayer against a local chain", () => {
+  const contentHash = keccak256(stringToHex("Evacuate to the school on Storgatan."));
+
+  it("reports health with the relayer wallet", async () => {
+    const body = (await (await fetch(`${baseUrl}/health`)).json()) as Record<string, unknown>;
+    expect(body.ok).toBe(true);
+    expect(body.chainId).toBe(31337);
+    expect(body.relayer).toBe(privateKeyToAccount(RELAYER_KEY).address);
+  });
+
+  it("returns not_found before anything is published", async () => {
+    const body = (await (await fetch(`${baseUrl}/verify/message/${contentHash}`)).json()) as Record<string, unknown>;
+    expect(body.status).toBe("not_found");
+  });
+
+  it("relays a communicator's publish and the verifier sees the signer, not the relayer", async () => {
+    const admin = privateKeyToAccount(ADMIN_KEY);
+    const { status, body } = await post("/relay", await signedPublish(ADMIN_KEY, contentHash));
+    expect(status, JSON.stringify(body)).toBe(200);
+    expect(body.module).toBe("messages");
+    expect(typeof body.txHash).toBe("string");
+
+    const verified = (await (await fetch(`${baseUrl}/verify/message/${contentHash}`)).json()) as Record<string, unknown>;
+    expect(verified.status).toBe("authentic");
+    expect(verified.role).toBe("communicator");
+    expect(verified.signer).toBe(admin.address);
+
+    const footprint = (await (await fetch(`${baseUrl}/footprint`)).json()) as { totals: { count: number } };
+    expect(footprint.totals.count).toBe(1);
+  });
+
+  it("rejects a signer without the communicator role with the contract's reason", async () => {
+    const other = keccak256(stringToHex("another message"));
+    const { status, body } = await post("/relay", await signedPublish(STRANGER_KEY, other));
+    expect(status).toBe(400);
+    expect(String(body.error)).toContain("Unauthorized");
+  });
+
+  it("rejects a request whose target is not a registry", async () => {
+    const request = await signedPublish(ADMIN_KEY, keccak256(stringToHex("x")));
+    const { status, body } = await post("/relay", { ...request, to: config.deployment.roles });
+    expect(status).toBe(400);
+    expect(String(body.error)).toContain("not a Faltkedja registry");
+  });
+
+  it("rejects a tampered signature", async () => {
+    const request = await signedPublish(ADMIN_KEY, keccak256(stringToHex("y")));
+    const { status, body } = await post("/relay", { ...request, from: privateKeyToAccount(STRANGER_KEY).address });
+    expect(status).toBe(400);
+    expect(String(body.error)).toContain("forwarder");
+  });
+
+  it("validates the body shape", async () => {
+    const { status } = await post("/relay", { from: "nope" });
+    expect(status).toBe(400);
+  });
+});

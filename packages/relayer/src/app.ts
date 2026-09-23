@@ -1,0 +1,43 @@
+// Assembles the Express app from its parts. Kept separate from index.ts so tests can
+// build an app against a local chain without starting a listener from the command line.
+import express, { type Express, type NextFunction, type Request, type Response } from "express";
+import type { Clients } from "./chain.js";
+import type { Config } from "./config.js";
+import { Footprint } from "./footprint.js";
+import { createRelayer } from "./forwarder.js";
+import { sendJson } from "./json.js";
+import { footprintRoutes } from "./routes/footprint.js";
+import { relayRoutes } from "./routes/relay.js";
+import { verifyRoutes } from "./routes/verify.js";
+
+export function createApp(config: Config, clients: Clients): Express {
+  const app = express();
+  app.use(express.json({ limit: "64kb" }));
+
+  const footprint = new Footprint();
+  const relayer = createRelayer(clients, config.deployment, footprint);
+
+  /// GET /health: liveness plus which chain and relayer wallet this instance uses.
+  app.get("/health", (_req, res) => {
+    sendJson(res, 200, {
+      ok: true,
+      chainId: config.chainId,
+      relayer: clients.account.address,
+      forwarder: config.deployment.forwarder,
+    });
+  });
+
+  app.use("/relay", relayRoutes(relayer));
+  app.use("/verify", verifyRoutes(clients.publicClient, config.deployment));
+  app.use("/footprint", footprintRoutes(footprint));
+
+  /// Last resort: anything a route did not handle becomes a 500 with a short message,
+  /// never a stack trace to the client.
+  app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    const message = error instanceof Error ? error.message : "unknown error";
+    console.error("unhandled error:", message);
+    sendJson(res, 500, { error: "internal error" });
+  });
+
+  return app;
+}

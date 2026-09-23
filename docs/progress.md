@@ -12,10 +12,12 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-23, step 2c: deploy. `script/Deploy.s.sol` deploys forwarder, roles and four registries, grants roles from `.env`, hands admin over and writes `deployments/<network>.json`. Dry run on local anvil, then Base Sepolia: six contracts deployed and source-verified on Basescan, addresses in `packages/contracts/deployments/base-sepolia.json` and the contracts README. Deployment footprint: 10 transactions, 4,279,315 gas, about 0.00003 ETH at the time. All five roles currently held by the admin address until real role holders are named.
 
+- 2026-09-23, step 3: relayer. `packages/relayer` (Node, Express 5, TypeScript, viem, zod). `POST /relay` takes an EIP-712 signed forward request, checks target and deadline, asks the forwarder to verify signature and nonce, simulates the inner call as the user so contract errors come back readable, submits through the forwarder with the relayer wallet and records gas and fee. `GET /relay/domain` and `/relay/nonce/:address` for clients. Public read endpoints `GET /verify/message|cash|supply|whiteflag/:id`. `GET /footprint` for the environmental counter. `pnpm sync-abi` regenerates the ABI file from the compiled contracts. 15 tests: 8 unit, 7 end-to-end on a local anvil chain (deploy, relay a communicator publish, verifier shows the signer, unauthorised signer rejected with the contract's reason, wrong target and tampered signature rejected). Read endpoints checked against the live Base Sepolia deployment.
+
 ## Next
 
-- Step 3: relayer. Signature verification, on-chain writes through the forwarder, endpoints per module.
 - Step 3b: identity layer. Provider interface, local mock, Neuro implementation against the sandbox.
+- Step 4: web app shell. Auth by role, module tabs, shared components.
 
 ## Open questions
 
