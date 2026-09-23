@@ -27,7 +27,7 @@ export function suggestion<T>(task: string, provider: { name: string; model: str
   };
 }
 
-/// The product never shows em or en dashes (docs/product.md rule 1). Models still produce them
+/// The product never shows em or en dashes (a repository convention). Models still produce them
 /// now and then, so every string in a result is rewritten: a spaced dash becomes a comma,
 /// an unspaced one a hyphen.
 export function withoutDashes<T>(value: T): T {

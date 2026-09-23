@@ -5,8 +5,8 @@ import { resolve } from "node:path";
 // is set to the monorepo root to allow that import.
 const config: NextConfig = {
   reactStrictMode: true,
-  // Next 16 otherwise writes tooling guidance files into the app folder on `next dev`.
-  // This repo keeps only its own documentation (see docs/product.md rule 2).
+  // Next 16 otherwise writes extra guidance files into the app folder on `next dev`.
+  // This repo keeps only its own documentation.
   agentRules: false,
   // The AI service is a TypeScript workspace package without a build step.
   transpilePackages: ["@faltkedja/ai"],

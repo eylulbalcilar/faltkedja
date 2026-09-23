@@ -12,8 +12,8 @@ Source of truth for scope, problems and wording: [docs/tor.md](docs/tor.md). Des
 
 ```
 faltkedja/
-  docs/product.md             working rules for this repo
   README.md
+  docs/product.md       product definition, conventions, order of work
   docs/tor.md           Terms of Reference, source of truth
   docs/progress.md      done, next, open questions
   docs/mvp-report.md    decisions, criteria, beyond the ToR

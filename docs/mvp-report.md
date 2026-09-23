@@ -22,7 +22,7 @@ Contract set with role management, relayer, web app, public verifier, AI service
 ### Humanitarian principles decisions
 
 - 2026-09-23, signatures made with a legal identity are verifiable by third parties without Neuro or SRC. The identity record publishes an Ed448 public key; the identity package verifies a signature locally with it. Confirmed on the sandbox on 2026-09-23: a signature returned by `Legal/SignData` verified locally as a plain Ed448 signature over the data bytes. This keeps the White Flag and Verified Messages proofs independent of any single intermediary, which is the ToR's requirement for 2.3.
-- 2026-09-23, every on-chain write in the web app goes through one confirm dialog that lists what will be recorded and which role signs. Every AI output is shown with a label saying it is a suggestion and that nothing is written until a person confirms. These are the two product-level guarantees behind docs/product.md rule 7.
+- 2026-09-23, every on-chain write in the web app goes through one confirm dialog that lists what will be recorded and which role signs. Every AI output is shown with a label saying it is a suggestion and that nothing is written until a person confirms. These are the two product-level guarantees behind the convention that nothing is written on-chain without human confirmation.
 - 2026-09-23, the public verifier endpoints need no login and no contact with SRC. Anyone, including a newsroom or a party to a conflict, can check a record with a read-only call. Independence of verification from SRC is what makes the proof useful to third parties.
 - 2026-09-23, the relayer only pays for calls to the four registries. It refuses any other target so SRC's gas wallet cannot be used for transactions outside the platform's purpose.
 - 2026-09-23, the relayer is not a trusted party. Because the forwarder checks signatures on-chain, SRC (or whoever runs the relayer) cannot write a record in a communicator's name without that communicator's signature. Independence of each role's record from the operator of the infrastructure is a precondition for the public verifier to be trusted by third parties.
@@ -131,7 +131,7 @@ Contract set with role management, relayer, web app, public verifier, AI service
 
 ## Beyond the ToR
 
-Product Owner decisions that go beyond the ToR scope. Copied from `docs/product.md`.
+Product Owner decisions that go beyond the ToR scope, as listed in `docs/product.md`.
 
 * Four modules built, where the ToR scopes Phase 1 as one MVP (2.1) plus a written assessment or lightweight prototype of the second-ranked problem.
 * Pro Bono Board: the ToR lists pro bono programme coordination as out of scope and only defines the assignment structure (context, expected outcome, skills required, effort, deadline). Professional pool, matching, onboarding status and impact counter are additions.
