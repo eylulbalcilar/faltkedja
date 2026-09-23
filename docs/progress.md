@@ -10,9 +10,12 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-23, step 2b: one registry per module. `MessageRegistry` (publish, revoke, verify returns authentic / revoked / not found with role and time), `CashTrailRegistry` (open distribution plus allocation, FSP, partner and recipient steps as append-only events, role per step), `SupplyTrailRegistry` (register item, two-step hand over and accept, cancel, custody history), `WhiteFlagRegistry` (register with validity period and external protocol reference, withdraw, status at a given time). 46 tests passing across all suites. Data protection and humanitarian principles decisions per module written to the MVP report.
 
+- 2026-09-23, step 2c: deploy. `script/Deploy.s.sol` deploys forwarder, roles and four registries, grants roles from `.env`, hands admin over and writes `deployments/<network>.json`. Dry run on local anvil, then Base Sepolia: six contracts deployed and source-verified on Basescan, addresses in `packages/contracts/deployments/base-sepolia.json` and the contracts README. Deployment footprint: 10 transactions, 4,279,315 gas, about 0.00003 ETH at the time. All five roles currently held by the admin address until real role holders are named.
+
 ## Next
 
-- Step 2c: deploy script and Base Sepolia deploy.
+- Step 3: relayer. Signature verification, on-chain writes through the forwarder, endpoints per module.
+- Step 3b: identity layer. Provider interface, local mock, Neuro implementation against the sandbox.
 
 ## Open questions
 
