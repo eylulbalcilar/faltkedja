@@ -26,3 +26,4 @@ packages/contracts/broadcast/**/dry-run/
 # Logs
 *.log
 packages/contracts/broadcast/*/31337/
+*.tsbuildinfo

@@ -16,9 +16,11 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-23, step 3b: identity layer. `packages/identity` with the `IdentityProvider` interface (whoAmI, getIdentity, signData, storePrivate, loadPrivate), `MockIdentityProvider` (in memory) and `NeuroIdentityProvider` (Agent API: login with HMAC-SHA256 signed request and JWT, GetIdentities, GetIdentity, SignData with key and request signatures, GetPublicKey, StoreInVault, GetFromVault). `verifyIdentitySignature` checks Ed25519 and Ed448 signatures locally with the public key from the identity record. `pnpm check` command against the configured provider. 13 tests: HMAC test vector from the Neuro docs, mock behaviour, Neuro requests and signatures against a fake Neuron, local verification. Verified against the sandbox end to end: login, one approved identity valid to 2028-09-16 with an Ed448 public key, signing key algorithm ed448 (urn:nf:iot:e2e:1.0), a test string signed with `Legal/SignData`, and the returned signature verified locally with the identity's public key. Neuro documentation and OpenAPI reviewed; the provider uses only the endpoints listed in docs/product.md.
 
+- 2026-09-23, step 4: web app shell. `apps/web` (Next.js 16 App Router, React 19, TypeScript, Tailwind v4, viem). Header with prototype wallet (create or import a browser key, log out), roles read live from the FaltkedjaRoles contract. One tab per module with ToR reference, write roles and a placeholder until its build step, plus the public verifier page. Shared components: RoleBadge, RequireRole, ConfirmDialog (the one gate for on-chain writes), TxStatus (with gas), HashDisplay (with low-bandwidth short code), SuggestionLabel (for every AI output), ModulePage. `/api/relayer` proxy so the relayer stays server-side. Browser signing of EIP-712 forward requests verified in tests against the forwarder domain. 9 tests, production build passes, 12 routes.
+
 ## Next
 
-- Step 4: web app shell. Auth by role, module tabs, shared components.
+- Step 5: Verified Messages end to end. Compose, sign, publish, revoke in the messages tab; public verifier by hash or short code; AI fake message flag, draft and multilingual suggestions through `packages/ai`.
 
 ## Open questions
 

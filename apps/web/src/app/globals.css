@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Design tokens. One accent, neutral surfaces, readable at low bandwidth (no images). */
+@theme {
+  --color-accent: #b91c1c;
+  --color-accent-soft: #fee2e2;
+  --color-ink: #111827;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-surface: #ffffff;
+  --color-canvas: #f9fafb;
+  --color-ok: #166534;
+  --color-ok-soft: #dcfce7;
+  --color-warn: #92400e;
+  --color-warn-soft: #fef3c7;
+  --color-bad: #991b1b;
+  --color-bad-soft: #fee2e2;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+}
