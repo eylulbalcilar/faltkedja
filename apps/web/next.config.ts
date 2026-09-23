@@ -8,6 +8,8 @@ const config: NextConfig = {
   // Next 16 otherwise writes tooling guidance files into the app folder on `next dev`.
   // This repo keeps only its own documentation (see docs/product.md rule 2).
   agentRules: false,
+  // The AI service is a TypeScript workspace package without a build step.
+  transpilePackages: ["@faltkedja/ai"],
   turbopack: {
     root: resolve(import.meta.dirname, "../.."),
   },

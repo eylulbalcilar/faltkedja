@@ -93,3 +93,27 @@ describe("signCall", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("messageHash and verifier input", async () => {
+  const { messageHash, canonicalMessage } = await import("@/lib/messageHash");
+  const { classifyVerifyInput, formatChainTime } = await import("@/lib/verifyInput");
+
+  it("matches the vector shared with the relayer", () => {
+    const text = "  Evacuate to the school on Storgatan.\r\nWater at the church.  ";
+    expect(canonicalMessage(text)).toBe("Evacuate to the school on Storgatan.\nWater at the church.");
+    expect(messageHash(text)).toBe("0x16a5f154319ef63408c0046fbee3506f08d4646ae231dbc5fa43b6d199817fdf");
+  });
+
+  it("tells a hash, a short code and text apart", () => {
+    const hash = "0x" + "ab".repeat(32);
+    expect(classifyVerifyInput(hash)).toEqual({ kind: "hash", hash });
+    expect(classifyVerifyInput(" k7q2 m9xa ")).toEqual({ kind: "code", code: "K7Q2-M9XA" });
+    expect(classifyVerifyInput("Water at the church.")).toMatchObject({ kind: "text", hash: messageHash("Water at the church.") });
+    expect(classifyVerifyInput("   ")).toBeNull();
+  });
+
+  it("formats chain times and treats zero as empty", () => {
+    expect(formatChainTime("0")).toBe("");
+    expect(formatChainTime("1790000000")).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/);
+  });
+});

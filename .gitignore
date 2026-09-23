@@ -27,3 +27,4 @@ packages/contracts/broadcast/**/dry-run/
 *.log
 packages/contracts/broadcast/*/31337/
 *.tsbuildinfo
+packages/relayer/data/

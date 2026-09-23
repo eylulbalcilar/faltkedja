@@ -74,6 +74,7 @@ beforeAll(async () => {
     RELAYER_PRIVATE_KEY: RELAYER_KEY,
     DEPLOYMENT_FILE,
     PORT: "0",
+    MESSAGE_INDEX_FILE: "",
   });
   clients = createClients(config);
   const app = createApp(config, clients);
@@ -188,6 +189,26 @@ describe("relayer against a local chain", () => {
     const { status, body } = await post("/relay", { ...request, from: privateKeyToAccount(STRANGER_KEY).address });
     expect(status).toBe(400);
     expect(String(body.error)).toContain("forwarder");
+  });
+
+  it("records the official text once the hash is on-chain, and finds it by short code", async () => {
+    const text = "Evacuate to the school on Storgatan.";
+    const rejected = await post("/messages", { text: "never published", language: "en" });
+    expect(rejected.status).toBe(409);
+
+    const recorded = await post("/messages", { text, language: "en" });
+    expect(recorded.status, JSON.stringify(recorded.body)).toBe(200);
+    expect(recorded.body.hash).toBe(contentHash);
+    expect(recorded.body.status).toBe("authentic");
+    const code = String(recorded.body.shortCode);
+    expect(code).toMatch(/^[0-9A-Z]{4}-[0-9A-Z]{4}$/);
+
+    const byCode = (await (await fetch(`${baseUrl}/messages/${code.toLowerCase()}`)).json()) as Record<string, unknown>;
+    expect(byCode.text).toBe(text);
+    expect(byCode.status).toBe("authentic");
+
+    const list = (await (await fetch(`${baseUrl}/messages`)).json()) as { messages: Array<{ hash: string }> };
+    expect(list.messages.map((m) => m.hash)).toContain(contentHash);
   });
 
   it("validates the body shape", async () => {

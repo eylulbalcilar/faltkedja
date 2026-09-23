@@ -23,6 +23,8 @@ export type Config = {
   chainId: number;
   relayerKey: Hex;
   deployment: Deployment;
+  /// Where the message index is persisted. Null keeps it in memory.
+  messageIndexFile: string | null;
 };
 
 /// Builds the config from an environment map. Throws with a clear message when a
@@ -45,6 +47,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     chainId,
     relayerKey,
     deployment,
+    messageIndexFile: env.MESSAGE_INDEX_FILE === "" ? null : resolve(env.MESSAGE_INDEX_FILE ?? "data/messages.json"),
   };
 }
 

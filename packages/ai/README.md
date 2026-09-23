@@ -1,3 +1,47 @@
 # ai
 
 AI service with a swappable provider interface. Prototype uses the Anthropic API; every output is a suggestion.
+
+## What it does
+
+Tasks for Verified Messages (ToR 2.1), each returning a `Suggestion` with the label, the provider and the model:
+
+| Task | Input | Output |
+| --- | --- | --- |
+| `flagFakeMessage` | a text that claims to come from the Red Cross | verdict (consistent, suspicious, unclear), reasons, advice |
+| `draftMessage` | a brief and a language | one draft and notes on what to confirm |
+| `translateMessage` | a message and target languages | translations and notes |
+
+The flag is a heuristic. Only the on-chain proof decides whether a message is authentic, and every prompt says so.
+
+## Providers
+
+- `AnthropicProvider`: Anthropic Messages API with structured outputs, so the model answers in the task's schema. Default model `claude-opus-5`. The key lives in this package's `.env` and is read server-side only.
+- `MockAiProvider`: canned answers validated against the schemas. Default when no provider is configured, and used by tests.
+
+Documented target for SRC: a Swedish sovereign cloud or a self-hosted model behind the same `AiProvider` interface, in line with SRC's AI strategy. Swapping means one new class, no change in the modules.
+
+## Contents
+
+- `src/types.ts`: `AiProvider` interface and `AiError`.
+- `src/suggestion.ts`: the `Suggestion` wrapper and the label text.
+- `src/messages.ts`: the three tasks with their prompts and schemas.
+- `src/anthropic.ts`, `src/mock.ts`: the providers.
+- `src/index.ts`: exports and `createAiProvider(env)`.
+- `src/check.ts`: command line check on a sample scam text.
+
+## Commands
+
+Copy `.env.example` to `.env`, set `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. `.env` is never committed.
+
+```bash
+pnpm check
+```
+
+```bash
+AI_PROVIDER=anthropic pnpm check
+```
+
+```bash
+pnpm test
+```

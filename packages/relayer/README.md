@@ -27,6 +27,9 @@ The registry stores the user's address as the actor, not the relayer's, because 
 | GET | `/verify/supply/:id` | Item header and custody history |
 | GET | `/verify/whiteflag/:id?at=` | Protection status now or at a unix time |
 | GET | `/footprint` | Gas and fee totals of relayed transactions |
+| POST | `/messages` | Record the official text of a message whose hash is already on-chain |
+| GET | `/messages` | Recorded messages with their on-chain status |
+| GET | `/messages/:hashOrShortCode` | One recorded message with its on-chain status |
 
 The `/verify` endpoints are public and read-only. Anyone can call them without contacting SRC.
 
@@ -51,6 +54,8 @@ The `/verify` endpoints are public and read-only. Anyone can call them without c
 - `src/forwarder.ts`: the relay flow above, plus the shared EIP-712 types.
 - `src/routes/`: relay, verify, footprint.
 - `src/footprint.ts`: in-memory gas and fee log.
+- `src/messages/hash.ts`: message canonicalisation, hash and short code (same as the web app).
+- `src/messages/index.ts`: JSON-backed index of published message texts by hash and short code.
 - `src/abi.ts`: generated from the compiled contracts, do not edit.
 - `test/`: unit tests and an end-to-end test on a local anvil chain.
 

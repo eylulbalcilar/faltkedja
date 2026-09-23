@@ -6,7 +6,9 @@ import type { Config } from "./config.js";
 import { Footprint } from "./footprint.js";
 import { createRelayer } from "./forwarder.js";
 import { sendJson } from "./json.js";
+import { MessageIndex } from "./messages/index.js";
 import { footprintRoutes } from "./routes/footprint.js";
+import { messageRoutes } from "./routes/messages.js";
 import { relayRoutes } from "./routes/relay.js";
 import { verifyRoutes } from "./routes/verify.js";
 
@@ -30,6 +32,7 @@ export function createApp(config: Config, clients: Clients): Express {
   app.use("/relay", relayRoutes(relayer));
   app.use("/verify", verifyRoutes(clients.publicClient, config.deployment));
   app.use("/footprint", footprintRoutes(footprint));
+  app.use("/messages", messageRoutes(clients.publicClient, config.deployment, new MessageIndex(config.messageIndexFile)));
 
   /// Last resort: anything a route did not handle becomes a 500 with a short message,
   /// never a stack trace to the client.

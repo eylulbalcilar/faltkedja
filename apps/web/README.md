@@ -11,7 +11,7 @@ Next.js web app: role-based auth, one tab per module, public verifier, admin das
 
 ## Contents
 
-- `src/app/`: layout, home, one page per module, the public verifier, and the relayer proxy route.
+- `src/app/`: layout, home, one page per module, the public verifier, the relayer proxy route and the AI route (`/api/ai/:task`, key stays server-side).
 - `src/lib/deployment.ts`: contract addresses imported from `packages/contracts/deployments/base-sepolia.json`.
 - `src/lib/roles.ts`: role ids, labels, on-chain role reading.
 - `src/lib/wallet.ts`: browser key storage and forward request signing.
@@ -19,7 +19,10 @@ Next.js web app: role-based auth, one tab per module, public verifier, admin das
 - `src/lib/session.tsx`: React context with the active key and its roles.
 - `src/lib/modules.ts`: the module tabs, ToR references and write roles.
 - `src/lib/shortcode.ts`: low-bandwidth short code for a hash.
-- `src/components/`: Nav, WalletPanel, RoleBadge, RequireRole, ConfirmDialog, TxStatus, HashDisplay, SuggestionLabel, ModulePage.
+- `src/lib/messageHash.ts`: canonical text to hash, same as the relayer.
+- `src/lib/messagesApi.ts`: clients for the message index, the verifier and the AI route.
+- `src/lib/verifyInput.ts`: tells hash, short code and text apart on the verifier.
+- `src/components/`: Nav, WalletPanel, RoleBadge, RequireRole, ConfirmDialog, TxStatus, HashDisplay, SuggestionLabel, ModulePage, MessagesTab, VerifierForm.
 
 ## Commands
 

@@ -32,10 +32,15 @@ Contract set with role management, relayer, web app, public verifier, AI service
 ### Data protection decisions
 
 - 2026-09-23, only the keccak256 hash of a message goes on-chain. The message text, its language, its channel and the communicator's name stay off-chain. A reader recomputes the hash from the text they received and looks it up; the ledger confirms or denies, it never reveals content.
+- 2026-09-23, the official text is kept in an off-chain index, and only after its hash is on-chain. The relayer accepts a text for the index only when the registry already reports the hash as published, so nobody can attach a text to a hash SRC never signed. Official crisis messages are public by nature; the index holds no personal data and no reader input.
+- 2026-09-23, the public verifier hashes the pasted text in the browser and looks up only the hash. What a reader pastes is never sent to or stored by SRC. The optional AI scam check does send the text to the AI provider, which is why it is a separate button the reader presses on purpose.
+- 2026-09-23, AI prompts forbid personal data. The draft and translation prompts instruct the model never to include personal data about individuals and never to invent facts, and every result is a labelled suggestion the communicator edits before publishing.
 
 ### Humanitarian principles decisions
 
 - 2026-09-23, revocation keeps the record. A revoked message stays on the ledger with its revocation time, so the history of what SRC said and withdrew stays auditable. Nothing is deleted.
+- 2026-09-23, the AI fake message flag never decides authenticity. It reports "consistent", "suspicious" or "unclear" with reasons, and its advice always points to the on-chain proof as the only test. A reader is never told a message is authentic by a model.
+- 2026-09-23, each translation is published as its own message with its own proof. A translation is a new text and gets a new hash; the communicator checks it before it is anchored, so no unchecked machine translation carries SRC's proof.
 - 2026-09-23, any communicator may revoke, not only the original signer. During a crisis the signer may be unreachable, and a spoofed message must be revocable at once.
 
 ## Cash Trail (ToR 2.2)
@@ -140,7 +145,7 @@ Each MVP is evaluated against the criteria in ToR section 5. Scores and evidence
 
 ## AI hosting
 
-Prototype: the AI service calls the Anthropic API through a provider interface, so the provider can be swapped without touching the modules.
+Prototype: the AI service (`packages/ai`) calls the Anthropic API through a provider interface, so the provider can be swapped without touching the modules. Built 2026-09-23: `AiProvider` interface, Anthropic implementation with structured outputs (model `claude-opus-5`), a mock for tests and for running without a key. The API key stays in the AI package's `.env` on the server; the browser calls this platform's own route, never the vendor.
 
 Target: a Swedish sovereign cloud or a self-hosted model, in line with SRC's AI strategy (ToR 8.1 and section 9, tools and environment). The decision on Nibo, sovereign cloud or self-hosted is pending at SRC.
 

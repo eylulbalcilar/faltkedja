@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@faltkedja/ai": "workspace:*",
     "next": "^16.3.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
