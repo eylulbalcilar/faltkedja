@@ -1,0 +1,11 @@
+{
+  "name": "faltkedja",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SRC blockchain prototype platform. Phase 1 of the Blockchain Exploration and Validation Stream at the Swedish Red Cross.",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {}
+}
