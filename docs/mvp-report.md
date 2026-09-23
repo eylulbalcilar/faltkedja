@@ -10,11 +10,12 @@ Contract set with role management, relayer, web app, public verifier, AI service
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-23, roles on-chain are wallet addresses only. The roles contract stores which address holds which role (admin, communicator, logistics, programme, partner society). Names, emails and any link between an address and a person stay off-chain.
+- 2026-09-23, meta transactions carry the signer's address on-chain. The relayer pays gas, but the forwarder verifies the user's signature and the registry records the signing address, not the relayer. This is needed so a record proves which authorised role acted. It means an SRC staff address is visible on a public ledger; the address is pseudonymous and the mapping to a person is kept off-chain.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-23, the relayer is not a trusted party. Because the forwarder checks signatures on-chain, SRC (or whoever runs the relayer) cannot write a record in a communicator's name without that communicator's signature. Independence of each role's record from the operator of the infrastructure is a precondition for the public verifier to be trusted by third parties.
 
 ## Verified Messages (ToR 2.1)
 
