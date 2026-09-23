@@ -21,41 +21,46 @@ Contract set with role management, relayer, web app, public verifier, AI service
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-23, only the keccak256 hash of a message goes on-chain. The message text, its language, its channel and the communicator's name stay off-chain. A reader recomputes the hash from the text they received and looks it up; the ledger confirms or denies, it never reveals content.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-23, revocation keeps the record. A revoked message stays on the ledger with its revocation time, so the history of what SRC said and withdrew stays auditable. Nothing is deleted.
+- 2026-09-23, any communicator may revoke, not only the original signer. During a crisis the signer may be unreachable, and a spoofed message must be revocable at once.
 
 ## Cash Trail (ToR 2.2)
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-23, recipient identity never touches the ledger. The recipient step carries only the hash of a salted off-chain receipt record and the amount. The salt and the record live off-chain, so the hash cannot be reversed to a person even by brute force over a list of names.
+- 2026-09-23, amounts are on-chain, currency is not. An amount in minor units without a currency or a recipient is not personal data; the currency and programme details stay in the off-chain payload.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-23, step recording follows the party that holds the money. Programme staff record allocation and the financial service provider step; the partner society records partner and recipient steps. Each party attests only to what it did, so the chain shows independent confirmations rather than one organisation's account.
+- 2026-09-23, "visible to authorised parties" is met by design, not by access control on a public ledger. Base Sepolia is public; what is visible is hashes, addresses and amounts. The meaning of a record (which programme, which partner, which recipient) requires the off-chain records that SRC controls.
 
 ## Supply Trail (ToR 2.4)
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-23, locations on-chain are warehouses and distribution points, stored as hashes of a location record. No coordinates of an individual, no home address of a recipient. Item descriptions are hashes of the off-chain batch record.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-23, custody transfers take two steps, hand over and accept. Neither party can move custody alone, so the record reflects agreement between SRC logistics and the partner society. A cancelled hand over stays visible as cancelled; the record is append-only.
 
 ## White Flag Register (ToR 2.3)
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-23, entity ids identify a site, a team or a convoy, never a person. Team notifications must not be built from personal names; the off-chain notification document is hashed and only the hash and an external protocol reference go on-chain.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-23, the registry answers "was this entity under registered protection at time t" from the same record for any t. This supports the ToR need to prove after the fact that a notification was made, without depending on SRC's own systems.
+- 2026-09-23, this registry is an entry point compatible with the Japanese Red Cross White Flag Protocol, not a reimplementation. The `externalRef` field carries the protocol's identifier so SRC contributes to and tests that work rather than building a parallel one.
+- 2026-09-23, withdrawal keeps the record with the time and the account that withdrew it. Nothing is deleted.
 
 ## Problem Portfolio
 
