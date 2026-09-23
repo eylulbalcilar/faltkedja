@@ -35,6 +35,16 @@ export {
   type CashDistribution,
   type CashStep,
 } from "./cash";
+export {
+  flagSupplyInconsistencies,
+  forecastShortages,
+  SupplyInconsistenciesSchema,
+  ShortageForecastSchema,
+  type SupplyInconsistencies,
+  type ShortageForecast,
+  type SupplyItem,
+  type SupplyTransfer,
+} from "./supply";
 
 /// Builds the provider named by AI_PROVIDER ("anthropic" or "mock", default mock).
 export function createAiProvider(env: NodeJS.ProcessEnv = process.env): AiProvider {

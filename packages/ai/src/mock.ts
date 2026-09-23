@@ -51,4 +51,14 @@ export const DEFAULT_ANSWERS: Record<string, unknown> = {
     referencedDistributions: [],
     confidence: "low",
   },
+  "supply-inconsistencies": {
+    overall: "review",
+    findings: [],
+    summary: "Mock provider: no comparison was made.",
+  },
+  "supply-shortages": {
+    forecasts: [],
+    summary: "Mock provider: no forecast was made.",
+    dataGaps: ["Mock provider."],
+  },
 };

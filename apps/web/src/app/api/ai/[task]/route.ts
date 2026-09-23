@@ -1,6 +1,7 @@
 // Server-side AI route. The browser never holds the API key: it posts the text here, this
 // handler runs the task through the AI service and returns the labelled suggestion.
-// Tasks: flag (fake message check), draft, translate.
+// Tasks: flag, draft, translate (messages); cash-anomalies, cash-report, cash-query;
+// supply-inconsistencies, supply-shortages.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -11,8 +12,11 @@ import {
   draftMessage,
   flagCashAnomalies,
   flagFakeMessage,
+  flagSupplyInconsistencies,
+  forecastShortages,
   translateMessage,
   type CashDistribution,
+  type SupplyItem,
 } from "@faltkedja/ai";
 
 // The AI service's own .env is the single place for the provider setting and key.
@@ -35,6 +39,19 @@ async function loadAllDistributions(): Promise<CashDistribution[]> {
   if (!res.ok) throw new RangeError("could not list distributions");
   const { distributions } = (await res.json()) as { distributions: Array<{ id: string }> };
   return Promise.all(distributions.slice(0, 20).map((d) => loadDistribution(d.id)));
+}
+
+async function loadItem(id: string): Promise<SupplyItem> {
+  const res = await fetch(`${RELAYER_URL}/supply/items/${encodeURIComponent(id)}`, { cache: "no-store" });
+  if (!res.ok) throw new RangeError("unknown item");
+  return (await res.json()) as SupplyItem;
+}
+
+async function loadAllItems(): Promise<SupplyItem[]> {
+  const res = await fetch(`${RELAYER_URL}/supply/items`, { cache: "no-store" });
+  if (!res.ok) throw new RangeError("could not list items");
+  const { items } = (await res.json()) as { items: Array<{ id: string }> };
+  return Promise.all(items.slice(0, 20).map((i) => loadItem(i.id)));
 }
 
 export async function POST(request: Request, context: { params: Promise<{ task: string }> }): Promise<Response> {
@@ -65,6 +82,10 @@ export async function POST(request: Request, context: { params: Promise<{ task: 
         const question = asText(body.question, 500);
         return Response.json(await answerCashQuery(provider, { question, distributions: await loadAllDistributions() }));
       }
+      case "supply-inconsistencies":
+        return Response.json(await flagSupplyInconsistencies(provider, await loadItem(asText(body.id, 66))));
+      case "supply-shortages":
+        return Response.json(await forecastShortages(provider, await loadAllItems()));
       default:
         return Response.json({ error: "unknown AI task" }, { status: 404 });
     }

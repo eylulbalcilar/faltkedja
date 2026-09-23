@@ -23,7 +23,8 @@ Next.js web app: role-based auth, one tab per module, public verifier, admin das
 - `src/lib/messagesApi.ts`: clients for the message index, the verifier and the AI route.
 - `src/lib/verifyInput.ts`: tells hash, short code and text apart on the verifier.
 - `src/lib/cashApi.ts`: clients for the cash endpoints and cash AI tasks, amount formatting, step enums.
-- `src/components/`: Nav, WalletPanel, RoleBadge, RequireRole, ConfirmDialog, TxStatus, HashDisplay, SuggestionLabel, ModulePage, MessagesTab, VerifierForm, CashTrailTab, CashLookup.
+- `src/lib/supplyApi.ts`: clients for the supply endpoints and supply AI tasks.
+- `src/components/`: Nav, WalletPanel, RoleBadge, RequireRole, ConfirmDialog, TxStatus, HashDisplay, SuggestionLabel, ModulePage, MessagesTab, VerifierForm, CashTrailTab, CashLookup, SupplyTrailTab, SupplyLookup.
 
 ## Commands
 

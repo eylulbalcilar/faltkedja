@@ -27,6 +27,8 @@ export type Config = {
   messageIndexFile: string | null;
   /// Where the cash index is persisted. Null keeps it in memory.
   cashIndexFile: string | null;
+  /// Where the supply index is persisted. Null keeps it in memory.
+  supplyIndexFile: string | null;
 };
 
 /// Builds the config from an environment map. Throws with a clear message when a
@@ -51,6 +53,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     deployment,
     messageIndexFile: env.MESSAGE_INDEX_FILE === "" ? null : resolve(env.MESSAGE_INDEX_FILE ?? "data/messages.json"),
     cashIndexFile: env.CASH_INDEX_FILE === "" ? null : resolve(env.CASH_INDEX_FILE ?? "data/cash.json"),
+    supplyIndexFile: env.SUPPLY_INDEX_FILE === "" ? null : resolve(env.SUPPLY_INDEX_FILE ?? "data/supply.json"),
   };
 }
 

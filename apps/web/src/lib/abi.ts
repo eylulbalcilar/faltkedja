@@ -42,3 +42,30 @@ export const cashTrailRegistryAbi = [
     outputs: [],
   },
 ] as const;
+
+export const supplyTrailRegistryAbi = [
+  {
+    type: "function",
+    name: "registerItem",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "itemId", type: "bytes32" },
+      { name: "descriptionHash", type: "bytes32" },
+      { name: "quantity", type: "uint256" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "handOver",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "itemId", type: "bytes32" },
+      { name: "to", type: "address" },
+      { name: "locationHash", type: "bytes32" },
+    ],
+    outputs: [],
+  },
+  { type: "function", name: "accept", stateMutability: "nonpayable", inputs: [{ name: "itemId", type: "bytes32" }], outputs: [] },
+  { type: "function", name: "cancelHandOver", stateMutability: "nonpayable", inputs: [{ name: "itemId", type: "bytes32" }], outputs: [] },
+] as const;

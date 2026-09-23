@@ -2,7 +2,7 @@
 // and this handler forwards it to RELAYER_URL. Only the relayer's known top-level paths
 // are allowed, so the proxy cannot be used to reach anything else on the network.
 const RELAYER_URL = process.env.RELAYER_URL ?? "http://127.0.0.1:4000";
-const ALLOWED = new Set(["health", "relay", "verify", "footprint", "messages", "cash"]);
+const ALLOWED = new Set(["health", "relay", "verify", "footprint", "messages", "cash", "supply"]);
 
 async function forward(request: Request, context: { params: Promise<{ path: string[] }> }): Promise<Response> {
   const { path } = await context.params;

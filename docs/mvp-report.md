@@ -65,9 +65,13 @@ Contract set with role management, relayer, web app, public verifier, AI service
 ### Data protection decisions
 
 - 2026-09-23, locations on-chain are warehouses and distribution points, stored as hashes of a location record. No coordinates of an individual, no home address of a recipient. Item descriptions are hashes of the off-chain batch record.
+- 2026-09-23, the relayer's supply index holds only item records (reference, description, quantity), the planned route as location labels, and the label behind each location hash. Location labels are site names such as "Warehouse Stockholm" or "Distribution point A", chosen by logistics staff; the forms say so and nothing about a person is entered anywhere in this module.
+- 2026-09-23, the AI tasks for Supply Trail receive items, quantities, planned routes, locations and custody transfers with actor addresses. The shortage forecast is explicitly an estimate from ledger movements only and lists the data it lacks (stock counts, demand), so nobody reads it as a stock system.
 
 ### Humanitarian principles decisions
 
+- 2026-09-23, a receiver is checked for a role before a hand over is signed. The contract enforces that the receiver holds the logistics or partner society role; the web app checks the same before the confirm dialog so that a wrong address fails early and no gas is spent.
+- 2026-09-23, the planned route is not on the ledger. The plan is the programme's intention and may change; only what actually happened is anchored. The AI comparison of plan and actual is a suggestion for the logistics team, never a judgement recorded anywhere.
 - 2026-09-23, custody transfers take two steps, hand over and accept. Neither party can move custody alone, so the record reflects agreement between SRC logistics and the partner society. A cancelled hand over stays visible as cancelled; the record is append-only.
 
 ## White Flag Register (ToR 2.3)

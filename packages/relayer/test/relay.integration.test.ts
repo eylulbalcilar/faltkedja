@@ -10,7 +10,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { encodeFunctionData, keccak256, stringToHex, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { MockIdentityProvider } from "@faltkedja/identity";
-import { cashTrailRegistryAbi, messageRegistryAbi } from "../src/abi.js";
+import { cashTrailRegistryAbi, messageRegistryAbi, supplyTrailRegistryAbi, rolesAbi } from "../src/abi.js";
+import { createWalletClient, http } from "viem";
+import { foundry } from "viem/chains";
+import { ROLE_IDS } from "../src/roles.js";
 import { createApp } from "../src/app.js";
 import { createClients } from "../src/chain.js";
 import { loadConfig, type Config } from "../src/config.js";
@@ -77,6 +80,7 @@ beforeAll(async () => {
     PORT: "0",
     MESSAGE_INDEX_FILE: "",
     CASH_INDEX_FILE: "",
+    SUPPLY_INDEX_FILE: "",
   });
   clients = createClients(config);
   const app = createApp(config, clients, new MockIdentityProvider());
@@ -255,6 +259,48 @@ describe("relayer against a local chain", () => {
 
     const missing = await post(`/cash/distributions/${id}/steps/prepare`, { stepType: "recipient", detail: {} });
     expect(missing.status).toBe(400);
+  });
+
+  it("tracks supply custody in two steps between two parties, with locations as labels", async () => {
+    // Give the second party (anvil account 2) the partner society role, straight from the admin.
+    const admin = privateKeyToAccount(ADMIN_KEY);
+    const partner = privateKeyToAccount(STRANGER_KEY);
+    const adminWallet = createWalletClient({ account: admin, chain: foundry, transport: http(RPC_URL) });
+    const grant = await adminWallet.writeContract({
+      address: config.deployment.roles,
+      abi: rolesAbi,
+      functionName: "grantRole",
+      args: [ROLE_IDS.partnerSociety, partner.address],
+    });
+    await clients.publicClient.waitForTransactionReceipt({ hash: grant });
+
+    const created = await post("/supply/items", { reference: "KIT-2026-0001", description: "hygiene kit batch", quantity: "200", plan: ["Warehouse Stockholm", "Distribution point A"] });
+    expect(created.status, JSON.stringify(created.body)).toBe(200);
+    const id = created.body.id as Hex;
+    const register = encodeFunctionData({ abi: supplyTrailRegistryAbi, functionName: "registerItem", args: [id, created.body.descriptionHash as Hex, 200n] });
+    expect((await post("/relay", await signedCall(ADMIN_KEY, config.deployment.supplyTrailRegistry, register))).status).toBe(200);
+
+    const canReceive = (await (await fetch(`${baseUrl}/supply/can-receive/${partner.address}`)).json()) as Record<string, unknown>;
+    expect(canReceive.canReceive).toBe(true);
+
+    const location = await post("/supply/locations", { label: "Warehouse Stockholm" });
+    const handOver = encodeFunctionData({ abi: supplyTrailRegistryAbi, functionName: "handOver", args: [id, partner.address, location.body.hash as Hex] });
+    expect((await post("/relay", await signedCall(ADMIN_KEY, config.deployment.supplyTrailRegistry, handOver))).status).toBe(200);
+
+    let view = (await (await fetch(`${baseUrl}/supply/items/KIT-2026-0001`)).json()) as Record<string, unknown>;
+    expect(view.pendingCustodian).toBe(partner.address);
+    let transfers = view.transfers as Array<Record<string, unknown>>;
+    expect(transfers[0].status).toBe("pending");
+    expect(transfers[0].location).toBe("Warehouse Stockholm");
+
+    const accept = encodeFunctionData({ abi: supplyTrailRegistryAbi, functionName: "accept", args: [id] });
+    expect((await post("/relay", await signedCall(STRANGER_KEY, config.deployment.supplyTrailRegistry, accept))).status).toBe(200);
+
+    view = (await (await fetch(`${baseUrl}/supply/items/${id}`)).json()) as Record<string, unknown>;
+    expect(view.custodian).toBe(partner.address);
+    transfers = view.transfers as Array<Record<string, unknown>>;
+    expect(transfers[0].status).toBe("accepted");
+    expect((view.plan as string[])).toEqual(["Warehouse Stockholm", "Distribution point A"]);
   });
 
   it("validates the body shape", async () => {

@@ -34,6 +34,11 @@ The registry stores the user's address as the actor, not the relayer's, because 
 | GET | `/cash/distributions` | Known distributions with ledger state |
 | GET | `/cash/distributions/:idOrReference` | Ledger steps merged with public step detail |
 | POST | `/cash/distributions/:id/steps/prepare` | Prepare a step payload; recipient records go to the identity vault |
+| POST | `/supply/items` | Create the off-chain item record; returns the id and hash to sign |
+| POST | `/supply/locations` | Register a location label; returns its hash for a hand over |
+| GET | `/supply/items` | Known items with custody state |
+| GET | `/supply/items/:idOrReference` | Custody history with location labels |
+| GET | `/supply/can-receive/:address` | Whether an address may take custody |
 
 The `/verify` endpoints are public and read-only. Anyone can call them without contacting SRC.
 
@@ -62,6 +67,7 @@ The `/verify` endpoints are public and read-only. Anyone can call them without c
 - `src/messages/index.ts`: JSON-backed index of published message texts by hash and short code.
 - `src/cash/hash.ts`: canonical JSON hashing, distribution ids, salted recipient payloads.
 - `src/cash/index.ts`: JSON-backed index of distributions and step payloads; recipient secrets never leave it.
+- `src/supply/index.ts`: JSON-backed index of items, planned routes and location labels.
 - `src/abi.ts`: generated from the compiled contracts, do not edit.
 - `test/`: unit tests and an end-to-end test on a local anvil chain.
 

@@ -9,10 +9,12 @@ import { Footprint } from "./footprint.js";
 import { createRelayer } from "./forwarder.js";
 import { sendJson } from "./json.js";
 import { MessageIndex } from "./messages/index.js";
+import { SupplyIndex } from "./supply/index.js";
 import { cashRoutes } from "./routes/cash.js";
 import { footprintRoutes } from "./routes/footprint.js";
 import { messageRoutes } from "./routes/messages.js";
 import { relayRoutes } from "./routes/relay.js";
+import { supplyRoutes } from "./routes/supply.js";
 import { verifyRoutes } from "./routes/verify.js";
 
 /// `identity` is the provider that keeps recipient records off-chain (Neuro vault or the mock).
@@ -38,6 +40,7 @@ export function createApp(config: Config, clients: Clients, identity: IdentityPr
   app.use("/footprint", footprintRoutes(footprint));
   app.use("/messages", messageRoutes(clients.publicClient, config.deployment, new MessageIndex(config.messageIndexFile)));
   app.use("/cash", cashRoutes(clients.publicClient, config.deployment, new CashIndex(config.cashIndexFile), identity));
+  app.use("/supply", supplyRoutes(clients.publicClient, config.deployment, new SupplyIndex(config.supplyIndexFile)));
 
   /// Last resort: anything a route did not handle becomes a 500 with a short message,
   /// never a stack trace to the client.
