@@ -57,8 +57,8 @@ export default function HomePage() {
         <div>
           <span className="section-label">About</span>
           <p className="t-statement mt-6 text-ink">
-            One platform. Four everyday problems: fake messages, cash that is hard to reconcile, supplies that change hands
-            many times, sites that need protection. Every decision on data protection written down as it is made.
+            Got a message in the Red Cross name? Want to know whether the cash reached the family it was meant for, or
+            where a shipment is right now? Each of those has an answer you can check yourself, in seconds.
           </p>
         </div>
         <ol className="space-y-6">
