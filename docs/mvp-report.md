@@ -169,7 +169,18 @@ Product Owner decisions that go beyond the ToR scope, as listed in `docs/product
 
 ## Seven criteria
 
-Each MVP is evaluated against the criteria in ToR section 5. What follows is the evidence at the end of the build (2026-09-24), per criterion, with what was measured, what was demonstrated and what is still missing. Scores are set by the Product Owner on the Portfolio tab and shown on the admin dashboard; P-2.1 carries a preliminary AI suggested score, reviewed but not yet confirmed with the problem owner.
+Each MVP is evaluated against the criteria in ToR section 5. What follows is the evidence at the end of the build (2026-09-24), per criterion, with what was measured, what was demonstrated and what is still missing. Scores are set by the Product Owner on the Portfolio tab and shown on the admin dashboard. On 2026-09-24 the Product Owner had the AI suggestion applied to every entry as a preliminary score, each saved with a signed write; the go or no-go stays pending on all six until the problem owners are named and the written comparison exists.
+
+| Entry | Fit | Tech | Conv | Env | Data | Hum | Ops | Average | Reading |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P-2.1 Verified crisis communication | 4 | 4 | 2 | 4 | 4 | 4 | 2 | 3.4 | Built and demonstrated; comparison and owner missing |
+| P-2.2 Cash and voucher assistance | 4 | 4 | 2 | 4 | 4 | 3 | 2 | 3.3 | Built and demonstrated; no real provider or partner in the loop |
+| P-2.3 Protection of sites and personnel | 3 | 4 | 2 | 4 | 2 | 2 | 2 | 2.7 | Built; public notification texts and neutrality need the problem owner's review |
+| P-2.4 Supply distribution | 4 | 4 | 2 | 4 | 4 | 3 | 2 | 3.3 | Built and demonstrated with two parties; field test missing |
+| P-2.5 Enclave use cases | 2 | 2 | 1 | 3 | 2 | 2 | 2 | 2.0 | Placeholder: intake entry, proposals not yet listed |
+| P-2.6 Joint SRC and UNICEF plan | 2 | 3 | 1 | 2 | 2 | 3 | 2 | 2.1 | Placeholder: outside this platform, candidates unconfirmed |
+
+The four built entries are scored on evidence in this repository; P-2.5 and P-2.6 are conservative placeholders the model itself labelled as such, kept so the matrix is complete and the gaps are visible.
 
 | Criterion | Measured or demonstrated | Still missing |
 | --- | --- | --- |

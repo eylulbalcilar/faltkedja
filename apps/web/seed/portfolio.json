@@ -13,13 +13,13 @@
       "FIRSTBLOCK-ATHON mentors"
     ],
     "scores": {
-      "problemFit": null,
-      "technicalFeasibility": null,
-      "conventionalComparison": null,
-      "environmentalFootprint": null,
-      "dataProtection": null,
-      "humanitarianPrinciples": null,
-      "operationalReadiness": null
+      "problemFit": 4,
+      "technicalFeasibility": 4,
+      "conventionalComparison": 2,
+      "environmentalFootprint": 4,
+      "dataProtection": 4,
+      "humanitarianPrinciples": 4,
+      "operationalReadiness": 2
     },
     "goNoGo": "pending",
     "notes": "Built and demonstrated on the test network. Test with the crisis communication group pending.",
@@ -37,13 +37,13 @@
     "status": "testing",
     "supportNetwork": [],
     "scores": {
-      "problemFit": null,
-      "technicalFeasibility": null,
-      "conventionalComparison": null,
-      "environmentalFootprint": null,
-      "dataProtection": null,
-      "humanitarianPrinciples": null,
-      "operationalReadiness": null
+      "problemFit": 4,
+      "technicalFeasibility": 4,
+      "conventionalComparison": 2,
+      "environmentalFootprint": 4,
+      "dataProtection": 4,
+      "humanitarianPrinciples": 3,
+      "operationalReadiness": 2
     },
     "goNoGo": "pending",
     "notes": "Built and demonstrated on the test network with recipient records in the identity vault. Reconciliation time comparison and the Neuro comparison track pending.",
@@ -61,13 +61,13 @@
     "status": "testing",
     "supportNetwork": [],
     "scores": {
-      "problemFit": null,
-      "technicalFeasibility": null,
-      "conventionalComparison": null,
-      "environmentalFootprint": null,
-      "dataProtection": null,
-      "humanitarianPrinciples": null,
-      "operationalReadiness": null
+      "problemFit": 3,
+      "technicalFeasibility": 4,
+      "conventionalComparison": 2,
+      "environmentalFootprint": 4,
+      "dataProtection": 2,
+      "humanitarianPrinciples": 2,
+      "operationalReadiness": 2
     },
     "goNoGo": "pending",
     "notes": "Built as an entry point compatible with the protocol, with legal identity signatures. Alignment with the Japanese Red Cross design pending.",
@@ -85,13 +85,13 @@
     "status": "testing",
     "supportNetwork": [],
     "scores": {
-      "problemFit": null,
-      "technicalFeasibility": null,
-      "conventionalComparison": null,
-      "environmentalFootprint": null,
-      "dataProtection": null,
-      "humanitarianPrinciples": null,
-      "operationalReadiness": null
+      "problemFit": 4,
+      "technicalFeasibility": 4,
+      "conventionalComparison": 2,
+      "environmentalFootprint": 4,
+      "dataProtection": 4,
+      "humanitarianPrinciples": 3,
+      "operationalReadiness": 2
     },
     "goNoGo": "pending",
     "notes": "Built and demonstrated with two parties on the test network. Field staff usability test pending.",
@@ -111,13 +111,13 @@
       "Enclave"
     ],
     "scores": {
-      "problemFit": null,
-      "technicalFeasibility": null,
-      "conventionalComparison": null,
-      "environmentalFootprint": null,
-      "dataProtection": null,
-      "humanitarianPrinciples": null,
-      "operationalReadiness": null
+      "problemFit": 2,
+      "technicalFeasibility": 2,
+      "conventionalComparison": 1,
+      "environmentalFootprint": 3,
+      "dataProtection": 2,
+      "humanitarianPrinciples": 2,
+      "operationalReadiness": 2
     },
     "goNoGo": "pending",
     "notes": "Use cases not yet collected. Similar-entry lookup is meant to show overlaps with 2.1 to 2.4.",
@@ -135,13 +135,13 @@
     "status": "assessed",
     "supportNetwork": [],
     "scores": {
-      "problemFit": null,
-      "technicalFeasibility": null,
-      "conventionalComparison": null,
-      "environmentalFootprint": null,
-      "dataProtection": null,
-      "humanitarianPrinciples": null,
-      "operationalReadiness": null
+      "problemFit": 2,
+      "technicalFeasibility": 3,
+      "conventionalComparison": 1,
+      "environmentalFootprint": 2,
+      "dataProtection": 2,
+      "humanitarianPrinciples": 3,
+      "operationalReadiness": 2
     },
     "goNoGo": "pending",
     "notes": "Tracked for completeness; the joint work is outside this platform.",
