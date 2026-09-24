@@ -82,6 +82,7 @@ beforeAll(async () => {
     CASH_INDEX_FILE: "",
     SUPPLY_INDEX_FILE: "",
     WHITEFLAG_INDEX_FILE: "",
+    FOOTPRINT_FILE: "",
   });
   clients = createClients(config);
   const app = createApp(config, clients, new MockIdentityProvider());

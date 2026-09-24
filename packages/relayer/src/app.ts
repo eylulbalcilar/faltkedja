@@ -16,6 +16,7 @@ import { footprintRoutes } from "./routes/footprint.js";
 import { messageRoutes } from "./routes/messages.js";
 import { relayRoutes } from "./routes/relay.js";
 import { supplyRoutes } from "./routes/supply.js";
+import { statusRoutes } from "./routes/status.js";
 import { verifyRoutes } from "./routes/verify.js";
 import { whiteFlagRoutes } from "./routes/whiteflag.js";
 
@@ -24,7 +25,7 @@ export function createApp(config: Config, clients: Clients, identity: IdentityPr
   const app = express();
   app.use(express.json({ limit: "64kb" }));
 
-  const footprint = new Footprint();
+  const footprint = new Footprint(config.footprintFile);
   const relayer = createRelayer(clients, config.deployment, footprint);
 
   /// GET /health: liveness plus which chain and relayer wallet this instance uses.
@@ -40,6 +41,7 @@ export function createApp(config: Config, clients: Clients, identity: IdentityPr
   app.use("/relay", relayRoutes(relayer));
   app.use("/verify", verifyRoutes(clients.publicClient, config.deployment));
   app.use("/footprint", footprintRoutes(footprint));
+  app.use("/status", statusRoutes(config, clients, identity));
   app.use("/messages", messageRoutes(clients.publicClient, config.deployment, new MessageIndex(config.messageIndexFile)));
   app.use("/cash", cashRoutes(clients.publicClient, config.deployment, new CashIndex(config.cashIndexFile), identity));
   app.use("/supply", supplyRoutes(clients.publicClient, config.deployment, new SupplyIndex(config.supplyIndexFile)));

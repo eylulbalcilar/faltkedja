@@ -69,6 +69,7 @@ export {
   type NormalisedAssignment,
 } from "./probono";
 export { draftWeeklyUpdate, draftMonthlySummary, ReportDraftSchema, type ReportDraft, type DashboardData } from "./reporting";
+export { answerFromDocuments, DocAnswerSchema, type DocAnswer, type SourcePassage } from "./ask";
 
 /// Builds the provider named by AI_PROVIDER ("anthropic" or "mock", default mock).
 export function createAiProvider(env: NodeJS.ProcessEnv = process.env): AiProvider {

@@ -78,4 +78,5 @@ export const DEFAULT_ANSWERS: Record<string, unknown> = {
   "probono-normalise": { title: "", context: "", expectedOutcome: "", skillsRequired: [], estimatedHours: null, deadline: "", questionsForSubmitter: ["Mock provider: no normalisation was made."] },
   "report-weekly": { title: "Mock weekly update", markdown: "Mock provider: no draft was generated.", openQuestions: [], decisionsNeeded: [] },
   "report-monthly": { title: "Mock monthly summary", markdown: "Mock provider: no draft was generated.", openQuestions: [], decisionsNeeded: [] },
+  "ask-docs": { answer: "Mock provider: no answer was generated.", citations: [], coverage: "not_in_sources" },
 };

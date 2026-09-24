@@ -63,6 +63,6 @@ describe("footprint", () => {
     const footprint = new Footprint();
     footprint.record({ txHash: "0x01", module: "messages", gasUsed: 100n, effectiveGasPrice: 2n });
     footprint.record({ txHash: "0x02", module: "cashTrail", gasUsed: 50n, effectiveGasPrice: 4n });
-    expect(footprint.totals()).toEqual({ count: 2, totalGasUsed: 150n, totalFeeWei: 400n });
+    expect(footprint.totals()).toEqual({ count: 2, totalGasUsed: 150n, totalFeeWei: 400n, totalL1GasUsed: 0n, totalL1FeeWei: 0n });
   });
 });

@@ -8,6 +8,8 @@ import { isAddress, isHex, type Address, type Hex } from "viem";
 /// Addresses of one deployed contract set, as written to deployments/<network>.json.
 export type Deployment = {
   chainId: number;
+  /// Block the contracts were deployed in, where chain scans start. Optional; 0 when absent.
+  deploymentBlock?: number;
   admin: Address;
   forwarder: Address;
   roles: Address;
@@ -31,6 +33,8 @@ export type Config = {
   supplyIndexFile: string | null;
   /// Where the white flag index is persisted. Null keeps it in memory.
   whiteFlagIndexFile: string | null;
+  /// Where the footprint (gas per transaction) is persisted. Null keeps it in memory.
+  footprintFile: string | null;
 };
 
 /// Builds the config from an environment map. Throws with a clear message when a
@@ -57,6 +61,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     cashIndexFile: env.CASH_INDEX_FILE === "" ? null : resolve(env.CASH_INDEX_FILE ?? "data/cash.json"),
     supplyIndexFile: env.SUPPLY_INDEX_FILE === "" ? null : resolve(env.SUPPLY_INDEX_FILE ?? "data/supply.json"),
     whiteFlagIndexFile: env.WHITEFLAG_INDEX_FILE === "" ? null : resolve(env.WHITEFLAG_INDEX_FILE ?? "data/whiteflag.json"),
+    footprintFile: env.FOOTPRINT_FILE === "" ? null : resolve(env.FOOTPRINT_FILE ?? "data/footprint.json"),
   };
 }
 
@@ -77,7 +82,11 @@ export function loadDeployment(path: string): Deployment {
       throw new Error(`deployment file ${path}: ${field} is not an address`);
     }
   }
-  return { ...(raw as Omit<Deployment, "chainId">), chainId: Number(raw.chainId) };
+  return {
+    ...(raw as Omit<Deployment, "chainId" | "deploymentBlock">),
+    chainId: Number(raw.chainId),
+    deploymentBlock: raw.deploymentBlock === undefined ? 0 : Number(raw.deploymentBlock),
+  };
 }
 
 function required(env: NodeJS.ProcessEnv, name: string): string {

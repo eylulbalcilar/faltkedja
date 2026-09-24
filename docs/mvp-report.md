@@ -126,13 +126,28 @@ Contract set with role management, relayer, web app, public verifier, AI service
 
 ## Admin dashboard
 
+Built 2026-09-24: criteria matrix read from the portfolio (scores are edited only on the Portfolio tab), environmental counter, system status, role holders read from the ledger's RoleGranted and RoleRevoked events, and a question box over the stream's own documents.
+
+### Environmental counter: working assumptions
+
+The ToR asks for a documented answer to the environmental cost question (section 7, expected results). The counter records every transaction's gas from its receipt, including the L1 data share that Base reports (l1GasUsed, l1Fee), and turns it into an energy and CO2 estimate with these working assumptions, written in `packages/relayer/src/estimate.ts` and shown on the dashboard beside the numbers:
+
+* Ethereum after the Merge uses about 2,600 MWh a year (Crypto Carbon Ratings Institute, post-Merge estimate) over about 39 trillion units of gas a year, so one unit of L1 gas is taken as 0.000066 Wh. A Base transaction's share of Ethereum is the L1 data gas in its receipt; when a receipt has none, 2,500 units are assumed.
+* The Base sequencer set is taken as 1.5 kW of hardware serving about 7 million transactions a day, so one L2 transaction is 0.005 Wh.
+* CO2 uses a global average of 0.45 g per Wh (International Energy Agency), since nodes run in many countries.
+* Reference points for reading the figures: a plain email about 1 Wh, a card payment about 1.5 Wh, both widely cited orders of magnitude.
+
+Decision: these are the Product Owner's working assumptions, labelled as estimates everywhere they appear, never as measurements. Before the go or no-go on any entry they are to be replaced with the current published figures from the named sources, and the replacement recorded here. The gas figures themselves are measurements from the chain and stand on their own.
+
 ### Data protection decisions
 
-(none yet)
+* The dashboard reads only public ledger data (addresses, gas, events), the off-chain portfolio and this repository's documents. No recipient record, message text index or vault content is shown or sent to the model.
+* Role holders are listed by address, as on the public ledger. Names of the people behind the addresses stay outside the app.
 
 ### Humanitarian principles decisions
 
-(none yet)
+* The question box answers only from the ToR, the progress file and the portfolio entries, with the passages given to the model shown beside the answer and every citation checked against them. An answer the sources do not cover is marked as such rather than filled from the model's general knowledge, so the dashboard cannot become a source of claims the stream never made.
+* The dashboard changes nothing: no scores, no roles, no ledger writes. Decisions stay where they are taken and signed.
 
 ## Beyond the ToR
 
@@ -155,7 +170,7 @@ Each MVP is evaluated against the criteria in ToR section 5. Scores and evidence
 | 1. Problem fit | (pending) |
 | 2. Technical feasibility | (pending) |
 | 3. Comparison with conventional alternatives | (pending) |
-| 4. Environmental footprint | (pending) |
+| 4. Environmental footprint | Counter live on the admin dashboard: gas and fees measured per transaction from receipts, energy and CO2 as labelled estimates under the assumptions above. To be read per module at the end of testing. |
 | 5. Data protection | (pending) |
 | 6. Alignment with humanitarian principles | (pending) |
 | 7. Operational readiness of the organisation to adopt it | (pending) |

@@ -2,15 +2,18 @@
 // handler runs the task through the AI service and returns the labelled suggestion.
 // Tasks: flag, draft, translate (messages); cash-anomalies, cash-report, cash-query;
 // supply-inconsistencies, supply-shortages; whiteflag-check; portfolio-score,
-// portfolio-similar; probono-match, probono-normalise; report-weekly, report-monthly.
+// portfolio-similar; probono-match, probono-normalise; report-weekly, report-monthly;
+// ask-docs (question answered from the ToR, the progress file and the portfolio).
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { searchPassages, splitMarkdown, type Passage } from "@/lib/rag";
 import { collection } from "@/lib/store";
 import { impactCounter, type Assignment, type Professional } from "@/lib/probono";
 import { isScored, type PortfolioEntry } from "@/lib/portfolio";
 import {
   AiError,
   answerCashQuery,
+  answerFromDocuments,
   checkWhiteFlagText,
   createAiProvider,
   draftMonthlySummary,
@@ -81,6 +84,20 @@ async function dashboardData(): Promise<DashboardData> {
     portfolio: entries.map((e) => ({ id: e.id, title: e.title, status: e.status, goNoGo: e.goNoGo, scored: isScored(e) })),
     proBono: impactCounter(assignments, professionals),
   };
+}
+
+/// The three sources the question box may read: the ToR, the progress file and the
+/// portfolio entries as short passages. Nothing else, by the Product Owner's decision.
+function documentPassages(): Passage[] {
+  const portfolio = collection<PortfolioEntry>("portfolio")
+    .list()
+    .map((e, i) => ({
+      id: `portfolio:${i + 1}`,
+      source: "Problem portfolio",
+      heading: `${e.id} ${e.title}`,
+      text: `ToR ${e.torRef || "none"}. Owner: ${e.owner || "not named"}. Status ${e.status}, ${e.goNoGo.replace("_", " ")}, priority ${e.priority}. ${e.description} Hypothesis: ${e.hypothesis} MVP scope: ${e.mvpScope} Notes: ${e.notes}`,
+    }));
+  return [...splitMarkdown("tor", readDoc("tor.md")), ...splitMarkdown("progress", readDoc("progress.md")), ...portfolio];
 }
 
 async function loadItem(id: string): Promise<SupplyItem> {
@@ -167,6 +184,12 @@ export async function POST(request: Request, context: { params: Promise<{ task: 
         return Response.json(
           await draftMonthlySummary(provider, { progress: readDoc("progress.md"), mvpReport: readDoc("mvp-report.md"), data: await dashboardData(), periodLabel: asText(body.periodLabel, 80) }),
         );
+      case "ask-docs": {
+        const question = asText(body.question, 500);
+        const passages = searchPassages(documentPassages(), question, 6);
+        const answer = await answerFromDocuments(provider, { question, passages });
+        return Response.json({ ...answer, passages });
+      }
       default:
         return Response.json({ error: "unknown AI task" }, { status: 404 });
     }

@@ -75,7 +75,7 @@ export const MODULES: ModuleDef[] = [
     tor: null,
     writeRoles: ["admin"],
     step: 10,
-    summary: "Seven criteria scores per portfolio entry, go/no-go status, environmental counter.",
+    summary: "Criteria matrix and go or no-go per entry, environmental counter with its assumptions, system status, role holders, questions over the stream's own documents.",
   },
 ];
 
