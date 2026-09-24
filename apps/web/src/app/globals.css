@@ -60,6 +60,8 @@
   /* Swedish flag blue, used only for the platform mark and the navigation accents. */
   --fk-flag: #006aa7;
   --fk-flag-hover: #005a8e;
+  --fk-sun: #fecc02;
+  --fk-sun-hover: #f5c000;
 
   /* Layout */
   --fk-max-content: 1200px;
@@ -144,6 +146,7 @@
   --color-disabled: var(--fk-disabled-fg);
   --color-flag: var(--fk-flag);
   --color-flag-hover: var(--fk-flag-hover);
+  --color-sun: var(--fk-sun);
   --font-sans: var(--fk-font-sans);
   --font-mono: var(--fk-font-mono);
   --radius-sm: var(--fk-radius-sm);
@@ -318,6 +321,15 @@
   .btn-flag:hover:not(:disabled) {
     background: var(--fk-flag-hover);
     border-color: var(--fk-flag-hover);
+  }
+  .btn-sun {
+    background: var(--fk-sun);
+    border-color: var(--fk-sun);
+    color: var(--fk-ink);
+  }
+  .btn-sun:hover:not(:disabled) {
+    background: var(--fk-sun-hover);
+    border-color: var(--fk-sun-hover);
   }
   .btn-ink {
     background: var(--fk-ink);
