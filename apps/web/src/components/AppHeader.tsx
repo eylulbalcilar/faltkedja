@@ -81,8 +81,11 @@ export function AppHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-3">
           {/* The logo is used exactly as provided; the UI never redraws or recolours the emblem. */}
           <img src="/srk-logo.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-8 w-auto sm:h-9" />
-          <span className="hidden h-7 w-px bg-line lg:block xl:hidden 2xl:block" aria-hidden />
-          <span className="hidden text-[15px] font-semibold tracking-[-0.01em] text-ink lg:block xl:hidden 2xl:block">Fältkedja</span>
+          {/* The platform mark: a separate tile so the page reads as a platform built for the
+              Swedish Red Cross, not as the organisation's own website. */}
+          <span className="flex h-8 items-center rounded-md bg-ink px-2.5 text-[13px] font-semibold tracking-[-0.01em] text-paper sm:h-9 sm:px-3 sm:text-[15px]" title="Fältkedja, a platform built for the Swedish Red Cross">
+            Fältkedja
+          </span>
         </Link>
 
         <nav className="mx-auto hidden items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1 xl:flex" aria-label="Modules">
@@ -104,9 +107,9 @@ export function AppHeader() {
             Test network
           </span>
           <div className="relative" ref={cardRef}>
-            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="btn btn-secondary h-10 w-10 rounded-full px-0 sm:w-auto sm:pl-3 sm:pr-4" aria-label={walletLabel}>
+            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="btn btn-secondary h-10 w-10 rounded-full px-0 sm:w-auto sm:pl-3 sm:pr-4 xl:w-10 xl:px-0 2xl:w-auto 2xl:pl-3 2xl:pr-4" aria-label={walletLabel}>
               <Wallet size={16} strokeWidth={1.75} aria-hidden />
-              <span className="hidden whitespace-nowrap font-mono text-xs sm:inline">{walletLabel}</span>
+              <span className="hidden whitespace-nowrap font-mono text-xs sm:inline xl:hidden 2xl:inline">{walletLabel}</span>
             </button>
             {open ? (
               <div className="float rise-in absolute right-0 top-12 w-[340px] max-w-[calc(100vw-24px)] rounded-2xl border border-line bg-surface p-5">
@@ -185,9 +188,8 @@ export function AppHeader() {
               </div>
             ) : null}
           </div>
-          <Link href="/verify" className={`btn h-10 shrink-0 whitespace-nowrap rounded-full px-3 sm:px-4 ${isActive("/verify") ? "btn-primary" : "btn-ink"}`}>
+          <Link href="/verify" className={`btn h-10 w-10 shrink-0 whitespace-nowrap rounded-full px-0 sm:w-auto sm:px-4 ${isActive("/verify") ? "btn-primary" : "btn-ink"}`} aria-label="Public verifier">
             <span className="hidden sm:inline">Public verifier</span>
-            <span className="sm:hidden">Verify</span>
             <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
           </Link>
         </div>
