@@ -7,8 +7,15 @@ import { RoleBadge } from "@/components/RoleBadge";
 import { deployment } from "@/lib/deployment";
 import { MODULES } from "@/lib/modules";
 
-// Card photos in module order; the cover and the call to action use the two sharpest files.
-const PHOTOS = ["/img/comfort.jpg", "/img/volunteers.jpg", "/img/supplies.jpg", "/img/riverside.jpg"];
+// Card photos in module order (messages, cash, supply, white flag, portfolio, pro bono,
+// reporting, admin); the cover and the call to action use the two sharpest files.
+const PHOTOS = ["/img/care.jpg", "/img/delegate.jpg", "/img/warehouse.jpg", "/img/riverside.jpg", "/img/comfort.jpg", "/img/volunteers.jpg", "/img/field.jpg", "/img/supplies.jpg"];
+
+const STEPS = [
+  ["01", "Someone responsible signs", "A message, a cash step, a supply hand over or a protection notice is signed by the Red Cross role in charge, on their own device."],
+  ["02", "Only a proof is recorded", "The public ledger keeps a fingerprint of the record and the time. Never the text, never a name, never a bank detail."],
+  ["03", "Anyone can check it", "Paste the message or type its short code on the verifier. No account, and nothing you paste is stored."],
+];
 
 const PRINCIPLES = [
   ["01", "Public ledger", "Proofs are anchored on a public ledger. They cannot be deleted and anyone can verify them without contacting SRC."],
@@ -54,25 +61,17 @@ export default function HomePage() {
             many times, sites that need protection. Every decision on data protection written down as it is made.
           </p>
         </div>
-        <div className="flex flex-col justify-between gap-8">
-          <p className="text-sm leading-[22px] text-ink-2">
-            Staff draft and decide on paper: warm, editable, private. A few things are ledger: ruled, numbered, permanent. The
-            interface makes the moment something crosses from paper to ledger unmistakable.
-          </p>
-          <dl className="grid grid-cols-2 gap-6">
-            {[
-              ["4", "operational problems addressed"],
-              ["6", "contracts live on a public ledger"],
-              ["5", "roles, read from the ledger"],
-              ["1", "public verifier, no login"],
-            ].map(([n, label]) => (
-              <div key={label} className="border-t border-ink pt-3">
-                <dt className="t-stat">{n}</dt>
-                <dd className="mt-1 text-[13px] leading-[18px] text-muted">{label}</dd>
+        <ol className="space-y-6">
+          {STEPS.map(([n, title, text]) => (
+            <li key={n} className="grid grid-cols-[44px_minmax(0,1fr)] gap-4 border-t border-line pt-5">
+              <span className="font-mono text-sm text-accent-text">{n}</span>
+              <div>
+                <h3 className="t-h3">{title}</h3>
+                <p className="mt-1 text-sm leading-[22px] text-ink-2">{text}</p>
               </div>
-            ))}
-          </dl>
-        </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="grid gap-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -93,12 +92,7 @@ export default function HomePage() {
             <li key={m.slug}>
               <Link href={`/${m.slug}`} className="card lift block overflow-hidden rounded-[var(--fk-radius-xl)] text-ink no-underline">
                 <div className="relative aspect-[4/3] overflow-hidden bg-sunken">
-                  {m.group === "Field operations" ? <img src={PHOTOS[i % PHOTOS.length]} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <div className="absolute inset-0 bg-ink" />}
-                  {m.group !== "Field operations" ? (
-                    <div className="absolute inset-0 flex items-end p-5 text-paper">
-                      <span className="t-display text-paper/90">{String(i + 1).padStart(2, "0")}</span>
-                    </div>
-                  ) : null}
+                  <img src={PHOTOS[i % PHOTOS.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
                 </div>
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
