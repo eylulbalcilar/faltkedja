@@ -8,7 +8,7 @@ import { RoleBadge } from "@/components/RoleBadge";
 import { deployment } from "@/lib/deployment";
 import { MODULES } from "@/lib/modules";
 
-const PHOTOS = ["/img/boxes.jpg", "/img/volunteers.jpg", "/img/food.jpg", "/img/secondhand.jpg", "/img/supply.jpg"];
+const PHOTOS = ["/img/boxes.jpg", "/img/supply.jpg", "/img/food.jpg", "/img/secondhand.jpg", "/img/volunteers.jpg"];
 
 const PRINCIPLES = [
   ["01", "Public ledger", "Proofs are anchored on a public ledger. They cannot be deleted and anyone can verify them without contacting SRC."],
@@ -21,7 +21,7 @@ export default function HomePage() {
   return (
     <div className="space-y-20 sm:space-y-28">
       <section className="photo-panel min-h-[560px] sm:min-h-[640px]">
-        <img src="/img/supply.jpg" alt="" />
+        <img src="/img/volunteers.jpg" alt="" className="object-[center_55%]" />
         <div className="content flex min-h-[560px] flex-col justify-end p-6 sm:min-h-[640px] sm:p-12 lg:p-16">
           <span className="section-label on-dark">
             Phase 1 prototype<span className="hidden sm:inline"> · Base Sepolia testnet</span>
@@ -131,7 +131,7 @@ export default function HomePage() {
       </section>
 
       <section className="photo-panel min-h-[360px]">
-        <img src="/img/volunteers.jpg" alt="" />
+        <img src="/img/supply.jpg" alt="" />
         <div className="content flex min-h-[360px] flex-col justify-center gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
           <div className="max-w-[560px]">
             <span className="section-label on-dark">Public verifier</span>

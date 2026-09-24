@@ -72,11 +72,11 @@ export function AppHeader() {
 
   return (
     <div className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-      <header className="glass mx-auto flex h-[60px] max-w-[var(--fk-max-content)] items-center gap-3 rounded-2xl px-3 sm:px-4">
+      <header className="glass mx-auto flex h-[68px] max-w-[var(--fk-max-content)] items-center gap-3 rounded-2xl px-3 sm:px-4">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           {/* The logo is used exactly as provided; the UI never redraws or recolours the emblem. */}
-          <img src="/srk-logo.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-[22px] w-auto" />
-          <span className="hidden h-6 w-px bg-line lg:block xl:hidden 2xl:block" aria-hidden />
+          <img src="/srk-logo.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-8 w-auto sm:h-9" />
+          <span className="hidden h-7 w-px bg-line lg:block xl:hidden 2xl:block" aria-hidden />
           <span className="hidden text-[15px] font-semibold tracking-[-0.01em] text-ink lg:block xl:hidden 2xl:block">Fältkedja</span>
         </Link>
 

@@ -17,7 +17,7 @@ export function AppFooter() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
             <div className="inline-flex items-center gap-4 rounded-xl bg-paper px-4 py-3">
-              <img src="/srk-logo-footer.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-6 w-auto" />
+              <img src="/srk-logo-footer.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-8 w-auto" />
             </div>
             <div className="mt-5 text-2xl font-semibold tracking-[-0.02em]">Fältkedja</div>
             <p className="mt-2 max-w-[360px] text-sm leading-[22px] text-paper/70">
