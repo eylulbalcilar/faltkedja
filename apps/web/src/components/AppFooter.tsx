@@ -20,7 +20,9 @@ export function AppFooter() {
             <div className="inline-flex items-center gap-4 rounded-xl bg-paper px-4 py-3">
               <img src="/srk-logo-footer.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-8 w-auto" />
             </div>
-            <Wordmark tone="dark" className="mt-5 text-[34px]" />
+            <div className="mt-6">
+              <Wordmark tone="dark" className="text-[34px]" />
+            </div>
             <p className="mt-2 max-w-[360px] text-sm leading-[22px] text-paper/70">
               Verified records for the Swedish Red Cross: official messages, cash assistance, supply logistics and protected sites.
             </p>

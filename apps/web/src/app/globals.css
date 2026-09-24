@@ -61,8 +61,8 @@
   --fk-navy: #0f2d5c;
   --fk-navy-hover: #163d78;
   /* The red of the wordmark's umlaut, on paper and on navy. */
-  --fk-mark-red: #c8332b;
-  --fk-mark-red-on-dark: #f08a80;
+  --fk-mark-red: #e3000b;
+  --fk-mark-red-on-dark: #e3000b;
 
   /* Layout */
   --fk-max-content: 1200px;
