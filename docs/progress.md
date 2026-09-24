@@ -63,9 +63,11 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-24, Neuro comparison track for Cash Trail, run without contacting Neuro. Token form (`packages/identity/scripts/cash-on-neuro.ts`, template `templates/cash-distribution-token.xml`): template proposed and approved by the sandbox on its own in 16 seconds (a template with CreatorAndParts visibility cannot be instantiated, Public works), creation contract created in 0.5 seconds, signed by the platform's legal identity in 0.3 seconds, countersigned by the sandbox's trust provider on its own; token creation then fails within 10 to 20 seconds because the account's wallet holds 0 test units and the sandbox offers no provider for test funds; a zero value fails too. Signed record form (`cash-steps-on-neuro.ts`, template `templates/cash-step-record.xml` with the documented no operation instruction as content): CVA-NEURO-002 recorded as three countersigned contracts, allocation, provider step and recipient step, each about 0.7 seconds of calls plus about 20 seconds until the Neuron reports Signed, 61 seconds end to end, 20 to 21 API calls per step. Findings and the side by side table are in `docs/comparison.md`; the MVP report's criterion 3 row and "Beyond the ToR" updated. Open: a funded sandbox wallet for the token form.
 
+- 2026-09-24, field test protocol. `docs/field-test.md`: two one hour usability tests a facilitator can run without the Product Owner, Verified Messages with the crisis communication group and Supply Trail with logistics and a partner society, each with a scenario, timed tasks with done criteria, an observation form, post-test questions in the participants' own terms, a pass rule and where every result goes (comparison blanks, progress, portfolio scores for criteria 1 and 7). Test data only; participants recorded by role, never by name.
+
 ## Next
 
-- Nothing scheduled. Candidates: filling the comparison's blank tables with the problem owners, a funded sandbox wallet for the Neuro token form, a field usability test, naming the role holders, the AI hosting decision.
+- Nothing scheduled. Candidates: filling the comparison's blank tables with the problem owners, a funded sandbox wallet for the Neuro token form, running the field tests in `docs/field-test.md`, naming the role holders, the AI hosting decision.
 
 ## Open questions
 

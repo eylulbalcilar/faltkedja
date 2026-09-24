@@ -17,6 +17,7 @@ packages/identity/      Identity and signature layer: Neuro provider, mock provi
 docs/product.md         Product definition and conventions
 docs/mvp-report.md      Decisions, seven criteria evidence, beyond the ToR
 docs/comparison.md      Criterion 3: today, prototype, measured, conventional alternative, blanks for owners
+docs/field-test.md      Usability test protocol for Verified Messages and Supply Trail, with observation forms
 docs/progress.md        Done, next, open questions, per step
 docs/handover.md        This file
 ```

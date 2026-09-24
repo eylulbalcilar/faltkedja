@@ -2,7 +2,7 @@
 
 A platform built for the Swedish Red Cross: official messages, cash assistance, supply logistics and protected sites as records that anyone can verify without asking SRC. Public test network only, no production systems, no beneficiary data.
 
-Design decisions and evidence: [docs/mvp-report.md](docs/mvp-report.md). Comparison with conventional alternatives: [docs/comparison.md](docs/comparison.md). Progress log: [docs/progress.md](docs/progress.md). Running and continuing the work: [docs/handover.md](docs/handover.md). Product definition and conventions: [docs/product.md](docs/product.md). Scope, problems and wording follow the Terms of Reference, which the Product Owner holds outside this repository.
+Design decisions and evidence: [docs/mvp-report.md](docs/mvp-report.md). Comparison with conventional alternatives: [docs/comparison.md](docs/comparison.md). Field test protocol: [docs/field-test.md](docs/field-test.md). Progress log: [docs/progress.md](docs/progress.md). Running and continuing the work: [docs/handover.md](docs/handover.md). Product definition and conventions: [docs/product.md](docs/product.md). Scope, problems and wording follow the Terms of Reference, which the Product Owner holds outside this repository.
 
 ## Layout
 
