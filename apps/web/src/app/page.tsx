@@ -21,7 +21,7 @@ export default function HomePage() {
   return (
     <div className="space-y-20 sm:space-y-28">
       {/* Full-bleed cover: spans the viewport edge to edge and runs under the floating header. */}
-      <section className="photo-panel full-bleed -mt-6 min-h-[640px] rounded-none sm:-mt-8 sm:min-h-[760px]">
+      <section className="photo-panel is-light full-bleed -mt-6 min-h-[640px] rounded-none sm:-mt-8 sm:min-h-[760px]">
         <img src="/img/stretcher.jpg" alt="" className="object-[center_40%]" />
         <div className="content mx-auto flex min-h-[640px] max-w-[var(--fk-max-content)] flex-col justify-end px-3 pb-10 pt-32 sm:min-h-[760px] sm:px-6 sm:pb-16 sm:pt-40">
           <span className="section-label on-dark">

@@ -511,6 +511,15 @@
     position: relative;
     z-index: 1;
   }
+  /* The cover keeps the photo bright: a lighter image and a shade only where the text sits. */
+  .photo-panel.is-light img {
+    filter: brightness(1.12) saturate(1.05);
+  }
+  .photo-panel.is-light::after {
+    background:
+      linear-gradient(180deg, rgba(27, 25, 22, 0.05) 0%, rgba(27, 25, 22, 0.05) 40%, rgba(27, 25, 22, 0.55) 100%),
+      linear-gradient(90deg, rgba(27, 25, 22, 0.4) 0%, rgba(27, 25, 22, 0.1) 50%, rgba(27, 25, 22, 0) 100%);
+  }
   /* Breaks out of the centred column to the full viewport width. */
   .full-bleed {
     width: 100vw;
