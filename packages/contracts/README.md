@@ -49,7 +49,7 @@ Base Sepolia with source verification:
 set -a; source .env; set +a; forge script script/Deploy.s.sol --rpc-url "$BASE_SEPOLIA_RPC_URL" --broadcast --verify --etherscan-api-key "$BASESCAN_API_KEY"
 ```
 
-## Base Sepolia deployment (2026-09-23)
+## Base Sepolia deployment (2026-09-23, SupplyTrailRegistry 2026-09-24)
 
 | Contract | Address |
 | --- | --- |
@@ -57,7 +57,7 @@ set -a; source .env; set +a; forge script script/Deploy.s.sol --rpc-url "$BASE_S
 | FaltkedjaRoles | `0x38350EC9637EaEe7406867FcAad231fA93507b4D` |
 | MessageRegistry | `0xBc2CBd4a486589bF47530cF1bDB6b1Fa6289E6E7` |
 | CashTrailRegistry | `0x9dEB0010CE05ba138b6a59d49491dd833f19e141` |
-| SupplyTrailRegistry | `0x10656C4d78AD4a46525a2A80230EF206DDA1d695` |
+| SupplyTrailRegistry | `0x5927ea1D50b682C7De588FA0de59e5E07998B891` |
 | WhiteFlagRegistry | `0xE5bb79333aaf3F88cB6BE9178d04AC77940386Fa` |
 
 All six are source-verified on Basescan. Deployment used 10 transactions and 4,279,315 gas in total.

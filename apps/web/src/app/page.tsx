@@ -7,7 +7,7 @@ import { RoleBadge } from "@/components/RoleBadge";
 import { deployment } from "@/lib/deployment";
 import { MODULES } from "@/lib/modules";
 
-const PHOTOS = ["/img/comfort.jpg", "/img/delegate.jpg", "/img/supply.jpg", "/img/riverside.jpg", "/img/volunteers.jpg"];
+const PHOTOS = ["/img/comfort.jpg", "/img/delegate.jpg", "/img/supplies.jpg", "/img/riverside.jpg", "/img/volunteers.jpg"];
 
 const PRINCIPLES = [
   ["01", "Public ledger", "Proofs are anchored on a public ledger. They cannot be deleted and anyone can verify them without contacting SRC."],
@@ -27,7 +27,7 @@ export default function HomePage() {
           </span>
           <h1 className="t-hero mt-5 max-w-[14ch] text-white">Every official record, verifiable without asking us.</h1>
           <p className="mt-5 max-w-[520px] text-base leading-6 text-white/85">
-            Fältkedja gives the Swedish Red Cross one place to sign official messages, follow cash and supply to the people they
+            Fältkedja gives the Swedish Red Cross one place to sign official messages, follow cash and supplies to the people they
             are meant for, and register protected sites, so anyone can check a record without asking us.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -48,7 +48,7 @@ export default function HomePage() {
         <div>
           <span className="section-label">About</span>
           <p className="t-statement mt-6 text-ink">
-            One platform. Four everyday problems: fake messages, cash that is hard to reconcile, supply that changes hands
+            One platform. Four everyday problems: fake messages, cash that is hard to reconcile, supplies that change hands
             many times, sites that need protection. Every decision on data protection written down as it is made.
           </p>
         </div>

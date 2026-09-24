@@ -2,10 +2,10 @@
   "admin": "0x1572e983a3DB16beA25429BC013b0a4c9E2B1817",
   "cashTrailRegistry": "0x9dEB0010CE05ba138b6a59d49491dd833f19e141",
   "chainId": 84532,
+  "deploymentBlock": 47211535,
   "forwarder": "0xE629d63296259EE2e9F5dE8271E8f53e0e9E77cb",
   "messageRegistry": "0xBc2CBd4a486589bF47530cF1bDB6b1Fa6289E6E7",
-  "supplyTrailRegistry": "0x10656C4d78AD4a46525a2A80230EF206DDA1d695",
   "roles": "0x38350EC9637EaEe7406867FcAad231fA93507b4D",
-  "whiteFlagRegistry": "0xE5bb79333aaf3F88cB6BE9178d04AC77940386Fa",
-  "deploymentBlock": 47211535
+  "supplyTrailRegistry": "0x5927ea1D50b682C7De588FA0de59e5E07998B891",
+  "whiteFlagRegistry": "0xE5bb79333aaf3F88cB6BE9178d04AC77940386Fa"
 }

@@ -18,6 +18,7 @@ export async function syncFootprint(
   deployment: Deployment,
   footprint: Footprint,
   log: (line: string) => void = () => {},
+  extraTxHashes: `0x${string}`[] = [],
 ): Promise<{ scanned: [bigint, bigint]; added: number }> {
   const moduleOf = new Map<string, ModuleName>([
     [deployment.messageRegistry.toLowerCase(), "messages"],
@@ -63,6 +64,23 @@ export async function syncFootprint(
     }
     footprint.setScannedToBlock(to);
     log(`scanned blocks ${from} to ${to}: ${byTx.size} transactions, ${added} new so far`);
+  }
+  // Transactions that emit no event (a plain contract deployment) are invisible to the
+  // log scan, so their hashes can be passed in by hand.
+  for (const txHash of extraTxHashes) {
+    if (footprint.has(txHash)) continue;
+    const receipt = (await publicClient.getTransactionReceipt({ hash: txHash })) as OpReceipt;
+    footprint.record({
+      txHash,
+      module: receipt.contractAddress ? "deploy" : "forwarder",
+      blockNumber: receipt.blockNumber,
+      gasUsed: receipt.gasUsed,
+      effectiveGasPrice: receipt.effectiveGasPrice,
+      l1GasUsed: receipt.l1GasUsed ?? null,
+      l1FeeWei: receipt.l1Fee ?? null,
+    });
+    added += 1;
+    log(`recorded ${txHash} by hand`);
   }
   return { scanned: [start, latest], added };
 }

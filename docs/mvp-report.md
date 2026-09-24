@@ -62,6 +62,8 @@ Contract set with role management, relayer, web app, public verifier, AI service
 
 ## Supply Trail (ToR 2.4)
 
+Named Supply Trail by the Product Owner on 2026-09-24 (earlier name dropped everywhere, including the contract, which was deployed again under the new name).
+
 ### Data protection decisions
 
 - 2026-09-23, locations on-chain are warehouses and distribution points, stored as hashes of a location record. No coordinates of an individual, no home address of a recipient. Item descriptions are hashes of the off-chain batch record.
