@@ -111,13 +111,13 @@
       "Enclave"
     ],
     "scores": {
-      "problemFit": 2,
-      "technicalFeasibility": 2,
-      "conventionalComparison": 1,
-      "environmentalFootprint": 3,
-      "dataProtection": 2,
-      "humanitarianPrinciples": 2,
-      "operationalReadiness": 2
+      "problemFit": null,
+      "technicalFeasibility": null,
+      "conventionalComparison": null,
+      "environmentalFootprint": null,
+      "dataProtection": null,
+      "humanitarianPrinciples": null,
+      "operationalReadiness": null
     },
     "goNoGo": "pending",
     "notes": "Use cases not yet collected. Similar-entry lookup is meant to show overlaps with 2.1 to 2.4.",
@@ -135,13 +135,13 @@
     "status": "assessed",
     "supportNetwork": [],
     "scores": {
-      "problemFit": 2,
-      "technicalFeasibility": 3,
-      "conventionalComparison": 1,
-      "environmentalFootprint": 2,
-      "dataProtection": 2,
-      "humanitarianPrinciples": 3,
-      "operationalReadiness": 2
+      "problemFit": null,
+      "technicalFeasibility": null,
+      "conventionalComparison": null,
+      "environmentalFootprint": null,
+      "dataProtection": null,
+      "humanitarianPrinciples": null,
+      "operationalReadiness": null
     },
     "goNoGo": "pending",
     "notes": "Tracked for completeness; the joint work is outside this platform.",

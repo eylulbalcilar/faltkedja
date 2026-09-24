@@ -177,10 +177,10 @@ Each MVP is evaluated against the criteria in ToR section 5. What follows is the
 | P-2.2 Cash and voucher assistance | 4 | 4 | 2 | 4 | 4 | 3 | 2 | 3.3 | Built and demonstrated; no real provider or partner in the loop |
 | P-2.3 Protection of sites and personnel | 3 | 4 | 2 | 4 | 2 | 2 | 2 | 2.7 | Built; public notification texts and neutrality need the problem owner's review |
 | P-2.4 Supply distribution | 4 | 4 | 2 | 4 | 4 | 3 | 2 | 3.3 | Built and demonstrated with two parties; field test missing |
-| P-2.5 Enclave use cases | 2 | 2 | 1 | 3 | 2 | 2 | 2 | 2.0 | Placeholder: intake entry, proposals not yet listed |
-| P-2.6 Joint SRC and UNICEF plan | 2 | 3 | 1 | 2 | 2 | 3 | 2 | 2.1 | Placeholder: outside this platform, candidates unconfirmed |
+| P-2.5 Enclave use cases | . | . | . | . | . | . | . | not scored | Intake entry; scored once the proposals are listed |
+| P-2.6 Joint SRC and UNICEF plan | . | . | . | . | . | . | . | not scored | Outside this platform; scored once the candidates are confirmed |
 
-The four built entries are scored on evidence in this repository; P-2.5 and P-2.6 are conservative placeholders the model itself labelled as such, kept so the matrix is complete and the gaps are visible.
+The four built entries are scored on evidence in this repository. P-2.5 and P-2.6 are left unscored on purpose: the model's suggestions for them were placeholders without a proposal list or confirmed candidates, and a placeholder in the matrix would read as an assessment.
 
 | Criterion | Measured or demonstrated | Still missing |
 | --- | --- | --- |
