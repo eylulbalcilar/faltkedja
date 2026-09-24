@@ -7,7 +7,8 @@ import { RoleBadge } from "@/components/RoleBadge";
 import { deployment } from "@/lib/deployment";
 import { MODULES } from "@/lib/modules";
 
-const PHOTOS = ["/img/comfort.jpg", "/img/delegate.jpg", "/img/supplies.jpg", "/img/riverside.jpg", "/img/volunteers.jpg"];
+// Card photos in module order; the cover and the call to action use the two sharpest files.
+const PHOTOS = ["/img/comfort.jpg", "/img/volunteers.jpg", "/img/supplies.jpg", "/img/riverside.jpg"];
 
 const PRINCIPLES = [
   ["01", "Public ledger", "Proofs are anchored on a public ledger. They cannot be deleted and anyone can verify them without contacting SRC."],
@@ -21,7 +22,7 @@ export default function HomePage() {
     <div className="space-y-20 sm:space-y-28">
       {/* Full-bleed cover: spans the viewport edge to edge and runs under the floating header. */}
       <section className="photo-panel full-bleed -mt-6 min-h-[640px] rounded-none sm:-mt-8 sm:min-h-[760px]">
-        <img src="/img/volunteers.jpg" alt="" className="object-[center_55%]" />
+        <img src="/img/delegate.jpg" alt="" className="object-[62%_30%]" />
         <div className="content mx-auto flex min-h-[640px] max-w-[var(--fk-max-content)] flex-col justify-end px-3 pb-10 pt-32 sm:min-h-[760px] sm:px-6 sm:pb-16 sm:pt-40">
           <span className="section-label on-dark">
             Swedish Red Cross<span className="hidden sm:inline"> · Verified records</span>
@@ -129,7 +130,7 @@ export default function HomePage() {
       </section>
 
       <section className="photo-panel min-h-[360px]">
-        <img src="/img/delegate.jpg" alt="" className="object-[center_40%]" />
+        <img src="/img/secondhand.jpg" alt="" className="object-[center_35%]" />
         <div className="content flex min-h-[360px] flex-col justify-center gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
           <div className="max-w-[560px]">
             <span className="section-label on-dark">Public verifier</span>
