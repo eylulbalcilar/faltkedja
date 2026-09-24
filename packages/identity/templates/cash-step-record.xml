@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Comparison track for Cash Trail on Neuro, signed record form: one contract per
+  distribution step, signed by the organisation's legal identity and countersigned by
+  the Neuron with its time stamp. No token and no state machine, so no wallet balance is
+  needed; the sandbox has no way to obtain test funds through the API (observed
+  2026-09-24), which blocks the token form. Recipient identity never appears here, only a
+  reference already hashed by the platform. Visibility Public so instances can be made.
+-->
+<contract xmlns="urn:nf:iot:leg:sc:1.0"
+          canActAsTemplate="true" visibility="Public"
+          duration="P1M" archiveReq="P1M" archiveOpt="P1M">
+  <!-- The machine readable instruction comes first. Nop is the documented instruction that
+       performs nothing; the step data lives in the parameters and the human readable text. -->
+  <Nop xmlns="https://paiwise.tagroot.io/Schema/PaymentInstructions.xsd" />
+  <role name="Recorder" minCount="1" maxCount="1">
+    <description xml:lang="en"><paragraph><text>The role that performed the step and records it.</text></paragraph></description>
+  </role>
+  <parts><templateOnly /></parts>
+  <parameters>
+    <stringParameter name="Distribution" minLength="1" maxLength="40">
+      <description xml:lang="en"><paragraph><text>The distribution reference.</text></paragraph></description>
+    </stringParameter>
+    <stringParameter name="Step" minLength="1" maxLength="40">
+      <description xml:lang="en"><paragraph><text>The step: allocation, financial service provider, partner or recipient.</text></paragraph></description>
+    </stringParameter>
+    <numericalParameter name="Amount" min="0" minIncluded="true">
+      <description xml:lang="en"><paragraph><text>The amount of the step in the distribution's currency.</text></paragraph></description>
+    </numericalParameter>
+    <stringParameter name="Currency" minLength="3" maxLength="3">
+      <description xml:lang="en"><paragraph><text>ISO currency code of the distribution.</text></paragraph></description>
+    </stringParameter>
+    <stringParameter name="Detail" minLength="0" maxLength="200">
+      <description xml:lang="en"><paragraph><text>Public detail of the step, never a person's identity.</text></paragraph></description>
+    </stringParameter>
+  </parameters>
+  <humanReadableText xml:lang="en">
+    <paragraph><text>The Recorder records the step </text><parameter name="Step" /><text> of distribution </text><parameter name="Distribution" /><text> for </text><parameter name="Amount" /><text> </text><parameter name="Currency" /><text>.</text></paragraph>
+    <paragraph><text>Public detail: </text><parameter name="Detail" /><text>. Recipient identity is never part of this record.</text></paragraph>
+    <paragraph><text>The record is kept for one month, followed by one month of required archival and one month of optional archival.</text></paragraph>
+  </humanReadableText>
+</contract>

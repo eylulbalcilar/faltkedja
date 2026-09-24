@@ -71,6 +71,32 @@ How to read the measured figures: every ledger figure comes from Base Sepolia tr
 | Recipient identity protected | off the ledger, in the vault | in the same database as the steps unless separated by design |
 | Cost per step | one testnet transaction | none |
 
+**The same distribution on Neuro (comparison track, 2026-09-24).** Run on the Neuro sandbox with the platform's own account and legal identity, no request to Neuro. Scripts: `packages/identity/scripts/cash-on-neuro.ts` (token form) and `cash-steps-on-neuro.ts` (signed record form).
+
+Token form, the design the product definition names (one Neuro-Feature token per distribution with a state machine whose transitions are the steps): the template was proposed and approved by the sandbox on its own within 16 seconds, the creation contract was created in 0.5 seconds and signed by the platform in 0.3 seconds, and the sandbox's trust provider countersigned it on its own. Token creation then failed every time (contract state Failed within 10 to 20 seconds of the second signature): creating a token moves its value and a 10 percent commission from the creator's wallet, the account's wallet holds 0 test units, and the sandbox lists no provider through which test funds can be obtained (`Wallet/GetServiceProvidersForBuyingEDaler` returns none). A zero value is rejected as well. The token form therefore needs a funded sandbox wallet, which only the operator can provide.
+
+Signed record form, run instead: one contract per step (allocation, financial service provider, recipient) from a template with a no operation instruction, the step data as contract parameters, signed by the platform's legal identity and countersigned by the Neuron. Distribution CVA-NEURO-002:
+
+| Step | Create | Sign | Neuron reports Signed | API calls | Record |
+| --- | --- | --- | --- | --- | --- |
+| Allocation | 0.47 s | 0.28 s | after 19.5 s | 21 (18 of them polling) | `32482282-d982-32a0-500c-37cd3456ab54@legal.sandbox1.neuro-tech.io` |
+| Financial service provider | 0.39 s | 0.28 s | after 20.2 s | 21 | `32482296-d982-32ae-500c-37cd34044ba2@legal.sandbox1.neuro-tech.io` |
+| Recipient | 0.39 s | 0.30 s | after 19.6 s | 20 | `324822ab-d982-32b8-500c-37cd34c8603d@legal.sandbox1.neuro-tech.io` |
+
+Three steps in 61 seconds end to end, against 10 to 20 seconds per step on the ledger.
+
+| | Base Sepolia (Cash Trail) | Neuro sandbox (signed records) |
+| --- | --- | --- |
+| Time from signature to confirmed record | 10 to 20 s | about 20 s (the Neuron's own signing cycle) |
+| Who signs | the role holder's browser key; the relayer pays | the organisation's legal identity, verified by the provider |
+| Who can read the record | anyone, by reference, no account | the creator and the parties, or accounts granted access with `Legal/AuthorizeAccessToContract` |
+| Independent verification | any node or explorer, and the public verifier | the Neuron's own answer; the server signature can be checked against the Neuron's key |
+| Parties attesting to their own step | each role signs its own step | possible with one role per step; run here with one identity for all three |
+| Recipient identity | never on the ledger, hashed vault reference | never in the record, hashed reference in a parameter |
+| Footprint | measured gas per step, estimated energy | no published figure; server side, no L1 data share, 20 to 21 API calls per step |
+| Prerequisites | a key with the role on the ledger | an account, an approved legal identity, an approved template; a funded wallet for the token form |
+| State machine and token | no; steps are events on a registry | yes in the token form, blocked here by wallet funding |
+
 **To be measured with the problem owner (programme and finance).**
 
 | Measurement | Today | Unit | Who |
@@ -156,7 +182,7 @@ How to read the measured figures: every ledger figure comes from Base Sepolia tr
 | Module | Today (ToR) | Prototype | Measured here | Owner's measurement still needed |
 | --- | --- | --- | --- | --- |
 | Verified crisis communication | unverifiable messages, no revocation | signed proof, public verifier, revocation | timings, gas, verify without login | detection and correction times, fit with the group |
-| Cash and voucher assistance | reconstruction from separate systems, slow reconciliation | per-step signed events, identity off the ledger, anomaly suggestions | timings, gas, chain visible at once, no personal data | reconciliation days, proof request time, leakage cases |
+| Cash and voucher assistance | reconstruction from separate systems, slow reconciliation | per-step signed events, identity off the ledger, anomaly suggestions | timings, gas, chain visible at once, no personal data; the same steps on Neuro as signed records, about 20 s each | reconciliation days, proof request time, leakage cases; the Neuro token form once a wallet can be funded |
 | Protection of sites and personnel | slow, unverifiable, disputable notifications | ledger record with legal identity signature, status at any moment | timings, third-party signature check, text check | notification lead time, legal and neutrality review |
 | Supply distribution | spreadsheets, paper, disagreeing partner data | two-party custody record, planned versus actual | timings, gas, two-party transfers | data delay, disagreement share, field usability |
 

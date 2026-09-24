@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Template visibility is Public so that instances can be created from it: a template with
+  CreatorAndParts visibility and no client signature has no creator the Neuron can match,
+  and CreateContract answers "not authorized" (observed on the sandbox, 2026-09-24).
+  Comparison track for Cash Trail on Neuro: one token per distribution, with a state
+  machine that mirrors the ledger steps. The creation contract is the allocation; each
+  later step is an owner text note that moves the machine one state forward and counts
+  the steps. Amounts and public detail travel in the note text; recipient identity never
+  does, exactly as on the ledger. Adapted from the documented note-token example.
+-->
+<contract xmlns="urn:nf:iot:leg:sc:1.0"
+          canActAsTemplate="true" visibility="Public"
+          duration="P1M" archiveReq="P1M" archiveOpt="P1M">
+  <Create xmlns="https://paiwise.tagroot.io/Schema/NeuroFeatures.xsd">
+    <TokenID><Random /></TokenID>
+    <Creator><RoleReference role="Creator" /></Creator>
+    <Owner><RoleReference role="Creator" /></Owner>
+    <TrustProvider><RoleReference role="TrustProvider" /></TrustProvider>
+    <Value><ParameterReference parameter="Value" /></Value>
+    <Currency><ParameterReference parameter="Currency" /></Currency>
+    <CommissionPercent><ParameterReference parameter="CommissionPercent" /></CommissionPercent>
+    <Expires><ParameterReference parameter="Expires" /></Expires>
+    <Definition>
+      <StateMachine xmlns="https://paiwise.tagroot.io/Schema/StateMachines.xsd" startState="Allocated">
+        <Variable id="Steps"><Number>0</Number></Variable>
+        <State id="Allocated">
+          <OnEvent actionRef="RecordStep" newState="ProviderFunded" failureState="Failed">
+            <OnTextNote />
+          </OnEvent>
+        </State>
+        <State id="ProviderFunded">
+          <OnEvent actionRef="RecordStep" newState="RecipientPaid" failureState="Failed">
+            <OnTextNote />
+          </OnEvent>
+        </State>
+        <State id="RecipientPaid"><OnEnter actionRef="Stop" /></State>
+        <State id="Failed"><OnEnter actionRef="Stop" /></State>
+        <Action id="RecordStep">
+          <Script>NextSteps:=Steps+1</Script>
+          <PersistVariable name="Steps" value="{NextSteps}" onlyIfChanged="true" />
+        </Action>
+        <Action id="Stop"><End /></Action>
+      </StateMachine>
+    </Definition>
+    <FriendlyName><ParameterReference parameter="FriendlyName" /></FriendlyName>
+    <Category><String>Cash distribution</String></Category>
+    <Description><String>One cash distribution: allocation at creation, then the financial service provider step and the recipient step as owner notes.</String></Description>
+    <Glyph contentType="image/png">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNQbnr4HwAE2AKGjcL8KQAAAABJRU5ErkJggg==</Glyph>
+  </Create>
+  <role name="Creator" minCount="1" maxCount="1">
+    <description xml:lang="en"><paragraph><text>Opens the distribution and records its steps.</text></paragraph></description>
+  </role>
+  <role name="TrustProvider" minCount="1" maxCount="1">
+    <description xml:lang="en"><paragraph><text>Approves and hosts token creation under its service rules.</text></paragraph></description>
+  </role>
+  <parts><templateOnly /></parts>
+  <parameters>
+    <numericalParameter name="Value" min="0" minIncluded="true">
+      <description xml:lang="en"><paragraph><text>Initial value accepted by the provider.</text></paragraph></description>
+    </numericalParameter>
+    <stringParameter name="Currency" minLength="1">
+      <description xml:lang="en"><paragraph><text>Currency or value unit accepted by the provider.</text></paragraph></description>
+    </stringParameter>
+    <numericalParameter name="CommissionPercent" min="0" minIncluded="true">
+      <description xml:lang="en"><paragraph><text>The provider's required creation commission percentage.</text></paragraph></description>
+    </numericalParameter>
+    <dateTimeParameter name="Expires">
+      <description xml:lang="en"><paragraph><text>Token expiration within the creation contract's valid period.</text></paragraph></description>
+    </dateTimeParameter>
+    <stringParameter name="FriendlyName" minLength="1" maxLength="80">
+      <description xml:lang="en"><paragraph><text>The distribution reference, for example CVA-2026-002.</text></paragraph></description>
+    </stringParameter>
+  </parameters>
+  <humanReadableText xml:lang="en">
+    <paragraph><text>The Creator opens one cash distribution named </text><parameter name="FriendlyName" /><text> and will be the owner of its record. The TrustProvider must approve its creation.</text></paragraph>
+    <paragraph><text>The initial value is </text><parameter name="Value" /><text> </text><parameter name="Currency" /><text>. The creation commission is </text><parameter name="CommissionPercent" /><text> percent. The record expires at </text><parameter name="Expires" /><text>.</text></paragraph>
+    <paragraph><text>The machine starts in Allocated with Steps equal to zero. The first owner text note records the financial service provider step and moves to ProviderFunded; the second records the recipient step and moves to RecipientPaid, where the machine ends. Each note carries the amount and public detail of its step and never a person's identity. If an action fails, the machine enters Failed and ends.</text></paragraph>
+    <paragraph><text>The creation contract lasts one month, followed by one month of required archival and one month of optional archival. Provider rules and approval apply.</text></paragraph>
+  </humanReadableText>
+</contract>

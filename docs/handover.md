@@ -106,7 +106,7 @@ It scans the chain from the last scanned block. A transaction that emits no even
 
 ## Neuro sandbox
 
-Host, account and key ids are in `packages/identity/.env`. The provider uses only login, identity lookup, data signing, public key lookup and vault storage. Known sandbox limit: vault items above roughly 100 characters of tag content cannot be read back, so recipient records are kept to four short fields and every stored item is read back before its id is used. `corepack pnpm check` in `packages/identity` exercises login, signing and local verification against the configured provider.
+Host, account and key ids are in `packages/identity/.env`. The provider uses only login, identity lookup, data signing, public key lookup and vault storage. Known sandbox limit: vault items above roughly 100 characters of tag content cannot be read back, so recipient records are kept to four short fields and every stored item is read back before its id is used. `corepack pnpm check` in `packages/identity` exercises login, signing and local verification against the configured provider. Two comparison scripts live beside it: `corepack pnpm cash-steps-on-neuro [reference] [templateId]` records a distribution as three countersigned contracts and times them; `corepack pnpm cash-on-neuro [reference] [templateId] [contractId]` is the token and state machine form, which needs a funded sandbox wallet before it can complete.
 
 ## Tests
 
