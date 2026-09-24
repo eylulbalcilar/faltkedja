@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col">
         <SessionProvider>
           <AppHeader />
-          <main className="mx-auto w-full max-w-[var(--fk-max-content)] flex-1 px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+          <main className="mx-auto w-full max-w-[var(--fk-max-content)] flex-1 px-3 pb-8 pt-6 sm:px-6 sm:pt-8">{children}</main>
           <AppFooter />
         </SessionProvider>
       </body>
