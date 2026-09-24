@@ -1,7 +1,7 @@
 [
   {
     "id": "A-1",
-    "title": "Blockchain Exploration and Validation Stream, Phase 1",
+    "title": "Blockchain exploration and validation",
     "context": "Blockchain sits in the humanitarian impact area of the SRC technology strategy as a candidate technology with no dedicated stream, no in-house competence and no validated use case, while it is actively being explored across the Movement and with partners. SRC has no capacity to take these inputs and turn them into evidence.",
     "expectedOutcome": "A prioritised problem portfolio with a validation framework; the verified crisis communication MVP with source code, architecture documentation and test results; an interim validation report; a reusable assignment structure for future blockchain work in the pro bono professional model; weekly written updates and monthly reviews.",
     "skillsRequired": [

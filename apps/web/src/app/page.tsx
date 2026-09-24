@@ -1,7 +1,6 @@
 // Home: a photo hero with the one sentence that matters, an about statement with the
-// numbers of the prototype, the four principles, the modules as photo cards, and a dark
-// call to action for the public verifier. Wording follows the ToR and the product
-// definition; nothing here claims more than the prototype does.
+// numbers of the platform, the four principles, the modules as photo cards, and a dark
+// call to action for the public verifier. Nothing here claims more than the platform does.
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { RoleBadge } from "@/components/RoleBadge";
@@ -24,12 +23,12 @@ export default function HomePage() {
         <img src="/img/volunteers.jpg" alt="" className="object-[center_55%]" />
         <div className="content flex min-h-[560px] flex-col justify-end p-6 sm:min-h-[640px] sm:p-12 lg:p-16">
           <span className="section-label on-dark">
-            Phase 1 prototype<span className="hidden sm:inline"> · Base Sepolia testnet</span>
+            Swedish Red Cross<span className="hidden sm:inline"> · Verified records</span>
           </span>
           <h1 className="t-hero mt-5 max-w-[14ch] text-white">Every official record, verifiable without asking us.</h1>
           <p className="mt-5 max-w-[520px] text-base leading-6 text-white/85">
-            Fältkedja tests blockchain against four operational problems of the Swedish Red Cross, so that SRC can say yes or no
-            to blockchain as a work stream with evidence.
+            Fältkedja gives the Swedish Red Cross one place to sign official messages, follow cash and supply to the people they
+            are meant for, and register protected sites, so anyone can check a record without asking us.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/verify" className="btn btn-paper btn-lg rounded-full">
@@ -49,8 +48,8 @@ export default function HomePage() {
         <div>
           <span className="section-label">About</span>
           <p className="t-statement mt-6 text-ink">
-            One prototype platform. Four problems from the Terms of Reference. Every design decision on data protection and
-            humanitarian principles written down as it is made.
+            One platform. Four everyday problems: fake messages, cash that is hard to reconcile, supply that changes hands
+            many times, sites that need protection. Every decision on data protection written down as it is made.
           </p>
         </div>
         <div className="flex flex-col justify-between gap-8">
@@ -60,8 +59,8 @@ export default function HomePage() {
           </p>
           <dl className="grid grid-cols-2 gap-6">
             {[
-              ["4", "problems from the ToR, section 2"],
-              ["6", "contracts live on Base Sepolia"],
+              ["4", "operational problems addressed"],
+              ["6", "contracts live on a public ledger"],
               ["5", "roles, read from the ledger"],
               ["1", "public verifier, no login"],
             ].map(([n, label]) => (
@@ -92,15 +91,15 @@ export default function HomePage() {
             <span className="section-label">Modules</span>
             <h2 className="t-display mt-4">Eight tabs, one public verifier.</h2>
           </div>
-          <p className="max-w-[380px] text-sm leading-[22px] text-ink-2">Four modules answer the ToR problems. Three keep the stream itself honest: the portfolio, the pro bono board, the reports.</p>
+          <p className="max-w-[380px] text-sm leading-[22px] text-ink-2">Four modules serve field operations. Four keep the programme itself accountable: the portfolio, the pro bono board, the reports and the dashboard.</p>
         </div>
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((m, i) => (
             <li key={m.slug}>
               <Link href={`/${m.slug}`} className="card lift block overflow-hidden rounded-[var(--fk-radius-xl)] text-ink no-underline">
                 <div className="relative aspect-[4/3] overflow-hidden bg-sunken">
-                  {m.tor ? <img src={PHOTOS[i % PHOTOS.length]} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <div className="absolute inset-0 bg-ink" />}
-                  {!m.tor ? (
+                  {m.group === "Field operations" ? <img src={PHOTOS[i % PHOTOS.length]} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <div className="absolute inset-0 bg-ink" />}
+                  {m.group !== "Field operations" ? (
                     <div className="absolute inset-0 flex items-end p-5 text-paper">
                       <span className="t-display text-paper/90">{String(i + 1).padStart(2, "0")}</span>
                     </div>
@@ -108,9 +107,7 @@ export default function HomePage() {
                 </div>
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                    <span>{m.tor ? `ToR ${m.tor}` : "beyond the ToR"}</span>
-                    <span aria-hidden>·</span>
-                    <span>step {m.step}</span>
+                    <span>{m.group}</span>
                   </div>
                   <h3 className="t-h2 mt-2">{m.title}</h3>
                   <p className="mt-1.5 text-sm leading-5 text-ink-2">{m.summary}</p>
@@ -146,7 +143,7 @@ export default function HomePage() {
       </section>
 
       <p className="font-mono text-xs text-muted">
-        Contracts on Base Sepolia, chain {deployment.chainId}. Roles registry {deployment.roles}.
+        Records on a public test network, chain {deployment.chainId}. Roles registry {deployment.roles}.
       </p>
     </div>
   );

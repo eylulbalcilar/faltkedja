@@ -138,7 +138,7 @@ export function PortfolioTab() {
                 title={e.title}
                 meta={
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span>{e.torRef ? `ToR ${e.torRef}` : "new entry"}</span>
+                    <span>{e.torRef ? `Ref ${e.torRef}` : "new entry"}</span>
                     <Dots value={averageScore(e)} label="score" />
                   </span>
                 }
@@ -160,7 +160,7 @@ export function PortfolioTab() {
               <Field label="Id">
                 <input value={draft.id} onChange={(e) => set("id", e.target.value)} disabled={!!draft.updatedAt} className="input" />
               </Field>
-              <Field label="ToR ref">
+              <Field label="Reference">
                 <input value={draft.torRef} onChange={(e) => set("torRef", e.target.value)} className="input" />
               </Field>
               <Field label="Priority (1 highest)">
@@ -179,7 +179,7 @@ export function PortfolioTab() {
             <Field label="Hypothesis">
               <textarea rows={2} value={draft.hypothesis} onChange={(e) => set("hypothesis", e.target.value)} className="input" />
             </Field>
-            <Field label="MVP scope">
+            <Field label="Pilot scope">
               <textarea rows={2} value={draft.mvpScope} onChange={(e) => set("mvpScope", e.target.value)} className="input" />
             </Field>
             <div className="grid grid-cols-2 gap-3">

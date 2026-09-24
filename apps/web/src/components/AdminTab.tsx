@@ -95,7 +95,7 @@ export function AdminTab() {
     <div className="space-y-10">
       {footprint ? (
         <StatStrip columns={5}>
-          <Stat label="Transactions" value={formatNumber(footprint.totals.count)} sub="on Base Sepolia since deployment" />
+          <Stat label="Transactions" value={formatNumber(footprint.totals.count)} sub="on the public ledger since deployment" />
           <Stat label="Gas used" value={formatNumber(footprint.totals.totalGasUsed)} sub={`${formatEth(footprint.totals.totalFeeWei)} ETH in fees`} />
           <Stat label="Energy, estimate" value={`${footprint.estimate.wattHours} Wh`} sub={`${footprint.estimate.wattHoursPerTx} Wh per transaction`} />
           <Stat label="CO2, estimate" value={`${footprint.estimate.gramsCo2} g`} sub={`about ${footprint.estimate.equivalentEmails} emails`} />
@@ -128,7 +128,7 @@ export function AdminTab() {
                       <Link href="/portfolio" className="no-underline">
                         <span className="font-mono text-xs font-medium text-accent-text">{e.id}</span> <span className="font-medium text-ink">{e.title}</span>
                       </Link>
-                      <div className="mt-0.5 text-xs text-muted">{e.torRef ? `ToR ${e.torRef}` : "new entry"} · {e.status}</div>
+                      <div className="mt-0.5 text-xs text-muted">{e.torRef ? `Ref ${e.torRef}` : "new entry"} · {e.status}</div>
                     </td>
                     {CRITERIA.map((c) => (
                       <td key={c} className="px-2 py-3 text-center">
@@ -147,7 +147,7 @@ export function AdminTab() {
         ) : (
           <EmptyState icon={Table2} title="No portfolio entries" text="Entries and their scores are created on the Portfolio tab." />
         )}
-        <p className="text-xs leading-4 text-muted">Scores 1 (weak) to 5 (strong) per ToR criterion, set by the Product Owner on the Portfolio tab. Columns: {CRITERIA.map((c) => `${SHORT[c]} ${CRITERION_LABELS[c].toLowerCase()}`).join(", ")}.</p>
+        <p className="text-xs leading-4 text-muted">Scores 1 (weak) to 5 (strong) per criterion, set on the Portfolio tab. Columns: {CRITERIA.map((c) => `${SHORT[c]} ${CRITERION_LABELS[c].toLowerCase()}`).join(", ")}.</p>
       </section>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -178,7 +178,7 @@ export function AdminTab() {
                   <li>The L1 data gas comes from each receipt ({footprint.estimate.entriesWithL1Data} of {footprint.estimate.count} have it); otherwise {footprint.assumptions.defaultL1GasPerTx} units are assumed.</li>
                   <li>CO2 uses a global average of {footprint.assumptions.gramsCo2PerWh} g per Wh (International Energy Agency), since nodes run in many countries.</li>
                   <li>Reference points: a plain email about {footprint.assumptions.emailWh} Wh, a card payment about {footprint.assumptions.cardPaymentWh} Wh. This deployment so far equals about {footprint.estimate.equivalentCardPayments} card payments.</li>
-                  <li>The figures are to be replaced with the current numbers from these sources before the go or no-go decision. See the MVP report.</li>
+                  <li>The figures are to be replaced with the current numbers from these sources before the go or no-go decision.</li>
                 </ul>
               </Panel>
             </>
@@ -211,7 +211,7 @@ export function AdminTab() {
           {status ? (
             <Panel title={status.ok ? "Relayer up" : "Relayer degraded"} kicker={`Checked ${formatChainTime(String(Math.floor(new Date(status.checkedAt).getTime() / 1000)))}`} actions={<StatusPill status={status.ok ? "active" : "invalid"} label={status.ok ? "Up" : "Down"} />}>
               <dl className="ruled -mx-[18px] -mt-[14px] px-[18px]">
-                <Row label="Chain" value={`Base Sepolia, chain ${status.chainId}, block ${formatNumber(status.blockNumber)}`} />
+                <Row label="Chain" value={`Test network, chain ${status.chainId}, block ${formatNumber(status.blockNumber)}`} />
                 <Row label="Relayer wallet" value={<code className="font-mono text-xs">{status.relayer.address}</code>} sub={`${formatEth(status.relayer.balanceWei)} ETH for gas`} />
                 <Row label="Identity layer" value={status.identity === "neuro" ? "Neuro sandbox, legal identity signatures" : "Local mock provider"} />
                 <Row label="AI service" value="Anthropic API, every output a suggestion" />
@@ -256,7 +256,7 @@ export function AdminTab() {
 
       <section className="space-y-4">
         <SectionHeading num="06" title="Ask the documents" />
-        <Panel title="Question over the ToR, the progress file and the portfolio" kicker="AI suggestion with its sources" actions={<MessageCircleQuestion size={16} strokeWidth={1.75} className="text-muted" aria-hidden />}>
+        <Panel title="Question over the programme documents" kicker="AI suggestion with its sources" actions={<MessageCircleQuestion size={16} strokeWidth={1.75} className="text-muted" aria-hidden />}>
           <form
             className="flex flex-col gap-2 sm:flex-row"
             onSubmit={(e) => {
@@ -264,7 +264,7 @@ export function AdminTab() {
               void ask();
             }}
           >
-            <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="What does the ToR say about data protection for cash distributions?" className="input flex-1" aria-label="Question" />
+            <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="What is decided about data protection for cash distributions?" className="input flex-1" aria-label="Question" />
             <button type="submit" disabled={asking || !question.trim()} className="btn btn-ai rounded-full">
               {asking ? "Reading" : "Ask AI"}
             </button>

@@ -96,7 +96,7 @@ export function AppHeader() {
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 font-mono text-[11px] font-medium text-ink-2 md:inline-flex xl:hidden 2xl:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden />
-            Base Sepolia testnet
+            Test network
           </span>
           <div className="relative" ref={cardRef}>
             <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="btn btn-secondary h-10 w-10 rounded-full px-0 sm:w-auto sm:pl-3 sm:pr-4" aria-label={walletLabel}>

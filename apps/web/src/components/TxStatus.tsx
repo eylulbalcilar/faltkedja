@@ -59,7 +59,7 @@ export function TxStatus({ state }: { state: TxState }) {
           <>
             Relayer accepted the request.
             <br />
-            Usually under 10 s on testnet.
+            Usually under 10 seconds.
           </>
         ) : null}
         {state.kind === "confirmed" ? (

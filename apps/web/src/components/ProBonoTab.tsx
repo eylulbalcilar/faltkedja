@@ -122,7 +122,7 @@ export function ProBonoTab() {
     <div className="space-y-8">
       {board ? (
         <StatStrip columns={5}>
-          <Stat label="Assignments" value={board.impact.assignments} sub="in the ToR structure" />
+          <Stat label="Assignments" value={board.impact.assignments} sub="open, matched or done" />
           <Stat label="In progress" value={board.impact.inProgress} sub="matched and started" />
           <Stat label="Done" value={board.impact.done} sub="with an outcome note" />
           <Stat label="Hours delivered" value={board.impact.hoursDelivered} sub="across all assignments" />

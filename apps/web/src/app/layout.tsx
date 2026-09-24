@@ -14,7 +14,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "
 
 export const metadata: Metadata = {
   title: "Fältkedja",
-  description: "SRC blockchain prototype platform. Testnet only.",
+  description: "Verified records for the Swedish Red Cross: official messages, cash assistance, supply logistics and protected sites.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
