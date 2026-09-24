@@ -317,7 +317,7 @@ const CONTRACT_LABELS = {
   roles: "Roles",
   messageRegistry: "Message registry",
   cashTrailRegistry: "Cash trail registry",
-  supplyTrailRegistry: "Supply chain registry",
+  supplyTrailRegistry: "Supply trail registry",
   whiteFlagRegistry: "White flag registry",
 } as const;
 

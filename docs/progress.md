@@ -45,6 +45,8 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-24, copy pass on the web app: no internal wording anywhere a visitor can see. Removed from the interface: ToR references and section numbers, phase and step numbers, the stream name, MVP, the network name, and the footer links to the repository documents. Modules are now labelled by the part of the organisation they serve (field operations, programme office). The home page, footer and metadata describe what the platform does, not how the work is organised. Seed data reworded the same way. Module names are unchanged and come from the product definition; renaming is one file, `apps/web/src/lib/modules.ts`, once the Product Owner decides.
 
+- 2026-09-24, Product Owner decision: the module for ToR 2.4 is named Supply Trail in the interface and the product definition (was Supply Trail). Code identifiers, the contract name SupplyTrailRegistry and the /supply route are unchanged.
+
 ## Next
 
 - Step 11: MVP report completion, README demo script, handover package.
