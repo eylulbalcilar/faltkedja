@@ -1,39 +1,446 @@
 @import "tailwindcss";
 
-/* Design tokens. One accent, neutral surfaces, readable at low bandwidth (no images). */
-@theme {
-  --color-accent: #b91c1c;
-  --color-accent-soft: #fee2e2;
-  --color-ink: #111827;
-  --color-muted: #6b7280;
-  --color-line: #e5e7eb;
-  --color-surface: #ffffff;
-  --color-canvas: #f9fafb;
-  --color-ok: #166534;
-  --color-ok-soft: #dcfce7;
-  --color-warn: #92400e;
-  --color-warn-soft: #fef3c7;
-  --color-bad: #991b1b;
-  --color-bad-soft: #fee2e2;
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+/* Fältkedja design tokens v1.0, "paper and ledger". Light is default; dark via [data-theme="dark"].
+   Most of the screen is paper (warm, editable, private). A few things are ledger (ruled, numbered,
+   mono, permanent). Three markers carry the concept: filled square = on ledger, hollow square =
+   off-chain, dashed edge with a cool tint = AI suggestion. */
+:root {
+  /* Neutrals: paper to ink (warm) */
+  --fk-paper: #f6f4ef;
+  --fk-surface: #ffffff;
+  --fk-sunken: #eeebe4;
+  --fk-line: #dcd6cc;
+  --fk-line-strong: #b8b0a3;
+  --fk-muted: #6a6358;
+  --fk-ink-2: #3b3631;
+  --fk-ink: #1b1916;
+
+  /* Accent: derived from SRC red. Primary actions and the "on ledger" concept only.
+     The brand red itself lives only inside the logo file; the UI never paints it. */
+  --fk-accent: #b5000c;
+  --fk-accent-hover: #93000a;
+  --fk-accent-active: #7a0008;
+  --fk-accent-text: #b5000c;
+  --fk-accent-tint: #fbecea;
+  --fk-accent-line: #e9b7b2;
+  --fk-on-accent: #ffffff;
+
+  /* Semantic */
+  --fk-ok: #1d6b46;
+  --fk-ok-tint: #e7f2eb;
+  --fk-ok-line: #a9cdb7;
+  --fk-bad: #8c2a55;
+  --fk-bad-tint: #f6e8ef;
+  --fk-bad-line: #d8afc3;
+  --fk-warn: #875200;
+  --fk-warn-tint: #fbf0d9;
+  --fk-warn-line: #e3c58a;
+  --fk-ai: #3f4670;
+  --fk-ai-tint: #eef0f8;
+  --fk-ai-line: #8e96c2;
+  --fk-ai-hover: #e1e4f2;
+
+  --fk-focus: #1b1916;
+  --fk-disabled-fg: #8f877b;
+
+  /* Type. The font variables are set by next/font on the html element. */
+  --fk-font-sans: var(--font-plex-sans), "IBM Plex Sans", var(--font-plex-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --fk-font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Radius */
+  --fk-radius-sm: 2px;
+  --fk-radius-md: 4px;
+  --fk-radius-lg: 8px;
+
+  /* Elevation: borders first. Shadow only for things that float. */
+  --fk-shadow-float: 0 12px 32px rgba(27, 25, 22, 0.16), 0 2px 6px rgba(27, 25, 22, 0.08);
+  --fk-ring: 0 0 0 2px var(--fk-paper), 0 0 0 4px var(--fk-focus);
+
+  /* Layout */
+  --fk-max-content: 1200px;
+  --fk-max-reading: 680px;
+  --fk-max-verifier: 560px;
+
+  /* Motion */
+  --fk-dur-1: 150ms;
+  --fk-dur-2: 200ms;
+  --fk-dur-3: 300ms;
+  --fk-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-html {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+[data-theme="dark"] {
+  --fk-paper: #161412;
+  --fk-surface: #1f1d1a;
+  --fk-sunken: #12100e;
+  --fk-line: #34302a;
+  --fk-line-strong: #5a5248;
+  --fk-muted: #a69e92;
+  --fk-ink-2: #d2ccc2;
+  --fk-ink: #efebe4;
+  --fk-accent: #d4101a;
+  --fk-accent-hover: #e8323a;
+  --fk-accent-active: #b80d16;
+  --fk-accent-text: #ff8a80;
+  --fk-accent-tint: #2e1614;
+  --fk-accent-line: #6e2a26;
+  --fk-ok: #6bc596;
+  --fk-ok-tint: #16291f;
+  --fk-ok-line: #2d5a41;
+  --fk-bad: #e291b6;
+  --fk-bad-tint: #2e1824;
+  --fk-bad-line: #6b3653;
+  --fk-warn: #e8b45a;
+  --fk-warn-tint: #2c2210;
+  --fk-warn-line: #6a5222;
+  --fk-ai: #b5bceb;
+  --fk-ai-tint: #1c1f33;
+  --fk-ai-line: #4e5585;
+  --fk-ai-hover: #262a44;
+  --fk-focus: #efebe4;
+  --fk-disabled-fg: #6a6358;
+  --fk-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
-body {
-  font-family: var(--font-sans);
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fk-dur-1: 0ms;
+    --fk-dur-2: 0ms;
+    --fk-dur-3: 0ms;
+  }
 }
 
-/* Shared form control style used by the module forms. */
-.input {
-  width: 100%;
-  border-radius: 0.25rem;
-  border: 1px solid var(--color-line);
-  padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
-  background: var(--color-surface);
+/* Tailwind v4 theme: color roles as utilities (bg-paper, text-muted, border-line, ...). */
+@theme inline {
+  --color-paper: var(--fk-paper);
+  --color-surface: var(--fk-surface);
+  --color-sunken: var(--fk-sunken);
+  --color-line: var(--fk-line);
+  --color-line-strong: var(--fk-line-strong);
+  --color-muted: var(--fk-muted);
+  --color-ink-2: var(--fk-ink-2);
+  --color-ink: var(--fk-ink);
+  --color-accent: var(--fk-accent);
+  --color-accent-hover: var(--fk-accent-hover);
+  --color-accent-text: var(--fk-accent-text);
+  --color-accent-tint: var(--fk-accent-tint);
+  --color-accent-line: var(--fk-accent-line);
+  --color-ok: var(--fk-ok);
+  --color-ok-tint: var(--fk-ok-tint);
+  --color-ok-line: var(--fk-ok-line);
+  --color-bad: var(--fk-bad);
+  --color-bad-tint: var(--fk-bad-tint);
+  --color-bad-line: var(--fk-bad-line);
+  --color-warn: var(--fk-warn);
+  --color-warn-tint: var(--fk-warn-tint);
+  --color-warn-line: var(--fk-warn-line);
+  --color-ai: var(--fk-ai);
+  --color-ai-tint: var(--fk-ai-tint);
+  --color-ai-line: var(--fk-ai-line);
+  --color-disabled: var(--fk-disabled-fg);
+  --font-sans: var(--fk-font-sans);
+  --font-mono: var(--fk-font-mono);
+  --radius-sm: var(--fk-radius-sm);
+  --radius-md: var(--fk-radius-md);
+  --radius-lg: var(--fk-radius-lg);
+  --shadow-float: var(--fk-shadow-float);
+}
+
+@layer base {
+  html {
+    background: var(--fk-paper);
+    color: var(--fk-ink);
+  }
+  body {
+    font-family: var(--fk-font-sans);
+    font-size: 14px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--fk-ring);
+  }
+  a {
+    color: var(--fk-accent-text);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--fk-accent-hover);
+  }
+  [inert] {
+    opacity: 0.6;
+  }
+}
+
+@layer components {
+  /* Type styles from the system. */
+  .t-display {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .t-h1 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .t-h2 {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .t-h3 {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+  .t-small {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .t-label {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fk-muted);
+  }
+  .t-mono {
+    font-family: var(--fk-font-mono);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .t-code {
+    font-family: var(--fk-font-mono);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  /* Controls: 36px tall, 44px on coarse pointers. */
+  .input {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--fk-line-strong);
+    border-radius: var(--fk-radius-md);
+    background: var(--fk-surface);
+    color: var(--fk-ink);
+    font-size: 14px;
+    line-height: 22px;
+    transition: border-color var(--fk-dur-1) var(--fk-ease);
+  }
+  .input:hover {
+    border-color: var(--fk-muted);
+  }
+  .input:focus-visible {
+    border-color: var(--fk-ink);
+  }
+  .input:disabled {
+    background: var(--fk-sunken);
+    border-color: var(--fk-line);
+    color: var(--fk-disabled-fg);
+  }
+  .input.is-error {
+    border-color: var(--fk-bad);
+    box-shadow: inset 0 0 0 1px var(--fk-bad);
+  }
+  textarea.input {
+    resize: vertical;
+  }
+  @media (pointer: coarse) {
+    .input,
+    .btn {
+      min-height: 44px;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: var(--fk-radius-md);
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--fk-dur-1) var(--fk-ease),
+      border-color var(--fk-dur-1) var(--fk-ease),
+      color var(--fk-dur-1) var(--fk-ease);
+  }
+  .btn:disabled {
+    background: var(--fk-sunken);
+    border-color: var(--fk-sunken);
+    color: var(--fk-disabled-fg);
+    cursor: default;
+  }
+  .btn-primary {
+    background: var(--fk-accent);
+    border-color: var(--fk-accent);
+    color: var(--fk-on-accent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--fk-accent-hover);
+    border-color: var(--fk-accent-hover);
+  }
+  .btn-primary:active:not(:disabled) {
+    background: var(--fk-accent-active);
+    border-color: var(--fk-accent-active);
+  }
+  .btn-ink {
+    background: var(--fk-ink);
+    border-color: var(--fk-ink);
+    color: var(--fk-paper);
+  }
+  .btn-secondary {
+    background: var(--fk-surface);
+    border-color: var(--fk-line-strong);
+    color: var(--fk-ink);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--fk-sunken);
+  }
+  .btn-secondary:active:not(:disabled) {
+    background: var(--fk-line);
+  }
+  .btn-quiet {
+    background: transparent;
+    color: var(--fk-ink);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--fk-sunken);
+  }
+  .btn-danger {
+    background: var(--fk-surface);
+    border-color: var(--fk-bad-line);
+    color: var(--fk-bad);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--fk-bad-tint);
+  }
+  .btn-ai {
+    background: var(--fk-ai-tint);
+    border-color: var(--fk-ai-line);
+    color: var(--fk-ai);
+  }
+  .btn-ai:hover:not(:disabled) {
+    background: var(--fk-ai-hover);
+  }
+  .btn-icon {
+    width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: var(--fk-radius-md);
+    color: var(--fk-ink-2);
+  }
+  .btn-icon:hover {
+    background: var(--fk-sunken);
+  }
+
+  /* Surfaces */
+  .card {
+    background: var(--fk-surface);
+    border: 1px solid var(--fk-line);
+    border-radius: var(--fk-radius-lg);
+  }
+  .well {
+    background: var(--fk-sunken);
+    border-radius: var(--fk-radius-md);
+  }
+  .float {
+    box-shadow: var(--fk-shadow-float);
+  }
+
+  /* Ruled rows: the ledger look for lists and detail grids. */
+  .ruled > * + * {
+    border-top: 1px solid var(--fk-line);
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    align-items: baseline;
+  }
+  .kv > dt {
+    font-size: 13px;
+    color: var(--fk-muted);
+  }
+  .kv > dd {
+    margin: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tabs */
+  .tab {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    height: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fk-muted);
+    white-space: nowrap;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition: color var(--fk-dur-1) var(--fk-ease);
+  }
+  .tab:hover {
+    color: var(--fk-ink);
+  }
+  .tab.is-active {
+    color: var(--fk-ink);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--fk-ink);
+  }
+
+  /* Motion helpers */
+  .rise-in {
+    animation: rise-in var(--fk-dur-3) var(--fk-ease);
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .row-new {
+    animation: row-new var(--fk-dur-3) var(--fk-ease);
+  }
+  @keyframes row-new {
+    from {
+      background: var(--fk-accent-tint);
+    }
+    to {
+      background: transparent;
+    }
+  }
+}
+
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  html {
+    background: #fff;
+  }
 }

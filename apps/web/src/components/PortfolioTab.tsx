@@ -18,7 +18,9 @@ import {
 } from "@/lib/portfolio";
 import { useSession } from "@/lib/session";
 import { getJson, postSigned } from "@/lib/signedRequest";
+import { InlineError } from "./Feedback";
 import { RequireRole } from "./RequireRole";
+import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
 
 type ScoreSuggestion = { scores: Record<Criterion, number>; reasoning: Record<Criterion, string>; evidenceNeeded: string[]; summary: string };
@@ -113,18 +115,18 @@ export function PortfolioTab() {
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Entries</h2>
+          <h2 className="t-h2">Entries</h2>
           <RequireRole roles={["admin"]}>
-            <button type="button" onClick={() => open(blankEntry())} className="rounded border border-line px-3 py-1 text-sm">
+            <button type="button" onClick={() => open(blankEntry())} className="btn btn-secondary">
               New entry
             </button>
           </RequireRole>
         </div>
-        {error ? <p className="text-sm text-bad">{error}</p> : null}
+        <InlineError message={error} />
         <ul className="space-y-1">
           {entries.map((e) => (
             <li key={e.id}>
-              <button type="button" onClick={() => open(e)} className={`w-full rounded border px-3 py-2 text-left text-sm ${draft?.id === e.id ? "border-accent bg-accent-soft" : "border-line bg-surface"}`}>
+              <button type="button" onClick={() => open(e)} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${draft?.id === e.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-medium">
                     {e.id} {e.title}
@@ -132,8 +134,8 @@ export function PortfolioTab() {
                   <span className="text-xs text-muted">P{e.priority}</span>
                 </div>
                 <div className="mt-1 flex flex-wrap gap-1 text-xs">
-                  <Pill text={e.status} />
-                  <Pill text={e.goNoGo.replace("_", " ")} tone={e.goNoGo === "go" ? "ok" : e.goNoGo === "no_go" ? "bad" : "muted"} />
+                  <StatusPill status={e.status} />
+                  <StatusPill status={e.goNoGo} />
                   {e.torRef ? <span className="text-muted">ToR {e.torRef}</span> : null}
                   {averageScore(e) !== null ? <span className="text-muted">avg {averageScore(e)}</span> : <span className="text-muted">not scored</span>}
                 </div>
@@ -144,10 +146,10 @@ export function PortfolioTab() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{draft ? draft.title || "New entry" : "Entry"}</h2>
+        <h2 className="t-h2">{draft ? draft.title || "New entry" : "Entry"}</h2>
         {!draft ? <p className="text-sm text-muted">Select an entry.</p> : null}
         {draft ? (
-          <div className="space-y-3 rounded border border-line bg-surface p-4 text-sm">
+          <div className="space-y-3 card p-4 text-sm">
             <div className="grid grid-cols-3 gap-2">
               <Field label="Id">
                 <input value={draft.id} onChange={(e) => set("id", e.target.value)} disabled={!!draft.updatedAt} className="input" />
@@ -234,16 +236,16 @@ export function PortfolioTab() {
             </Field>
             <div className="flex flex-wrap gap-2">
               <RequireRole roles={["admin"]}>
-                <button type="button" disabled={saving} onClick={() => void save()} className="rounded bg-accent px-3 py-1 font-medium text-white disabled:opacity-50">
+                <button type="button" disabled={saving} onClick={() => void save()} className="btn btn-primary">
                   {saving ? "Signing and saving" : "Save (signed)"}
                 </button>
               </RequireRole>
               {draft.updatedAt ? (
                 <>
-                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("score", () => post<Suggestion<ScoreSuggestion>>("/api/ai/portfolio-score", { id: draft.id }), setScore)} className="rounded border border-line px-3 py-1 disabled:opacity-50">
+                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("score", () => post<Suggestion<ScoreSuggestion>>("/api/ai/portfolio-score", { id: draft.id }), setScore)} className="btn btn-ai">
                     {aiBusy === "score" ? "Scoring" : "Suggest scores with AI"}
                   </button>
-                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("similar", () => post<Suggestion<SimilarEntries>>("/api/ai/portfolio-similar", { id: draft.id }), setSimilar)} className="rounded border border-line px-3 py-1 disabled:opacity-50">
+                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("similar", () => post<Suggestion<SimilarEntries>>("/api/ai/portfolio-similar", { id: draft.id }), setSimilar)} className="btn btn-ai">
                     {aiBusy === "similar" ? "Comparing" : "Find similar entries with AI"}
                   </button>
                 </>
@@ -284,10 +286,6 @@ export function PortfolioTab() {
   );
 }
 
-function Pill({ text, tone = "muted" }: { text: string; tone?: "ok" | "bad" | "muted" }) {
-  const style = tone === "ok" ? "bg-ok-soft text-ok" : tone === "bad" ? "bg-bad-soft text-bad" : "bg-canvas text-muted border border-line";
-  return <span className={`rounded px-2 py-0.5 ${style}`}>{text}</span>;
-}
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (

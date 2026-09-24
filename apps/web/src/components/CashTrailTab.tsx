@@ -28,8 +28,10 @@ import { useSession } from "@/lib/session";
 import { formatChainTime } from "@/lib/verifyInput";
 import { signCall } from "@/lib/wallet";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { InlineError } from "./Feedback";
 import { RequireRole } from "./RequireRole";
 import { SuggestionLabel } from "./SuggestionLabel";
+import { Timeline } from "./Timeline";
 import { TxStatus, type TxState } from "./TxStatus";
 
 type Pending =
@@ -203,8 +205,8 @@ export function CashTrailTab() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Distributions</h2>
-        {error ? <p className="text-sm text-bad">{error}</p> : null}
+        <h2 className="t-h2">Distributions</h2>
+        <InlineError message={error} />
         <ul className="space-y-1">
           {list.length === 0 ? <li className="text-sm text-muted">No distributions yet.</li> : null}
           {list.map((d) => (
@@ -212,7 +214,7 @@ export function CashTrailTab() {
               <button
                 type="button"
                 onClick={() => void select(d.id)}
-                className={`w-full rounded border px-3 py-2 text-left text-sm ${selected?.id === d.id ? "border-accent bg-accent-soft" : "border-line bg-surface"}`}
+                className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${selected?.id === d.id ? "border-ink bg-paper" : "border-line bg-surface"}`}
               >
                 <span className="font-medium">{d.reference}</span>
                 <span className="ml-2 text-muted">{d.currency}</span>
@@ -238,7 +240,7 @@ export function CashTrailTab() {
             <Field label="Notes (public, no personal data)">
               <input value={notes} onChange={(e) => setNotes(e.target.value)} className="input" />
             </Field>
-            <button type="button" onClick={() => void prepareOpen()} className="rounded bg-accent px-3 py-1 text-sm font-medium text-white">
+            <button type="button" onClick={() => void prepareOpen()} className="btn btn-primary">
               Open
             </button>
           </Panel>
@@ -247,7 +249,7 @@ export function CashTrailTab() {
         <Panel title="Ask about the distributions">
           <div className="flex gap-2">
             <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="How much has reached recipients this week?" className="input flex-1" />
-            <button type="button" disabled={!question.trim() || aiBusy !== null} onClick={() => void runAi("query", () => cashAiApi.query(question), setAnswer)} className="rounded border border-line px-3 py-1 text-sm disabled:opacity-50">
+            <button type="button" disabled={!question.trim() || aiBusy !== null} onClick={() => void runAi("query", () => cashAiApi.query(question), setAnswer)} className="btn btn-ai">
               {aiBusy === "query" ? "Asking" : "Ask AI"}
             </button>
           </div>
@@ -263,7 +265,7 @@ export function CashTrailTab() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">{selected ? `Timeline: ${selected.reference}` : "Timeline"}</h2>
+        <h2 className="t-h2">{selected ? `Timeline: ${selected.reference}` : "Timeline"}</h2>
         {!selected ? <p className="text-sm text-muted">Select a distribution.</p> : null}
         {selected ? (
           <>
@@ -271,29 +273,19 @@ export function CashTrailTab() {
               {selected.currency}. Allocation hash <code className="font-mono">{selected.allocationHash.slice(0, 18)}...</code>.{" "}
               {selected.opened ? `Opened ${formatChainTime(selected.openedAt)}.` : "Not opened on-chain yet."}
             </p>
-            <ol className="space-y-2">
-              {selected.steps.map((s) => (
-                <li key={s.index} className="rounded border border-line bg-surface p-3 text-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="font-medium">
-                      {s.index}. {STEP_LABELS[s.stepType]}
-                    </span>
-                    <span className="font-mono">{formatAmount(s.amount, selected.currency)}</span>
-                  </div>
-                  <p className="text-xs text-muted">
-                    {formatChainTime(s.recordedAt)} by <code className="font-mono">{s.actor.slice(0, 10)}...</code>
-                  </p>
-                  {s.detail && Object.keys(s.detail).length ? (
-                    <p className="mt-1 text-xs">
-                      {Object.entries(s.detail)
-                        .map(([k, v]) => `${k}: ${v}`)
-                        .join(", ")}
-                    </p>
-                  ) : null}
-                  {s.stepType === "recipient" ? <p className="mt-1 text-xs text-muted">Recipient record held off-chain in the identity layer. Only a salted hash is on the ledger.</p> : null}
-                </li>
-              ))}
-            </ol>
+            <Timeline
+              entries={selected.steps.map((s) => ({
+                index: `#${String(s.index + 1).padStart(2, "0")}`,
+                type: STEP_LABELS[s.stepType],
+                actor: `${s.actor.slice(0, 6)}…${s.actor.slice(-4)}`,
+                detail: s.detail && Object.keys(s.detail).length ? Object.entries(s.detail).map(([k, v]) => `${k}: ${v}`).join(", ") : undefined,
+                amount: formatAmount(s.amount, selected.currency),
+                time: formatChainTime(s.recordedAt),
+                offChain: s.stepType === "recipient",
+              }))}
+              next={selected.steps.length && selected.steps[selected.steps.length - 1].stepType !== "recipient" ? "Next step: the partner society records partner and recipient steps." : undefined}
+              empty="Not opened on the ledger yet."
+            />
 
             {selected.opened && stepTypesForRole.length ? (
               <Panel title="Record a step">
@@ -334,7 +326,7 @@ export function CashTrailTab() {
                     <Field label="Batch (public)">
                       <input value={detailA} onChange={(e) => setDetailA(e.target.value)} className="input" />
                     </Field>
-                    <div className="rounded border border-warn/30 bg-warn-soft p-2 text-xs text-warn">
+                    <div className="rounded border border-warn-line bg-warn-tint p-2 text-xs text-warn">
                       Recipient record: stored off-chain in the identity layer, never on the ledger.
                       <div className="mt-1 grid grid-cols-2 gap-2">
                         <input value={recipientRef} onChange={(e) => setRecipientRef(e.target.value)} placeholder="recipient reference" className="input" />
@@ -343,17 +335,17 @@ export function CashTrailTab() {
                     </div>
                   </>
                 ) : null}
-                <button type="button" onClick={() => void prepareStep()} className="rounded bg-accent px-3 py-1 text-sm font-medium text-white">
+                <button type="button" onClick={() => void prepareStep()} className="btn btn-primary">
                   Record
                 </button>
               </Panel>
             ) : null}
 
             <div className="flex flex-wrap gap-2">
-              <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("anomalies", () => cashAiApi.anomalies(selected.id), setAnomalies)} className="rounded border border-line px-3 py-1 text-sm disabled:opacity-50">
+              <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("anomalies", () => cashAiApi.anomalies(selected.id), setAnomalies)} className="btn btn-ai">
                 {aiBusy === "anomalies" ? "Checking" : "Check for anomalies with AI"}
               </button>
-              <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("report", () => cashAiApi.report(selected.id), setReport)} className="rounded border border-line px-3 py-1 text-sm disabled:opacity-50">
+              <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("report", () => cashAiApi.report(selected.id), setReport)} className="btn btn-ai">
                 {aiBusy === "report" ? "Drafting" : "Draft donor report with AI"}
               </button>
             </div>
@@ -425,7 +417,7 @@ export function CashTrailTab() {
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="space-y-2 rounded border border-line bg-surface p-4">
+    <div className="space-y-2 card p-4">
       <h3 className="text-sm font-semibold">{title}</h3>
       {children}
     </div>

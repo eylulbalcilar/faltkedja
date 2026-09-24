@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { cashApi, formatAmount, STEP_LABELS, type DistributionView } from "@/lib/cashApi";
 import { formatChainTime } from "@/lib/verifyInput";
+import { InlineError } from "./Feedback";
 
 export function CashLookup() {
   const [key, setKey] = useState("");
@@ -31,16 +32,16 @@ export function CashLookup() {
           e.preventDefault();
           void lookup();
         }}
-        className="flex gap-2 rounded border border-line bg-surface p-4"
+        className="flex gap-2 card p-4"
       >
         <input value={key} onChange={(e) => setKey(e.target.value)} placeholder="Programme reference or distribution id" className="input flex-1" />
-        <button type="submit" disabled={busy || !key.trim()} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">
+        <button type="submit" disabled={busy || !key.trim()} className="btn btn-primary">
           {busy ? "Looking up" : "Look up"}
         </button>
       </form>
-      {error ? <p className="text-sm text-bad">{error}</p> : null}
+      <InlineError message={error} />
       {view ? (
-        <div className="rounded border border-line bg-surface p-4 text-sm">
+        <div className="card p-4 text-sm">
           <p className="font-medium">
             {view.reference} <span className="text-muted">{view.currency}</span>
           </p>

@@ -15,7 +15,9 @@ import { formatChainTime } from "@/lib/verifyInput";
 import { signCall } from "@/lib/wallet";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { HashDisplay } from "./HashDisplay";
+import { InlineError } from "./Feedback";
 import { RequireRole } from "./RequireRole";
+import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
 import { TxStatus, type TxState } from "./TxStatus";
 
@@ -111,9 +113,9 @@ export function MessagesTab() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Compose</h2>
+        <h2 className="t-h2">Compose</h2>
         <RequireRole roles={["communicator"]}>
-          <div className="space-y-3 rounded border border-line bg-surface p-4">
+          <div className="space-y-3 card p-4">
             <label className="block text-sm">
               <span className="text-muted">Brief for a draft (optional)</span>
               <textarea
@@ -133,7 +135,7 @@ export function MessagesTab() {
                 type="button"
                 disabled={!brief.trim() || aiBusy !== null}
                 onClick={() => void runAi("draft", () => aiApi.draft(brief, language), setDraft)}
-                className="rounded border border-line px-3 py-1 disabled:opacity-50"
+                className="btn btn-ai"
               >
                 {aiBusy === "draft" ? "Drafting" : "Draft with AI"}
               </button>
@@ -170,7 +172,7 @@ export function MessagesTab() {
                 type="button"
                 disabled={!hash || aiBusy !== null}
                 onClick={() => void runAi("flag", () => aiApi.flag(text), setFlag)}
-                className="rounded border border-line px-3 py-1 disabled:opacity-50"
+                className="btn btn-ai"
               >
                 {aiBusy === "flag" ? "Checking" : "Check draft with AI"}
               </button>
@@ -185,7 +187,7 @@ export function MessagesTab() {
                     setTranslations,
                   )
                 }
-                className="rounded border border-line px-3 py-1 disabled:opacity-50"
+                className="btn btn-ai"
               >
                 {aiBusy === "translate" ? "Translating" : "Translate with AI"}
               </button>
@@ -193,12 +195,12 @@ export function MessagesTab() {
                 type="button"
                 disabled={!hash || tx.kind === "signing" || tx.kind === "relaying"}
                 onClick={() => hash && setPending({ action: "publish", hash, text, language })}
-                className="rounded bg-accent px-3 py-1 font-medium text-white disabled:opacity-50"
+                className="btn btn-primary"
               >
                 Publish
               </button>
             </div>
-            {aiError ? <p className="text-sm text-bad">{aiError}</p> : null}
+            <InlineError message={aiError} title="AI request failed" />
             {flag ? (
               <SuggestionLabel>
                 <p>
@@ -239,12 +241,12 @@ export function MessagesTab() {
             ) : null}
             <TxStatus state={tx} />
             {unrecorded ? (
-              <div className="rounded border border-warn/30 bg-warn-soft p-3 text-sm text-warn">
+              <div className="rounded border border-warn-line bg-warn-tint p-3 text-sm text-warn">
                 The proof is on-chain but the text is not in the index yet ({unrecorded.error}).
                 <button
                   type="button"
                   onClick={() => void recordText(unrecorded.text, unrecorded.language).then(refresh)}
-                  className="ml-2 underline"
+                  className="btn btn-secondary ml-2 h-8 min-h-0"
                 >
                   Record the text again
                 </button>
@@ -255,12 +257,12 @@ export function MessagesTab() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Published</h2>
-        {listError ? <p className="text-sm text-bad">{listError}</p> : null}
+        <h2 className="t-h2">Published</h2>
+        <InlineError message={listError} title="Could not load" />
         {messages.length === 0 && !listError ? <p className="text-sm text-muted">Nothing published yet.</p> : null}
         <ul className="space-y-2">
           {messages.map((m) => (
-            <li key={m.hash} className="rounded border border-line bg-surface p-3 text-sm">
+            <li key={m.hash} className="card p-3 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-base font-semibold tracking-widest">{m.shortCode}</span>
                 <StatusPill status={m.status} />
@@ -308,13 +310,3 @@ export function MessagesTab() {
   );
 }
 
-export function StatusPill({ status }: { status: IndexedMessage["status"] }) {
-  const style =
-    status === "authentic"
-      ? "bg-ok-soft text-ok"
-      : status === "revoked"
-        ? "bg-warn-soft text-warn"
-        : "bg-bad-soft text-bad";
-  const label = status === "authentic" ? "Authentic" : status === "revoked" ? "Revoked" : "Not found";
-  return <span className={`rounded px-2 py-0.5 text-xs font-medium ${style}`}>{label}</span>;
-}

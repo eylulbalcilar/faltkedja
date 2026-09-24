@@ -27,7 +27,9 @@ import {
   type WhiteFlagCheck,
 } from "@/lib/whiteflagApi";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { InlineError } from "./Feedback";
 import { RequireRole } from "./RequireRole";
+import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
 import { TxStatus, type TxState } from "./TxStatus";
 
@@ -175,8 +177,8 @@ export function WhiteFlagTab() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Notifications</h2>
-        {error ? <p className="text-sm text-bad">{error}</p> : null}
+        <h2 className="t-h2">Notifications</h2>
+        <InlineError message={error} />
         <ul className="space-y-1">
           {list.length === 0 ? <li className="text-sm text-muted">No notifications yet.</li> : null}
           {list.map((n) => (
@@ -184,7 +186,7 @@ export function WhiteFlagTab() {
               <button
                 type="button"
                 onClick={() => void select(n.id)}
-                className={`w-full rounded border px-3 py-2 text-left text-sm ${selected?.id === n.id ? "border-accent bg-accent-soft" : "border-line bg-surface"}`}
+                className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${selected?.id === n.id ? "border-ink bg-paper" : "border-line bg-surface"}`}
               >
                 <span className="font-medium">{n.reference}</span>
                 <span className="ml-2 text-muted">
@@ -230,10 +232,10 @@ export function WhiteFlagTab() {
               <input value={externalRef} onChange={(e) => setExternalRef(e.target.value)} placeholder="protocol identifier, if any" className="input" />
             </Field>
             <div className="flex flex-wrap gap-2">
-              <button type="button" disabled={aiBusy || !document.trim()} onClick={() => void runCheck()} className="rounded border border-line px-3 py-1 text-sm disabled:opacity-50">
+              <button type="button" disabled={aiBusy || !document.trim()} onClick={() => void runCheck()} className="btn btn-ai">
                 {aiBusy ? "Checking" : "Check text with AI"}
               </button>
-              <button type="button" disabled={preparing} onClick={() => void prepareRegister()} className="rounded bg-accent px-3 py-1 text-sm font-medium text-white disabled:opacity-50">
+              <button type="button" disabled={preparing} onClick={() => void prepareRegister()} className="btn btn-primary">
                 {preparing ? "Signing with legal identity" : "Register"}
               </button>
             </div>
@@ -265,11 +267,11 @@ export function WhiteFlagTab() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">{selected ? `Notification: ${selected.reference}` : "Notification"}</h2>
+        <h2 className="t-h2">{selected ? `Notification: ${selected.reference}` : "Notification"}</h2>
         {!selected ? <p className="text-sm text-muted">Select a notification.</p> : null}
         {selected ? (
           <>
-            <div className="rounded border border-line bg-surface p-3 text-sm">
+            <div className="card p-3 text-sm">
               <div className="flex items-center justify-between">
                 <span className="font-medium">
                   {ENTITY_LABELS[selected.entityType]}: {selected.entityLabel}
@@ -284,13 +286,13 @@ export function WhiteFlagTab() {
                 {selected.externalRef ? ` Protocol reference ${selected.externalRef}.` : ""}
               </p>
               <p className="mt-1 text-xs">
-                Legal identity signature: <SignatureState state={selected.signatureCheck.state} /> {selected.signatureCheck.legalId ? <code className="font-mono text-muted">{selected.signatureCheck.legalId}</code> : null}
+                Legal identity signature: <StatusPill status={selected.signatureCheck.state} /> {selected.signatureCheck.legalId ? <code className="font-mono text-muted">{selected.signatureCheck.legalId}</code> : null}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted">Status at</span>
               <input type="datetime-local" value={atLocal} onChange={(e) => setAtLocal(e.target.value)} className="input w-auto" />
-              <button type="button" onClick={() => void select(selected.id, atLocal ? toUnixSeconds(atLocal) : undefined)} className="rounded border border-line px-3 py-1">
+              <button type="button" onClick={() => void select(selected.id, atLocal ? toUnixSeconds(atLocal) : undefined)} className="btn btn-secondary">
                 Check
               </button>
               <span className="text-xs text-muted">{selected.at === "now" ? "showing status now" : `showing status at ${formatChainTime(selected.at)}`}</span>
@@ -300,7 +302,7 @@ export function WhiteFlagTab() {
                 <button
                   type="button"
                   onClick={() => setPending({ action: "withdraw", role: "programme", id: selected.id, lines: [{ label: "Reference", value: selected.reference }, { label: "Action", value: "withdraw the notification; the record stays" }] })}
-                  className="rounded border border-line px-3 py-1 text-sm"
+                  className="btn btn-danger"
                 >
                   Withdraw
                 </button>
@@ -323,19 +325,11 @@ export function WhiteFlagTab() {
   );
 }
 
-export function StatusPill({ status }: { status: NotificationView["status"] }) {
-  const style = status === "active" ? "bg-ok-soft text-ok" : status === "not_found" || status === "withdrawn" ? "bg-bad-soft text-bad" : "bg-warn-soft text-warn";
-  return <span className={`rounded px-2 py-0.5 text-xs font-medium ${style}`}>{status.replace(/_/g, " ")}</span>;
-}
 
-export function SignatureState({ state }: { state: NotificationView["signatureCheck"]["state"] }) {
-  const style = state === "verified" ? "bg-ok-soft text-ok" : state === "invalid" ? "bg-bad-soft text-bad" : "bg-warn-soft text-warn";
-  return <span className={`rounded px-2 py-0.5 text-xs font-medium ${style}`}>{state.replace(/_/g, " ")}</span>;
-}
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="space-y-2 rounded border border-line bg-surface p-4">
+    <div className="space-y-2 card p-4">
       <h3 className="text-sm font-semibold">{title}</h3>
       {children}
     </div>

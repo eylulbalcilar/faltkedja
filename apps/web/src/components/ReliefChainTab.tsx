@@ -16,8 +16,11 @@ import { useSession } from "@/lib/session";
 import { formatChainTime } from "@/lib/verifyInput";
 import { signCall } from "@/lib/wallet";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { InlineError } from "./Feedback";
 import { RequireRole } from "./RequireRole";
+import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
+import { Timeline } from "./Timeline";
 import { TxStatus, type TxState } from "./TxStatus";
 
 type Pending =
@@ -167,8 +170,8 @@ export function SupplyTrailTab() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Items</h2>
-        {error ? <p className="text-sm text-bad">{error}</p> : null}
+        <h2 className="t-h2">Items</h2>
+        <InlineError message={error} />
         <ul className="space-y-1">
           {list.length === 0 ? <li className="text-sm text-muted">No items yet.</li> : null}
           {list.map((i) => (
@@ -176,7 +179,7 @@ export function SupplyTrailTab() {
               <button
                 type="button"
                 onClick={() => void select(i.id)}
-                className={`w-full rounded border px-3 py-2 text-left text-sm ${selected?.id === i.id ? "border-accent bg-accent-soft" : "border-line bg-surface"}`}
+                className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${selected?.id === i.id ? "border-ink bg-paper" : "border-line bg-surface"}`}
               >
                 <span className="font-medium">{i.reference}</span>
                 <span className="ml-2 text-muted">{i.description}</span>
@@ -204,14 +207,14 @@ export function SupplyTrailTab() {
                 <input value={plan} onChange={(e) => setPlan(e.target.value)} placeholder="Warehouse Stockholm, Distribution point A" className="input" />
               </Field>
             </div>
-            <button type="button" onClick={() => void prepareRegister()} className="rounded bg-accent px-3 py-1 text-sm font-medium text-white">
+            <button type="button" onClick={() => void prepareRegister()} className="btn btn-primary">
               Register
             </button>
           </Panel>
         </RequireRole>
 
         <Panel title="Shortage forecast">
-          <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("shortages", () => supplyAiApi.shortages(), setShortages)} className="rounded border border-line px-3 py-1 text-sm disabled:opacity-50">
+          <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("shortages", () => supplyAiApi.shortages(), setShortages)} className="btn btn-ai">
             {aiBusy === "shortages" ? "Forecasting" : "Forecast shortages with AI"}
           </button>
           {shortages ? (
@@ -235,7 +238,7 @@ export function SupplyTrailTab() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">{selected ? `Custody: ${selected.reference}` : "Custody"}</h2>
+        <h2 className="t-h2">{selected ? `Custody: ${selected.reference}` : "Custody"}</h2>
         {!selected ? <p className="text-sm text-muted">Select an item.</p> : null}
         {selected ? (
           <>
@@ -251,23 +254,18 @@ export function SupplyTrailTab() {
                 </>
               ) : null}
             </p>
-            <ol className="space-y-2">
-              {selected.transfers.map((t) => (
-                <li key={t.index} className="rounded border border-line bg-surface p-3 text-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="font-medium">
-                      {t.index}. {t.location ?? "unknown location"}
-                    </span>
-                    <span className={`rounded px-2 py-0.5 text-xs ${t.status === "accepted" ? "bg-ok-soft text-ok" : t.status === "pending" ? "bg-warn-soft text-warn" : "bg-bad-soft text-bad"}`}>{t.status}</span>
-                  </div>
-                  <p className="text-xs text-muted">
-                    from <code className="font-mono">{t.from.slice(0, 10)}...</code> to <code className="font-mono">{t.to.slice(0, 10)}...</code>, handed over {formatChainTime(t.handedOverAt)}
-                    {t.status === "accepted" ? `, accepted ${formatChainTime(t.acceptedAt)}` : ""}
-                    {t.status === "cancelled" ? `, cancelled ${formatChainTime(t.cancelledAt)}` : ""}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <Timeline
+              entries={selected.transfers.map((t) => ({
+                index: `#${String(t.index + 1).padStart(2, "0")}`,
+                type: t.location ?? "Unknown location",
+                actor: `${t.from.slice(0, 6)}…${t.from.slice(-4)} to ${t.to.slice(0, 6)}…${t.to.slice(-4)}`,
+                detail: `Handed over ${formatChainTime(t.handedOverAt)}${t.status === "accepted" ? `, accepted ${formatChainTime(t.acceptedAt)}` : ""}${t.status === "cancelled" ? `, cancelled ${formatChainTime(t.cancelledAt)}` : ""}.`,
+                trailing: <StatusPill status={t.status} />,
+                time: formatChainTime(t.handedOverAt),
+              }))}
+              next={hasPending ? `Waiting for ${selected.pendingCustodian.slice(0, 6)}…${selected.pendingCustodian.slice(-4)} to accept.` : selected.plan.length > selected.transfers.filter((t) => t.status === "accepted").length ? `Next planned stop: ${selected.plan[selected.transfers.filter((t) => t.status === "accepted").length] ?? "none"}.` : undefined}
+              empty="No custody transfers yet. The registering logistics account holds the item."
+            />
 
             {selected.registered && isCustodian && !hasPending ? (
               <Panel title="Hand over (you are the custodian)">
@@ -277,7 +275,7 @@ export function SupplyTrailTab() {
                 <Field label="Location (warehouse or distribution point)">
                   <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Warehouse Stockholm" className="input" />
                 </Field>
-                <button type="button" onClick={() => void prepareHandOver()} className="rounded bg-accent px-3 py-1 text-sm font-medium text-white">
+                <button type="button" onClick={() => void prepareHandOver()} className="btn btn-primary">
                   Hand over
                 </button>
               </Panel>
@@ -286,7 +284,7 @@ export function SupplyTrailTab() {
               <button
                 type="button"
                 onClick={() => setPending({ action: "cancel", role: "logistics", id: selected.id, lines: [{ label: "Item", value: selected.reference }, { label: "Action", value: "cancel the pending hand over" }] })}
-                className="rounded border border-line px-3 py-1 text-sm"
+                className="btn btn-danger"
               >
                 Cancel pending hand over
               </button>
@@ -295,13 +293,13 @@ export function SupplyTrailTab() {
               <button
                 type="button"
                 onClick={() => setPending({ action: "accept", role: "partnerSociety", id: selected.id, lines: [{ label: "Item", value: selected.reference }, { label: "Action", value: "accept custody" }] })}
-                className="rounded bg-accent px-3 py-1 text-sm font-medium text-white"
+                className="btn btn-primary"
               >
                 Accept custody
               </button>
             ) : null}
 
-            <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("inconsistencies", () => supplyAiApi.inconsistencies(selected.id), setInconsistencies)} className="rounded border border-line px-3 py-1 text-sm disabled:opacity-50">
+            <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("inconsistencies", () => supplyAiApi.inconsistencies(selected.id), setInconsistencies)} className="btn btn-ai">
               {aiBusy === "inconsistencies" ? "Comparing" : "Compare plan and actual with AI"}
             </button>
             {inconsistencies ? (
@@ -340,7 +338,7 @@ export function SupplyTrailTab() {
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="space-y-2 rounded border border-line bg-surface p-4">
+    <div className="space-y-2 card p-4">
       <h3 className="text-sm font-semibold">{title}</h3>
       {children}
     </div>

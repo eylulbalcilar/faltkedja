@@ -8,8 +8,9 @@ import { aiApi, messagesApi, type FakeFlag, type IndexedMessage, type Suggestion
 import { RelayerError } from "@/lib/relayer";
 import { shortCode } from "@/lib/shortcode";
 import { classifyVerifyInput, formatChainTime } from "@/lib/verifyInput";
+import { InlineError } from "./Feedback";
 import { HashDisplay } from "./HashDisplay";
-import { StatusPill } from "./MessagesTab";
+import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
 
 type Result = { verified: VerifiedMessage; official: IndexedMessage | null; pastedText: string | null };
@@ -79,7 +80,7 @@ export function VerifierForm() {
           e.preventDefault();
           void check();
         }}
-        className="space-y-2 rounded border border-line bg-surface p-4"
+        className="space-y-2 card p-4"
       >
         <label className="block text-sm">
           <span className="text-muted">Paste the message exactly as you received it, or type its short code or hash</span>
@@ -90,16 +91,16 @@ export function VerifierForm() {
             className="mt-1 w-full rounded border border-line p-2 font-mono text-sm"
           />
         </label>
-        <button type="submit" disabled={busy || !input.trim()} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">
+        <button type="submit" disabled={busy || !input.trim()} className="btn btn-primary">
           {busy ? "Checking" : "Check"}
         </button>
         <p className="text-xs text-muted">The text is hashed in your browser. Only the hash is looked up. Nothing you paste is stored.</p>
       </form>
 
-      {error ? <p className="text-sm text-bad">{error}</p> : null}
+      <InlineError message={error} />
 
       {result ? (
-        <div className="space-y-3 rounded border border-line bg-surface p-4">
+        <div className="space-y-3 card p-4">
           <div className="flex items-center gap-3">
             <StatusPill status={result.verified.status} />
             <span className="text-sm text-muted">
@@ -137,7 +138,7 @@ export function VerifierForm() {
           ) : null}
           {result.pastedText ? (
             <div>
-              <button type="button" disabled={flagBusy} onClick={() => void runFlag(result.pastedText!)} className="rounded border border-line px-3 py-1 text-sm disabled:opacity-50">
+              <button type="button" disabled={flagBusy} onClick={() => void runFlag(result.pastedText!)} className="btn btn-secondary">
                 {flagBusy ? "Checking with AI" : "Does this look like a scam? Ask the AI"}
               </button>
               {flag ? (

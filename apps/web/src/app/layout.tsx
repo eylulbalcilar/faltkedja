@@ -1,11 +1,16 @@
-// Root layout: header with the product name and wallet panel, module tabs, page body.
-// The session provider sits here so every page can read the active key and its roles.
+// Root layout: fonts (IBM Plex, self hosted by the framework at build time), the app
+// header with tabs and wallet, the page body, and the footer. The session provider sits
+// here so every page can read the active key and its roles.
 import type { Metadata } from "next";
-import Link from "next/link";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-import { Nav } from "@/components/Nav";
-import { WalletPanel } from "@/components/WalletPanel";
+import { AppFooter } from "@/components/AppFooter";
+import { AppHeader } from "@/components/AppHeader";
 import { SessionProvider } from "@/lib/session";
+
+const plexSans = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
+const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600"], variable: "--font-plex-arabic", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Fältkedja",
@@ -14,23 +19,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen">
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${plexArabic.variable}`}>
+      <body className="flex min-h-screen flex-col">
         <SessionProvider>
-          <div className="mx-auto max-w-6xl px-4">
-            <header className="flex flex-wrap items-center justify-between gap-3 py-4">
-              <Link href="/" className="text-xl font-semibold">
-                Fältkedja <span className="ml-2 rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Base Sepolia testnet</span>
-              </Link>
-              <WalletPanel />
-            </header>
-            <Nav />
-            <main className="py-6">{children}</main>
-            <footer className="border-t border-line py-4 text-xs text-muted">
-              Swedish Red Cross, Blockchain Exploration and Validation Stream, Phase 1. Prototype on a public testnet: no
-              production systems, no beneficiary data.
-            </footer>
-          </div>
+          <AppHeader />
+          <main className="mx-auto w-full max-w-[var(--fk-max-content)] flex-1 px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+          <AppFooter />
         </SessionProvider>
       </body>
     </html>

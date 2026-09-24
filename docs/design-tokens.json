@@ -1,0 +1,44 @@
+{
+  "color": {
+    "light": {
+      "paper": "#F6F4EF", "surface": "#FFFFFF", "sunken": "#EEEBE4", "line": "#DCD6CC", "lineStrong": "#B8B0A3",
+      "muted": "#6A6358", "ink2": "#3B3631", "ink": "#1B1916",
+      "brandRed": "#E3000B", "accent": "#B5000C", "accentHover": "#93000A", "accentText": "#B5000C", "accentTint": "#FBECEA", "accentLine": "#E9B7B2", "onAccent": "#FFFFFF",
+      "ok": "#1D6B46", "okTint": "#E7F2EB", "okLine": "#A9CDB7",
+      "bad": "#8C2A55", "badTint": "#F6E8EF", "badLine": "#D8AFC3",
+      "warn": "#875200", "warnTint": "#FBF0D9", "warnLine": "#E3C58A",
+      "ai": "#3F4670", "aiTint": "#EEF0F8", "aiLine": "#8E96C2",
+      "focus": "#1B1916"
+    },
+    "dark": {
+      "paper": "#161412", "surface": "#1F1D1A", "sunken": "#12100E", "line": "#34302A", "lineStrong": "#5A5248",
+      "muted": "#A69E92", "ink2": "#D2CCC2", "ink": "#EFEBE4",
+      "accent": "#D4101A", "accentHover": "#E8323A", "accentText": "#FF8A80", "accentTint": "#2E1614", "accentLine": "#6E2A26", "onAccent": "#FFFFFF",
+      "ok": "#6BC596", "okTint": "#16291F", "okLine": "#2D5A41",
+      "bad": "#E291B6", "badTint": "#2E1824", "badLine": "#6B3653",
+      "warn": "#E8B45A", "warnTint": "#2C2210", "warnLine": "#6A5222",
+      "ai": "#B5BCEB", "aiTint": "#1C1F33", "aiLine": "#4E5585",
+      "focus": "#EFEBE4"
+    }
+  },
+  "font": {
+    "sans": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+    "mono": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace"
+  },
+  "type": {
+    "display": { "size": 32, "lineHeight": 40, "weight": 600, "tracking": "-0.02em" },
+    "h1": { "size": 24, "lineHeight": 32, "weight": 600, "tracking": "-0.01em" },
+    "h2": { "size": 18, "lineHeight": 26, "weight": 600, "tracking": "-0.005em" },
+    "h3": { "size": 15, "lineHeight": 22, "weight": 600, "tracking": "0" },
+    "body": { "size": 14, "lineHeight": 22, "weight": 400, "tracking": "0" },
+    "small": { "size": 12, "lineHeight": 18, "weight": 400, "tracking": "0" },
+    "label": { "size": 11, "lineHeight": 16, "weight": 500, "tracking": "0.06em", "transform": "uppercase" },
+    "mono": { "size": 13, "lineHeight": 20, "weight": 400, "family": "mono" },
+    "code": { "size": 24, "lineHeight": 32, "weight": 500, "tracking": "0.08em", "family": "mono" }
+  },
+  "space": { "1": 4, "2": 8, "3": 12, "4": 16, "5": 24, "6": 32, "7": 48, "8": 64, "9": 96 },
+  "radius": { "sm": 2, "md": 4, "lg": 8, "pill": 999 },
+  "shadow": { "float": "0 12px 32px rgba(27,25,22,0.16), 0 2px 6px rgba(27,25,22,0.08)" },
+  "layout": { "maxContent": 1200, "maxReading": 680, "maxVerifier": 560, "gutter": 24, "marginDesktop": 48, "marginTablet": 32, "marginPhone": 16, "control": 36, "target": 44 },
+  "motion": { "fast": 150, "base": 200, "slow": 300, "ease": "cubic-bezier(0.2, 0, 0, 1)" }
+}

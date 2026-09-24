@@ -7,6 +7,7 @@ import type { Suggestion } from "@/lib/messagesApi";
 import type { Report, ReportKind } from "@/lib/reporting";
 import { useSession } from "@/lib/session";
 import { getJson, postSigned } from "@/lib/signedRequest";
+import { InlineError } from "./Feedback";
 import { RequireRole } from "./RequireRole";
 import { SuggestionLabel } from "./SuggestionLabel";
 
@@ -103,13 +104,13 @@ export function ReportingTab() {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Saved reports</h2>
-        {error ? <p className="text-sm text-bad">{error}</p> : null}
+        <h2 className="t-h2">Saved reports</h2>
+        <InlineError message={error} />
         <ul className="space-y-1">
           {reports.length === 0 ? <li className="text-sm text-muted">No reports yet.</li> : null}
           {reports.map((r) => (
             <li key={r.id}>
-              <button type="button" onClick={() => open(r)} className={`w-full rounded border px-3 py-2 text-left text-sm ${selected?.id === r.id ? "border-accent bg-accent-soft" : "border-line bg-surface"}`}>
+              <button type="button" onClick={() => open(r)} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${selected?.id === r.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
                 <span className="font-medium">{r.title}</span>
                 <span className="ml-2 text-xs text-muted">
                   {r.kind}, {r.periodLabel}
@@ -118,14 +119,14 @@ export function ReportingTab() {
             </li>
           ))}
         </ul>
-        <button type="button" onClick={() => { setSelected(null); setTitle(""); setMarkdown(""); setDraft(null); }} className="rounded border border-line px-3 py-1 text-sm">
+        <button type="button" onClick={() => { setSelected(null); setTitle(""); setMarkdown(""); setDraft(null); }} className="btn btn-secondary">
           New report
         </button>
       </section>
 
       <section className="space-y-3 lg:col-span-2">
-        <h2 className="text-lg font-semibold">{selected ? "Edit report" : "New report"}</h2>
-        <div className="space-y-3 rounded border border-line bg-surface p-4 text-sm">
+        <h2 className="t-h2">{selected ? "Edit report" : "New report"}</h2>
+        <div className="space-y-3 card p-4 text-sm">
           <div className="flex flex-wrap items-end gap-2">
             <label className="block">
               <span className="text-muted">Kind</span>
@@ -138,7 +139,7 @@ export function ReportingTab() {
               <span className="text-muted">Period label</span>
               <input value={periodLabel} onChange={(e) => setPeriodLabel(e.target.value)} placeholder="week 39, 2026 or September 2026" className="input mt-1" />
             </label>
-            <button type="button" disabled={busy !== null} onClick={() => void generate()} className="rounded border border-line px-3 py-1 disabled:opacity-50">
+            <button type="button" disabled={busy !== null} onClick={() => void generate()} className="btn btn-ai">
               {busy === "draft" ? "Drafting" : "Draft with AI"}
             </button>
           </div>
@@ -159,14 +160,14 @@ export function ReportingTab() {
           </label>
           <div className="flex flex-wrap gap-2">
             <RequireRole roles={["admin"]}>
-              <button type="button" disabled={busy !== null || !title.trim() || !markdown.trim()} onClick={() => void save()} className="rounded bg-accent px-3 py-1 font-medium text-white disabled:opacity-50">
+              <button type="button" disabled={busy !== null || !title.trim() || !markdown.trim()} onClick={() => void save()} className="btn btn-primary">
                 {busy === "save" ? "Signing and saving" : "Save (signed)"}
               </button>
             </RequireRole>
-            <button type="button" disabled={!markdown.trim()} onClick={downloadMarkdown} className="rounded border border-line px-3 py-1 disabled:opacity-50">
+            <button type="button" disabled={!markdown.trim()} onClick={downloadMarkdown} className="btn btn-secondary">
               Download markdown
             </button>
-            <button type="button" disabled={!markdown.trim()} onClick={printReport} className="rounded border border-line px-3 py-1 disabled:opacity-50">
+            <button type="button" disabled={!markdown.trim()} onClick={printReport} className="btn btn-secondary">
               Print or save as PDF
             </button>
           </div>

@@ -31,7 +31,7 @@ Next.js web app: role-based auth, one tab per module, public verifier, admin das
 - `src/lib/portfolio.ts`, `src/lib/probono.ts`, `src/lib/reporting.ts`: types and helpers of the off-chain modules.
 - `src/app/api/portfolio`, `src/app/api/probono`, `src/app/api/reports`: the off-chain module APIs.
 - `seed/`: seed records (ToR problems 2.1 to 2.6, this stream as the first pro bono assignment).
-- `src/components/`: Nav, WalletPanel, RoleBadge, RequireRole, ConfirmDialog, TxStatus, HashDisplay, SuggestionLabel, ModulePage, MessagesTab, VerifierForm, CashTrailTab, CashLookup, SupplyTrailTab, SupplyLookup, WhiteFlagTab, WhiteFlagLookup, PortfolioTab, ProBonoTab, ReportingTab.
+- `src/components/`: AppHeader, AppFooter, RoleBadge, RequireRole, LedgerMarker, StatusPill, ConfirmDialog, TxStatus, Timeline, HashDisplay, SuggestionLabel, Feedback (DataCard, EmptyState, ErrorBanner, Skeleton), ModulePage, MessagesTab, VerifierForm, CashTrailTab, CashLookup, SupplyTrailTab, SupplyLookup, WhiteFlagTab, WhiteFlagLookup, PortfolioTab, ProBonoTab, ReportingTab.
 
 ## Commands
 
@@ -48,6 +48,17 @@ pnpm test
 ```bash
 pnpm build
 ```
+
+## Design system
+
+"Paper and ledger". Tokens live in `src/app/globals.css` as CSS variables and a Tailwind v4 theme (`docs/design-tokens.json` holds the same values as data). Type is IBM Plex Sans, Plex Sans Arabic and Plex Mono through `next/font`, icons are Lucide. Rules that matter when adding UI:
+
+- The accent appears at most twice per view: the primary action and the ledger markers. The brand red is only in the logo file.
+- Status is always an icon plus a word in a pill; the pill shape is reserved for status.
+- Everything an AI produced sits in `SuggestionLabel`, dashed with the cool tint; nothing else is dashed.
+- Every ledger write goes through `ConfirmDialog`; every write shows `TxStatus` with gas.
+- Borders before shadows; a shadow means the element floats (dialog, toast).
+- No em or en dashes, no exclamation marks, buttons are verbs.
 
 ## Prototype wallet
 

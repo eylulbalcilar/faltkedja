@@ -36,6 +36,6 @@ describe("RoleBadge and TxStatus", () => {
       <TxStatus state={{ kind: "confirmed", result: { module: "messages", txHash: "0x01", blockNumber: "5", gasUsed: "31337", effectiveGasPrice: "1" } }} />,
     );
     expect(html).toContain("Recorded on-chain");
-    expect(html).toContain("31337 gas");
+    expect(html).toContain("gas used 31337");
   });
 });

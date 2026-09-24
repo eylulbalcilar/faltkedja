@@ -9,6 +9,7 @@ import { SUPPORT_NETWORK } from "@/lib/portfolio";
 import { ASSIGNMENT_STATUSES, ONBOARDING, SOURCE_LABELS, SOURCES, type Assignment, type Impact, type Professional } from "@/lib/probono";
 import { useSession } from "@/lib/session";
 import { getJson, postSigned } from "@/lib/signedRequest";
+import { DataCard, InlineError } from "./Feedback";
 import { RequireRole } from "./RequireRole";
 import { SuggestionLabel } from "./SuggestionLabel";
 
@@ -118,29 +119,22 @@ export function ProBonoTab() {
   return (
     <div className="space-y-6">
       {board ? (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-          {[
-            ["Assignments", board.impact.assignments],
-            ["In progress", board.impact.inProgress],
-            ["Done", board.impact.done],
-            ["Hours delivered", board.impact.hoursDelivered],
-            ["Professionals", board.impact.professionals],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded border border-line bg-surface p-3">
-              <div className="text-2xl font-semibold">{value}</div>
-              <div className="text-xs text-muted">{label}</div>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <DataCard label="Assignments" value={board.impact.assignments} />
+          <DataCard label="In progress" value={board.impact.inProgress} />
+          <DataCard label="Done" value={board.impact.done} />
+          <DataCard label="Hours delivered" value={board.impact.hoursDelivered} sub="across all assignments" />
+          <DataCard label="Professionals" value={board.impact.professionals} sub="in the pool, by alias" />
         </div>
       ) : null}
-      {error ? <p className="text-sm text-bad">{error}</p> : null}
+      <InlineError message={error} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Assignments</h2>
+            <h2 className="t-h2">Assignments</h2>
             <RequireRole roles={["admin"]}>
-              <button type="button" onClick={() => setAssignment(blankAssignment())} className="rounded border border-line px-3 py-1 text-sm">
+              <button type="button" onClick={() => setAssignment(blankAssignment())} className="btn btn-secondary">
                 New assignment
               </button>
             </RequireRole>
@@ -148,7 +142,7 @@ export function ProBonoTab() {
           <ul className="space-y-1">
             {board?.assignments.map((a) => (
               <li key={a.id}>
-                <button type="button" onClick={() => { setAssignment({ ...a }); setMatch(null); }} className={`w-full rounded border px-3 py-2 text-left text-sm ${assignment?.id === a.id ? "border-accent bg-accent-soft" : "border-line bg-surface"}`}>
+                <button type="button" onClick={() => { setAssignment({ ...a }); setMatch(null); }} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${assignment?.id === a.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
                   <span className="font-medium">
                     {a.id} {a.title}
                   </span>
@@ -163,10 +157,10 @@ export function ProBonoTab() {
           </ul>
 
           <RequireRole roles={["admin"]}>
-            <div className="space-y-2 rounded border border-line bg-surface p-4 text-sm">
+            <div className="space-y-2 card p-4 text-sm">
               <h3 className="font-semibold">Normalise a colleague's request</h3>
               <textarea rows={3} value={rawRequest} onChange={(e) => setRawRequest(e.target.value)} placeholder="Paste the request as the colleague wrote it" className="input" />
-              <button type="button" disabled={!rawRequest.trim() || aiBusy !== null} onClick={() => void runAi("normalise", () => post<Suggestion<Normalised>>("/api/ai/probono-normalise", { text: rawRequest }), setNormalised)} className="rounded border border-line px-3 py-1 disabled:opacity-50">
+              <button type="button" disabled={!rawRequest.trim() || aiBusy !== null} onClick={() => void runAi("normalise", () => post<Suggestion<Normalised>>("/api/ai/probono-normalise", { text: rawRequest }), setNormalised)} className="btn btn-ai">
                 {aiBusy === "normalise" ? "Normalising" : "Normalise with AI"}
               </button>
               {normalised ? (
@@ -190,9 +184,9 @@ export function ProBonoTab() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-semibold">{assignment ? assignment.title || "New assignment" : "Assignment"}</h2>
+          <h2 className="t-h2">{assignment ? assignment.title || "New assignment" : "Assignment"}</h2>
           {assignment ? (
-            <div className="space-y-2 rounded border border-line bg-surface p-4 text-sm">
+            <div className="space-y-2 card p-4 text-sm">
               <div className="grid grid-cols-2 gap-2">
                 <Field label="Id">
                   <input value={assignment.id} onChange={(e) => setA("id", e.target.value)} disabled={!!assignment.updatedAt} className="input" />
@@ -260,12 +254,12 @@ export function ProBonoTab() {
               </Field>
               <div className="flex flex-wrap gap-2">
                 <RequireRole roles={["admin"]}>
-                  <button type="button" disabled={saving} onClick={() => void saveAssignment()} className="rounded bg-accent px-3 py-1 font-medium text-white disabled:opacity-50">
+                  <button type="button" disabled={saving} onClick={() => void saveAssignment()} className="btn btn-primary">
                     {saving ? "Signing and saving" : "Save (signed)"}
                   </button>
                 </RequireRole>
                 {assignment.updatedAt ? (
-                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("match", () => post<Suggestion<Match>>("/api/ai/probono-match", { id: assignment.id }), setMatch)} className="rounded border border-line px-3 py-1 disabled:opacity-50">
+                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("match", () => post<Suggestion<Match>>("/api/ai/probono-match", { id: assignment.id }), setMatch)} className="btn btn-ai">
                     {aiBusy === "match" ? "Matching" : "Suggest matches with AI"}
                   </button>
                 ) : null}
@@ -289,9 +283,9 @@ export function ProBonoTab() {
           )}
 
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Professional pool</h2>
+            <h2 className="t-h2">Professional pool</h2>
             <RequireRole roles={["admin"]}>
-              <button type="button" onClick={() => setProfessional(blankProfessional())} className="rounded border border-line px-3 py-1 text-sm">
+              <button type="button" onClick={() => setProfessional(blankProfessional())} className="btn btn-secondary">
                 New professional
               </button>
             </RequireRole>
@@ -299,7 +293,7 @@ export function ProBonoTab() {
           <ul className="space-y-1">
             {board?.professionals.map((p) => (
               <li key={p.id}>
-                <button type="button" onClick={() => setProfessional({ ...p })} className={`w-full rounded border px-3 py-2 text-left text-sm ${professional?.id === p.id ? "border-accent bg-accent-soft" : "border-line bg-surface"}`}>
+                <button type="button" onClick={() => setProfessional({ ...p })} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${professional?.id === p.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
                   <span className="font-medium">{p.alias}</span>
                   <span className="ml-2 text-xs text-muted">
                     {SOURCE_LABELS[p.source]}, {p.onboardingStatus}, {p.skills.join(", ") || "no skills listed"}
@@ -309,7 +303,7 @@ export function ProBonoTab() {
             ))}
           </ul>
           {professional ? (
-            <div className="space-y-2 rounded border border-line bg-surface p-4 text-sm">
+            <div className="space-y-2 card p-4 text-sm">
               <p className="text-xs text-muted">Use an alias or a role label, not a full name. The pool is a working list, not a personnel record.</p>
               <div className="grid grid-cols-2 gap-2">
                 <Field label="Id">
@@ -346,7 +340,7 @@ export function ProBonoTab() {
                 </Field>
               </div>
               <RequireRole roles={["admin"]}>
-                <button type="button" disabled={saving} onClick={() => void saveProfessional()} className="rounded bg-accent px-3 py-1 font-medium text-white disabled:opacity-50">
+                <button type="button" disabled={saving} onClick={() => void saveProfessional()} className="btn btn-primary">
                   {saving ? "Signing and saving" : "Save (signed)"}
                 </button>
               </RequireRole>
