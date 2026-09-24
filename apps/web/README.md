@@ -8,6 +8,7 @@ Next.js web app: role-based auth, one tab per module, public verifier, admin das
 - A write is signed in the browser as an EIP-712 forward request and posted to the relayer through this app's `/api/relayer` proxy. The relayer pays gas. Every write passes the confirm dialog first.
 - Reading never needs a login. The public verifier is a separate page open to everyone.
 - Every AI output is shown with the suggestion label.
+- The off-chain modules (Problem Portfolio, Pro Bono Board, Reporting) keep their records in JSON files under `data/`, seeded from `seed/`. Writes are signed with the admin's browser key and the admin role is checked on the ledger; no user database exists.
 
 ## Contents
 
@@ -25,7 +26,12 @@ Next.js web app: role-based auth, one tab per module, public verifier, admin das
 - `src/lib/cashApi.ts`: clients for the cash endpoints and cash AI tasks, amount formatting, step enums.
 - `src/lib/supplyApi.ts`: clients for the supply endpoints and supply AI tasks.
 - `src/lib/whiteflagApi.ts`: clients for the white flag endpoints and the text check, time conversion.
-- `src/components/`: Nav, WalletPanel, RoleBadge, RequireRole, ConfirmDialog, TxStatus, HashDisplay, SuggestionLabel, ModulePage, MessagesTab, VerifierForm, CashTrailTab, CashLookup, SupplyTrailTab, SupplyLookup, WhiteFlagTab, WhiteFlagLookup.
+- `src/lib/store.ts`: JSON collection store for the off-chain modules (server only).
+- `src/lib/signedMessage.ts`, `src/lib/signedRequest.ts`, `src/lib/adminAuth.ts`: signed admin writes, browser side and server side.
+- `src/lib/portfolio.ts`, `src/lib/probono.ts`, `src/lib/reporting.ts`: types and helpers of the off-chain modules.
+- `src/app/api/portfolio`, `src/app/api/probono`, `src/app/api/reports`: the off-chain module APIs.
+- `seed/`: seed records (ToR problems 2.1 to 2.6, this stream as the first pro bono assignment).
+- `src/components/`: Nav, WalletPanel, RoleBadge, RequireRole, ConfirmDialog, TxStatus, HashDisplay, SuggestionLabel, ModulePage, MessagesTab, VerifierForm, CashTrailTab, CashLookup, SupplyTrailTab, SupplyLookup, WhiteFlagTab, WhiteFlagLookup, PortfolioTab, ProBonoTab, ReportingTab.
 
 ## Commands
 

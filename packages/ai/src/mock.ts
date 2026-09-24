@@ -67,4 +67,15 @@ export const DEFAULT_ANSWERS: Record<string, unknown> = {
     suggestedText: "",
     summary: "Mock provider: no check was made.",
   },
+  "portfolio-score": {
+    scores: { problemFit: 3, technicalFeasibility: 3, conventionalComparison: 3, environmentalFootprint: 3, dataProtection: 3, humanitarianPrinciples: 3, operationalReadiness: 3 },
+    reasoning: { problemFit: "Mock.", technicalFeasibility: "Mock.", conventionalComparison: "Mock.", environmentalFootprint: "Mock.", dataProtection: "Mock.", humanitarianPrinciples: "Mock.", operationalReadiness: "Mock." },
+    evidenceNeeded: ["Mock provider: no assessment was made."],
+    summary: "Mock provider: placeholder scores of 3.",
+  },
+  "portfolio-similar": { matches: [], summary: "Mock provider: no comparison was made." },
+  "probono-match": { candidates: [], summary: "Mock provider: no matching was made." },
+  "probono-normalise": { title: "", context: "", expectedOutcome: "", skillsRequired: [], estimatedHours: null, deadline: "", questionsForSubmitter: ["Mock provider: no normalisation was made."] },
+  "report-weekly": { title: "Mock weekly update", markdown: "Mock provider: no draft was generated.", openQuestions: [], decisionsNeeded: [] },
+  "report-monthly": { title: "Mock monthly summary", markdown: "Mock provider: no draft was generated.", openQuestions: [], decisionsNeeded: [] },
 };

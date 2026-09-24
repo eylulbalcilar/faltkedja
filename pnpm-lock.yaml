@@ -25,6 +25,9 @@ importers:
       viem:
         specifier: ^2.37.0
         version: 2.56.8(typescript@5.9.3)(zod@4.6.5)
+      zod:
+        specifier: ^4.1.0
+        version: 4.6.5
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4.3.0

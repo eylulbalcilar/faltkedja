@@ -93,31 +93,36 @@ Contract set with role management, relayer, web app, public verifier, AI service
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-24, the portfolio is off-chain, in a JSON store inside the web app, and nothing from it is ever anchored on the ledger. Owners are recorded as a role or team ("crisis communication group"), not as a person, until SRC names problem owners (ToR section 9); the field label says so.
+- 2026-09-24, writes are signed with the admin's browser key and the admin role is checked on the ledger. No password or user table exists; the same key that governs on-chain roles governs the portfolio.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-24, the seven criteria scores are set by the Product Owner. The AI can suggest preliminary scores with reasoning and the evidence still needed, and the officer applies them to the form only by choice; the model never writes a score. Evidence for a score is the progress file and the MVP report, not the model's opinion.
+- 2026-09-24, similar-entry lookup exists to merge overlapping Enclave use cases into the ToR problems rather than run them in parallel, as the ToR asks (2.5). The lookup suggests; the Product Owner merges.
 
 ## Pro Bono Board
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-24, professionals are recorded by alias or role label, never by full name, and the pool holds only skills, availability, source pool and onboarding status. It is a working list for matching, not a personnel record; contact details stay in SRC's own channels. The form says so.
+- 2026-09-24, the submitting colleague is recorded as a role or team, not a person. The seed assignment (this stream) names "Innovation lead" as submitter, which is how the ToR refers to that role.
+- 2026-09-24, the AI matching prompt refers to professionals only by alias and id and receives no contact data. Its output is a ranked suggestion with gaps; the coordinator decides whom to ask.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-24, the board follows the ToR assignment structure exactly (context, expected outcome, skills required, effort, deadline) so that an assignment can be handed to Netlight or Neuro bench capacity or an independent professional without translation. Professional pool, matching, onboarding status and impact counter are Product Owner additions, listed under Beyond the ToR.
 
 ## Reporting
 
 ### Data protection decisions
 
-(none yet)
+- 2026-09-24, reports are drafted only from repository documents (progress file, MVP report) and aggregate dashboard data (footprint totals, portfolio statuses, pro bono counts). No personal data reaches the drafting prompt; the documents themselves name only the Product Owner and the Innovation lead, as the ToR does.
+- 2026-09-24, saved reports are off-chain and admin-signed like the other off-chain records. PDF export uses the browser's print dialog, so no document leaves the machine for conversion.
 
 ### Humanitarian principles decisions
 
-(none yet)
+- 2026-09-24, a report is always a human's text. The AI draft is shown with the suggestion label, the Product Owner edits it in the same screen, and only the edited text is saved and sent. The drafting prompt forbids invented results, dates, numbers and names and asks the model to say where the data is silent.
 
 ## Admin dashboard
 

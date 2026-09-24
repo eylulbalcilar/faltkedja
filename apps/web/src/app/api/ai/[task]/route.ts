@@ -1,14 +1,25 @@
 // Server-side AI route. The browser never holds the API key: it posts the text here, this
 // handler runs the task through the AI service and returns the labelled suggestion.
 // Tasks: flag, draft, translate (messages); cash-anomalies, cash-report, cash-query;
-// supply-inconsistencies, supply-shortages; whiteflag-check.
-import { existsSync } from "node:fs";
+// supply-inconsistencies, supply-shortages; whiteflag-check; portfolio-score,
+// portfolio-similar; probono-match, probono-normalise; report-weekly, report-monthly.
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { collection } from "@/lib/store";
+import { impactCounter, type Assignment, type Professional } from "@/lib/probono";
+import { isScored, type PortfolioEntry } from "@/lib/portfolio";
 import {
   AiError,
   answerCashQuery,
   checkWhiteFlagText,
   createAiProvider,
+  draftMonthlySummary,
+  draftWeeklyUpdate,
+  findSimilarEntries,
+  matchAssignment,
+  normaliseAssignment,
+  scorePortfolioEntry,
+  type DashboardData,
   draftDonorReport,
   draftMessage,
   flagCashAnomalies,
@@ -40,6 +51,36 @@ async function loadAllDistributions(): Promise<CashDistribution[]> {
   if (!res.ok) throw new RangeError("could not list distributions");
   const { distributions } = (await res.json()) as { distributions: Array<{ id: string }> };
   return Promise.all(distributions.slice(0, 20).map((d) => loadDistribution(d.id)));
+}
+
+/// Reads a repository document (progress file, MVP report) for the reporting tasks.
+function readDoc(name: string): string {
+  const path = resolve(process.cwd(), "../../docs", name);
+  return existsSync(path) ? readFileSync(path, "utf8") : `(${name} not found)`;
+}
+
+/// Gathers the dashboard data the reporting tasks summarise. The footprint comes from the
+/// relayer when it is reachable; the rest from the off-chain stores.
+async function dashboardData(): Promise<DashboardData> {
+  let footprint: DashboardData["footprint"] = null;
+  try {
+    const res = await fetch(`${RELAYER_URL}/footprint`, { cache: "no-store" });
+    if (res.ok) {
+      const { totals } = (await res.json()) as { totals: { count: number; totalGasUsed: string; totalFeeWei: string } };
+      footprint = totals;
+    }
+  } catch {
+    footprint = null;
+  }
+  const entries = collection<PortfolioEntry>("portfolio").list();
+  const assignments = collection<Assignment>("assignments").list();
+  const professionals = collection<Professional>("professionals").list();
+  return {
+    asOf: new Date().toISOString().slice(0, 10),
+    footprint,
+    portfolio: entries.map((e) => ({ id: e.id, title: e.title, status: e.status, goNoGo: e.goNoGo, scored: isScored(e) })),
+    proBono: impactCounter(assignments, professionals),
+  };
 }
 
 async function loadItem(id: string): Promise<SupplyItem> {
@@ -101,6 +142,31 @@ export async function POST(request: Request, context: { params: Promise<{ task: 
           }),
         );
       }
+      case "portfolio-score": {
+        const entry = collection<PortfolioEntry>("portfolio").get(asText(body.id, 32));
+        if (!entry) return Response.json({ error: "unknown entry" }, { status: 404 });
+        const evidence = typeof body.evidence === "string" && body.evidence.trim() ? body.evidence.slice(0, 8000) : readDoc("progress.md");
+        return Response.json(await scorePortfolioEntry(provider, { entry, evidence }));
+      }
+      case "portfolio-similar": {
+        const entries = collection<PortfolioEntry>("portfolio").list();
+        const entry = entries.find((e) => e.id === body.id) ?? (body.entry as PortfolioEntry | undefined);
+        if (!entry) return Response.json({ error: "entry is required" }, { status: 400 });
+        return Response.json(await findSimilarEntries(provider, { entry, existing: entries }));
+      }
+      case "probono-match": {
+        const assignment = collection<Assignment>("assignments").get(asText(body.id, 32));
+        if (!assignment) return Response.json({ error: "unknown assignment" }, { status: 404 });
+        return Response.json(await matchAssignment(provider, { assignment, pool: collection<Professional>("professionals").list() }));
+      }
+      case "probono-normalise":
+        return Response.json(await normaliseAssignment(provider, asText(body.text, 4000)));
+      case "report-weekly":
+        return Response.json(await draftWeeklyUpdate(provider, { progress: readDoc("progress.md"), data: await dashboardData(), periodLabel: asText(body.periodLabel, 80) }));
+      case "report-monthly":
+        return Response.json(
+          await draftMonthlySummary(provider, { progress: readDoc("progress.md"), mvpReport: readDoc("mvp-report.md"), data: await dashboardData(), periodLabel: asText(body.periodLabel, 80) }),
+        );
       default:
         return Response.json({ error: "unknown AI task" }, { status: 404 });
     }

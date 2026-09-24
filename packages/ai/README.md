@@ -35,6 +35,16 @@ Task for the White Flag Register (ToR 2.3):
 | --- | --- | --- |
 | `checkWhiteFlagText` | a notification draft (entity, text, validity, protocol reference) | overall (ready, revise, do not register), issues per requirement, suggested text, summary |
 
+Tasks for the Problem Portfolio, the Pro Bono Board and Reporting (off-chain modules):
+
+| Task | Input | Output |
+| --- | --- | --- |
+| `scorePortfolioEntry` | an entry and evidence text | a 1 to 5 score and reasoning per ToR criterion, evidence still needed |
+| `findSimilarEntries` | an entry and the existing entries | duplicate, overlapping or related entries with reasons |
+| `matchAssignment` | an assignment and the professional pool (aliases only) | ranked candidates with fit and gaps |
+| `normaliseAssignment` | a colleague's free-text request | the ToR assignment structure plus questions for the submitter |
+| `draftWeeklyUpdate`, `draftMonthlySummary` | progress file, MVP report, dashboard data | title, markdown, open questions, decisions needed |
+
 ## Providers
 
 - `AnthropicProvider`: Anthropic Messages API with structured outputs, so the model answers in the task's schema. Default model `claude-opus-5`. The key lives in this package's `.env` and is read server-side only.
@@ -50,6 +60,7 @@ Documented target for SRC: a Swedish sovereign cloud or a self-hosted model behi
 - `src/cash.ts`: the cash tasks with their prompts and schemas.
 - `src/supply.ts`: the supply tasks with their prompts and schemas.
 - `src/whiteflag.ts`: the notification text check with its prompt and schema.
+- `src/portfolio.ts`, `src/probono.ts`, `src/reporting.ts`: the off-chain module tasks.
 - `src/anthropic.ts`, `src/mock.ts`: the providers.
 - `src/index.ts`: exports and `createAiProvider(env)`.
 - `src/check.ts`: command line check on a sample scam text.

@@ -28,3 +28,4 @@ packages/contracts/broadcast/**/dry-run/
 packages/contracts/broadcast/*/31337/
 *.tsbuildinfo
 packages/relayer/data/
+apps/web/data/

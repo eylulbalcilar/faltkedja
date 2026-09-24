@@ -46,6 +46,29 @@ export {
   type SupplyTransfer,
 } from "./supply";
 export { checkWhiteFlagText, WhiteFlagCheckSchema, type WhiteFlagCheck, type NotificationDraft } from "./whiteflag";
+export {
+  scorePortfolioEntry,
+  findSimilarEntries,
+  CRITERIA,
+  CRITERION_LABELS,
+  ScoreSuggestionSchema,
+  SimilarEntriesSchema,
+  type Criterion,
+  type PortfolioEntryInput,
+  type ScoreSuggestion,
+  type SimilarEntries,
+} from "./portfolio";
+export {
+  matchAssignment,
+  normaliseAssignment,
+  MatchSuggestionSchema,
+  NormalisedAssignmentSchema,
+  type AssignmentInput,
+  type ProfessionalInput,
+  type MatchSuggestion,
+  type NormalisedAssignment,
+} from "./probono";
+export { draftWeeklyUpdate, draftMonthlySummary, ReportDraftSchema, type ReportDraft, type DashboardData } from "./reporting";
 
 /// Builds the provider named by AI_PROVIDER ("anthropic" or "mock", default mock).
 export function createAiProvider(env: NodeJS.ProcessEnv = process.env): AiProvider {
