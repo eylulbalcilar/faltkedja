@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Hex } from "viem";
 import { useSession } from "@/lib/session";
 import { RoleBadge } from "./RoleBadge";
+import { Wordmark } from "./Wordmark";
 
 const TABS: Array<{ href: string; label: string }> = [
   { href: "/", label: "Home" },
@@ -81,11 +82,10 @@ export function AppHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-3">
           {/* The logo is used exactly as provided; the UI never redraws or recolours the emblem. */}
           <img src="/srk-logo.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-8 w-auto sm:h-9" />
-          {/* The platform mark: a separate tile so the page reads as a platform built for the
-              Swedish Red Cross, not as the organisation's own website. */}
-          <span className="flex h-8 items-center rounded-md bg-navy px-2.5 text-[13px] font-semibold tracking-[-0.01em] text-white sm:h-9 sm:px-3 sm:text-[15px]" title="Fältkedja, a platform built for the Swedish Red Cross">
-            Fältkedja
-          </span>
+          <span className="h-7 w-px bg-line" aria-hidden />
+          {/* The platform wordmark beside the emblem, so the page reads as a platform built
+              for the Swedish Red Cross, not as the organisation's own website. */}
+          <Wordmark className="text-[22px] sm:text-[26px]" />
         </Link>
 
         <nav className="mx-auto hidden items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1 xl:flex" aria-label="Modules">

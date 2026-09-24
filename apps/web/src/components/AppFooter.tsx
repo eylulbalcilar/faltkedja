@@ -2,6 +2,7 @@
 // platform is, links to the modules and the public verifier, and the test network note.
 import Link from "next/link";
 import { MODULES } from "@/lib/modules";
+import { Wordmark } from "./Wordmark";
 
 const VERIFY = [
   { href: "/verify", label: "Check a message" },
@@ -19,7 +20,7 @@ export function AppFooter() {
             <div className="inline-flex items-center gap-4 rounded-xl bg-paper px-4 py-3">
               <img src="/srk-logo-footer.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-8 w-auto" />
             </div>
-            <div className="mt-5 text-2xl font-semibold tracking-[-0.02em]">Fältkedja</div>
+            <Wordmark tone="dark" className="mt-5 text-[34px]" />
             <p className="mt-2 max-w-[360px] text-sm leading-[22px] text-paper/70">
               Verified records for the Swedish Red Cross: official messages, cash assistance, supply logistics and protected sites.
             </p>
