@@ -8,7 +8,7 @@ import { RoleBadge } from "@/components/RoleBadge";
 import { deployment } from "@/lib/deployment";
 import { MODULES } from "@/lib/modules";
 
-const PHOTOS = ["/img/comfort.jpg", "/img/secondhand.jpg", "/img/supply.jpg", "/img/riverside.jpg", "/img/volunteers.jpg"];
+const PHOTOS = ["/img/comfort.jpg", "/img/delegate.jpg", "/img/supply.jpg", "/img/riverside.jpg", "/img/volunteers.jpg"];
 
 const PRINCIPLES = [
   ["01", "Public ledger", "Proofs are anchored on a public ledger. They cannot be deleted and anyone can verify them without contacting SRC."],
@@ -131,7 +131,7 @@ export default function HomePage() {
       </section>
 
       <section className="photo-panel min-h-[360px]">
-        <img src="/img/secondhand.jpg" alt="" className="object-[center_40%]" />
+        <img src="/img/delegate.jpg" alt="" className="object-[center_40%]" />
         <div className="content flex min-h-[360px] flex-col justify-center gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
           <div className="max-w-[560px]">
             <span className="section-label on-dark">Public verifier</span>
