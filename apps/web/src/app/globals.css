@@ -153,6 +153,7 @@
     color: var(--fk-ink);
   }
   body {
+    overflow-x: clip;
     font-family: var(--fk-font-sans);
     font-size: 14px;
     line-height: 22px;
@@ -509,6 +510,13 @@
   .photo-panel > .content {
     position: relative;
     z-index: 1;
+  }
+  /* Breaks out of the centred column to the full viewport width. */
+  .full-bleed {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
   }
   .lift {
     transition:

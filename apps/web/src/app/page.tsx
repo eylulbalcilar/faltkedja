@@ -19,9 +19,10 @@ const PRINCIPLES = [
 export default function HomePage() {
   return (
     <div className="space-y-20 sm:space-y-28">
-      <section className="photo-panel min-h-[560px] sm:min-h-[640px]">
+      {/* Full-bleed cover: spans the viewport edge to edge and runs under the floating header. */}
+      <section className="photo-panel full-bleed -mt-6 min-h-[640px] rounded-none sm:-mt-8 sm:min-h-[760px]">
         <img src="/img/volunteers.jpg" alt="" className="object-[center_55%]" />
-        <div className="content flex min-h-[560px] flex-col justify-end p-6 sm:min-h-[640px] sm:p-12 lg:p-16">
+        <div className="content mx-auto flex min-h-[640px] max-w-[var(--fk-max-content)] flex-col justify-end px-3 pb-10 pt-32 sm:min-h-[760px] sm:px-6 sm:pb-16 sm:pt-40">
           <span className="section-label on-dark">
             Swedish Red Cross<span className="hidden sm:inline"> · Verified records</span>
           </span>

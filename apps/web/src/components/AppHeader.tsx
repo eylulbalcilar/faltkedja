@@ -3,6 +3,7 @@
 // rounded pill in the middle, and the wallet on the right as one button that opens a
 // small card (roles read from the ledger, address, copy, refresh, log out). The public
 // verifier keeps its own dark button. On a phone the tabs scroll sideways under the bar.
+// On the home page the bar is fixed so the cover photo runs underneath it.
 import { ArrowUpRight, Check, Copy, KeyRound, LogOut, RefreshCw, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -70,8 +71,12 @@ export function AppHeader() {
       : `${truncate(session.address)} · ${session.roles.length} ${session.roles.length === 1 ? "role" : "roles"}`
     : "No key";
 
+  // On the home page the bar floats over the full-bleed cover photo; elsewhere it sticks
+  // to the top of the page above the content.
+  const overlay = pathname === "/";
+
   return (
-    <div className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+    <div className={`${overlay ? "fixed inset-x-0" : "sticky"} top-0 z-40 px-3 pt-3 sm:px-6`}>
       <header className="glass mx-auto flex h-[68px] max-w-[var(--fk-max-content)] items-center gap-3 rounded-2xl px-3 sm:px-4">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           {/* The logo is used exactly as provided; the UI never redraws or recolours the emblem. */}
