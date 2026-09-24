@@ -155,7 +155,7 @@ export function AppHeader() {
                 ) : (
                   <>
                     <div className="t-label">No key in this browser</div>
-                    <p className="mt-1.5 text-[13px] leading-[19px] text-ink-2">Create a key to act with a role, or import one. Testnet only; the key never leaves this browser.</p>
+                    <p className="mt-1.5 text-[13px] leading-[19px] text-ink-2">Create a key to act with a role, or import one. Test network only; the key never leaves this browser.</p>
                     <button
                       type="button"
                       onClick={() => {
