@@ -31,7 +31,7 @@ export async function flagFakeMessage(provider: AiProvider, text: string): Promi
     schema: FakeFlagSchema,
     system: `${SYSTEM_BASE} You assess whether a text that claims to come from the Red Cross shows signs of impersonation or scam. Signs include: asking for money, bank details, codes or personal data; links or phone numbers not known to be Red Cross; pressure and threats; promises of aid in exchange for something; tone and content unlike official crisis instructions. "consistent" means nothing in the text contradicts official communication; it does not prove authenticity. Only the on-chain proof does. Say that in the advice.`,
     user: `Text to assess:\n\n${text}`,
-    maxTokens: 800,
+    maxTokens: 1200,
   });
   return suggestion("flag-fake-message", provider, content);
 }

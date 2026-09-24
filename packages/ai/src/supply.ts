@@ -2,6 +2,7 @@
 // the actual custody chain, and forecast shortages across items. The model sees items,
 // quantities, locations and custody transfers with actor addresses. Nothing about people.
 import { z } from "zod";
+import { formatTime } from "./cash";
 import { suggestion, type Suggestion } from "./suggestion";
 import type { AiProvider } from "./types";
 
@@ -39,9 +40,10 @@ const SYSTEM_BASE = [
 ].join(" ");
 
 function describe(item: SupplyItem): string {
-  const header = `Item ${item.reference}: ${item.description}, quantity ${item.quantity}, registered=${item.registered} at ${item.registeredAt}, custodian ${item.custodian}, pending ${item.pendingCustodian}. Planned route: ${item.plan.join(" > ") || "none"}.`;
+  const header = `Item ${item.reference}: ${item.description}, quantity ${item.quantity}, registered=${item.registered} at ${formatTime(item.registeredAt)}, custodian ${item.custodian}, pending ${item.pendingCustodian}. Planned route: ${item.plan.join(" > ") || "none"}.`;
+  // Transfers are numbered from 1, as on the screens, so findings point at the right row.
   const transfers = item.transfers.map(
-    (t) => `#${t.index} ${t.status} from ${t.from} to ${t.to} at location "${t.location ?? "unknown"}" handedOver=${t.handedOverAt} accepted=${t.acceptedAt} cancelled=${t.cancelledAt}`,
+    (t) => `transfer ${t.index + 1} ${t.status} from ${t.from} to ${t.to} at location "${t.location ?? "unknown"}" handedOver=${formatTime(t.handedOverAt)} accepted=${formatTime(t.acceptedAt)} cancelled=${formatTime(t.cancelledAt)}`,
   );
   return [header, ...transfers].join("\n");
 }

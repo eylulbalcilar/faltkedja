@@ -41,7 +41,7 @@ export async function answerFromDocuments(provider: AiProvider, input: { questio
     schema: DocAnswerSchema,
     system: SYSTEM,
     user: `Question: ${input.question}\n\nPassages:\n${passages || "(none)"}`,
-    maxTokens: 1200,
+    maxTokens: 1600,
   });
   const known = new Set(input.passages.map((p) => p.id));
   return suggestion("ask-docs", provider, { ...content, citations: content.citations.filter((c) => known.has(c)) });

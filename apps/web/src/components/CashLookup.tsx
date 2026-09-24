@@ -50,7 +50,7 @@ export function CashLookup() {
             {view.steps.map((s) => (
               <li key={s.index} className="flex justify-between border-t border-line pt-1">
                 <span>
-                  {s.index}. {STEP_LABELS[s.stepType]} <span className="text-xs text-muted">{formatChainTime(s.recordedAt)}</span>
+                  {s.index + 1}. {STEP_LABELS[s.stepType]} <span className="text-xs text-muted">{formatChainTime(s.recordedAt)}</span>
                 </span>
                 <span className="font-mono">{formatAmount(s.amount, view.currency)}</span>
               </li>

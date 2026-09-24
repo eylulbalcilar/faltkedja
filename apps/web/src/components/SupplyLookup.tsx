@@ -53,7 +53,7 @@ export function SupplyLookup() {
             {view.transfers.map((t) => (
               <li key={t.index} className="flex justify-between border-t border-line pt-1">
                 <span>
-                  {t.index}. {t.location ?? "unknown location"} <span className="text-xs text-muted">{formatChainTime(t.handedOverAt)}</span>
+                  {t.index + 1}. {t.location ?? "unknown location"} <span className="text-xs text-muted">{formatChainTime(t.handedOverAt)}</span>
                 </span>
                 <span className="text-xs">{t.status}</span>
               </li>

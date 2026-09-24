@@ -57,7 +57,7 @@ export async function checkWhiteFlagText(provider: AiProvider, draft: Notificati
       "Notification text:",
       draft.document,
     ].join("\n"),
-    maxTokens: 1500,
+    maxTokens: 3000,
   });
   return suggestion("whiteflag-check", provider, content);
 }

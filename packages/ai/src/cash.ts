@@ -38,13 +38,29 @@ const SYSTEM_BASE = [
   "Answer in the JSON shape you are given.",
 ].join(" ");
 
-/// Renders a distribution as compact text for the prompt.
+/// Renders a distribution as compact text for the prompt: times as UTC dates, amounts in
+/// major units, steps numbered from 1 exactly as the screens show them, so the model's
+/// answers read like the ledger view a reviewer sees.
 function describe(d: CashDistribution): string {
-  const header = `Distribution ${d.reference} (${d.currency}), opened=${d.opened} at ${d.openedAt}. Notes: ${d.notes || "none"}.`;
+  const header = `Distribution ${d.reference} (${d.currency}), opened=${d.opened} at ${formatTime(d.openedAt)}. Notes: ${d.notes || "none"}.`;
   const steps = d.steps.map(
-    (s) => `#${s.index} ${s.stepType} amount=${s.amount} at=${s.recordedAt} actor=${s.actor} detail=${JSON.stringify(s.detail ?? {})}`,
+    (s) => `step ${s.index + 1} ${s.stepType} amount=${formatAmount(s.amount)} ${d.currency} at=${formatTime(s.recordedAt)} actor=${s.actor} detail=${JSON.stringify(s.detail ?? {})}`,
   );
   return [header, ...steps].join("\n");
+}
+
+/// Unix seconds as a UTC date and time; "0" or empty means not recorded.
+export function formatTime(unixSeconds: string): string {
+  const n = Number(unixSeconds);
+  if (!n) return "not recorded";
+  return new Date(n * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+}
+
+/// Minor units (a string of digits) as major units with two decimals.
+export function formatAmount(minor: string): string {
+  const digits = minor.replace(/\D/g, "") || "0";
+  const padded = digits.padStart(3, "0");
+  return `${padded.slice(0, -2)}.${padded.slice(-2)}`;
 }
 
 export const AnomaliesSchema = z.object({

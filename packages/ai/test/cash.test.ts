@@ -23,7 +23,7 @@ describe("cash AI tasks", () => {
     expect(result.content.overall).toBe("review");
     const call = provider.calls[0];
     expect(call.user).toContain("CVA-2026-001");
-    expect(call.user).toContain("#1 recipient amount=2500");
+    expect(call.user).toContain("step 2 recipient amount=25.00 SEK at=2026-09-21 15:13 UTC");
     expect(call.system).toContain("Recipient identity is never in the data");
     expect(call.system).toContain("Do not use em dashes");
   });

@@ -173,6 +173,11 @@ export function CashTrailTab() {
       const result = await relayer.relay(signed.body);
       setTx({ kind: "confirmed", result });
       const id = pending.id;
+      if (pending.action === "open") {
+        setReference("");
+        setAmount("");
+        setNotes("");
+      }
       setPending(null);
       setStepAmount("");
       setDetailA("");

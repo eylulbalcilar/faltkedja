@@ -22,7 +22,7 @@ describe("supply AI tasks", () => {
     expect(result.kind).toBe("suggestion");
     const call = provider.calls[0];
     expect(call.user).toContain("Planned route: Warehouse Stockholm > Distribution point A");
-    expect(call.user).toContain('#0 accepted from 0xaaa to 0xbbb at location "Warehouse Stockholm"');
+    expect(call.user).toContain('transfer 1 accepted from 0xaaa to 0xbbb at location "Warehouse Stockholm" handedOver=2026-09-21 14:15 UTC');
     expect(call.system).toContain("Do not invent items");
   });
 
