@@ -5,7 +5,8 @@
 // the platform's legal identity, the confirm dialog shows what goes on the ledger, the
 // browser signs the register call and the relayer anchors it. Registered notifications
 // can be checked at any moment in time and withdrawn by programme staff or the admin.
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { Flag } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import { whiteFlagRegistryAbi } from "@/lib/abi";
 import { deployment } from "@/lib/deployment";
 import type { Suggestion } from "@/lib/messagesApi";
@@ -27,7 +28,8 @@ import {
   type WhiteFlagCheck,
 } from "@/lib/whiteflagApi";
 import { ConfirmDialog } from "./ConfirmDialog";
-import { InlineError } from "./Feedback";
+import { EmptyState, InlineError } from "./Feedback";
+import { EntryRow, Field, Panel, SectionHeading } from "./Kit";
 import { RequireRole } from "./RequireRole";
 import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
@@ -175,32 +177,30 @@ export function WhiteFlagTab() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-8 lg:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="t-h2">Notifications</h2>
+        <SectionHeading num="01" title="Notifications" count={list.length} />
         <InlineError message={error} />
-        <ul className="space-y-1">
+        <ul className="space-y-2">
           {list.length === 0 ? <li className="text-sm text-muted">No notifications yet.</li> : null}
           {list.map((n) => (
             <li key={n.id}>
-              <button
-                type="button"
+              <EntryRow
+                selected={selected?.id === n.id}
                 onClick={() => void select(n.id)}
-                className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${selected?.id === n.id ? "border-ink bg-paper" : "border-line bg-surface"}`}
-              >
-                <span className="font-medium">{n.reference}</span>
-                <span className="ml-2 text-muted">
-                  {ENTITY_LABELS[n.entityType]}: {n.entityLabel}
-                </span>
-                <span className="ml-2 text-xs text-muted">{n.registered ? n.status.replace("_", " ") : "not registered on-chain"}</span>
-              </button>
+                code={n.reference}
+                title={n.entityLabel}
+                meta={n.registered ? "registered on the ledger, signed by the legal identity" : "not registered on-chain"}
+                status={n.registered ? n.status : undefined}
+                tags={[ENTITY_LABELS[n.entityType]]}
+              />
             </li>
           ))}
         </ul>
 
         <RequireRole roles={["programme"]}>
-          <Panel title="Register a protection notification (programme)">
-            <div className="grid grid-cols-2 gap-2">
+          <Panel title="Register a protection notification" kicker="Programme, signed by the legal identity">
+            <div className="grid grid-cols-2 gap-3">
               <Field label="Reference">
                 <input value={reference} onChange={(e) => setReference(e.target.value)} placeholder="WF-2026-001" className="input" />
               </Field>
@@ -220,7 +220,7 @@ export function WhiteFlagTab() {
             <Field label="Notification text (what is protected, from when, on what basis; no names of individuals)">
               <textarea value={document} onChange={(e) => setDocument(e.target.value)} rows={4} className="input" />
             </Field>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               <Field label="Valid from">
                 <input type="datetime-local" value={validFromLocal} onChange={(e) => setValidFromLocal(e.target.value)} className="input" />
               </Field>
@@ -232,10 +232,10 @@ export function WhiteFlagTab() {
               <input value={externalRef} onChange={(e) => setExternalRef(e.target.value)} placeholder="protocol identifier, if any" className="input" />
             </Field>
             <div className="flex flex-wrap gap-2">
-              <button type="button" disabled={aiBusy || !document.trim()} onClick={() => void runCheck()} className="btn btn-ai">
+              <button type="button" disabled={aiBusy || !document.trim()} onClick={() => void runCheck()} className="btn btn-ai rounded-full">
                 {aiBusy ? "Checking" : "Check text with AI"}
               </button>
-              <button type="button" disabled={preparing} onClick={() => void prepareRegister()} className="btn btn-primary">
+              <button type="button" disabled={preparing} onClick={() => void prepareRegister()} className="btn btn-primary rounded-full">
                 {preparing ? "Signing with legal identity" : "Register"}
               </button>
             </div>
@@ -267,42 +267,55 @@ export function WhiteFlagTab() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="t-h2">{selected ? `Notification: ${selected.reference}` : "Notification"}</h2>
-        {!selected ? <p className="text-sm text-muted">Select a notification.</p> : null}
+        <SectionHeading num="02" title={selected ? selected.reference : "Notification"} />
+        {!selected ? <EmptyState icon={Flag} title="No notification selected" text="Pick a notification to read its text, check its status at any moment and verify the legal identity signature." /> : null}
         {selected ? (
           <>
-            <div className="card p-3 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="font-medium">
-                  {ENTITY_LABELS[selected.entityType]}: {selected.entityLabel}
-                </span>
-                <StatusPill status={selected.status} />
-              </div>
-              <p className="mt-1 whitespace-pre-wrap">{selected.document}</p>
-              <p className="mt-1 text-xs text-muted">
-                Valid {formatChainTime(selected.validFrom)} to {selected.validUntil === "0" ? "open-ended" : formatChainTime(selected.validUntil)}.
-                {selected.registered ? ` Registered ${formatChainTime(selected.registeredAt)}.` : " Not registered on-chain yet."}
-                {selected.withdrawnAt !== "0" ? ` Withdrawn ${formatChainTime(selected.withdrawnAt)}.` : ""}
-                {selected.externalRef ? ` Protocol reference ${selected.externalRef}.` : ""}
-              </p>
-              <p className="mt-1 text-xs">
-                Legal identity signature: <StatusPill status={selected.signatureCheck.state} /> {selected.signatureCheck.legalId ? <code className="font-mono text-muted">{selected.signatureCheck.legalId}</code> : null}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-muted">Status at</span>
-              <input type="datetime-local" value={atLocal} onChange={(e) => setAtLocal(e.target.value)} className="input w-auto" />
-              <button type="button" onClick={() => void select(selected.id, atLocal ? toUnixSeconds(atLocal) : undefined)} className="btn btn-secondary">
+            <Panel title={selected.entityLabel} kicker={ENTITY_LABELS[selected.entityType]} actions={<StatusPill status={selected.status} />}>
+              <p className="whitespace-pre-wrap leading-[22px] text-ink">{selected.document}</p>
+              <dl className="ruled -mx-[18px] border-t border-line px-[18px] text-[13px]">
+                <div className="kv">
+                  <dt>Valid</dt>
+                  <dd>
+                    {formatChainTime(selected.validFrom)} to {selected.validUntil === "0" ? "open-ended" : formatChainTime(selected.validUntil)}
+                  </dd>
+                </div>
+                <div className="kv">
+                  <dt>Ledger</dt>
+                  <dd>
+                    {selected.registered ? `Registered ${formatChainTime(selected.registeredAt)}` : "Not registered on-chain yet"}
+                    {selected.withdrawnAt !== "0" ? `, withdrawn ${formatChainTime(selected.withdrawnAt)}` : ""}
+                  </dd>
+                </div>
+                {selected.externalRef ? (
+                  <div className="kv">
+                    <dt>Protocol reference</dt>
+                    <dd className="font-mono">{selected.externalRef}</dd>
+                  </div>
+                ) : null}
+                <div className="kv">
+                  <dt>Legal identity</dt>
+                  <dd className="flex flex-wrap items-center gap-2">
+                    <StatusPill status={selected.signatureCheck.state} />
+                    {selected.signatureCheck.legalId ? <code className="font-mono text-xs text-muted">{selected.signatureCheck.legalId}</code> : null}
+                  </dd>
+                </div>
+              </dl>
+            </Panel>
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="f-label mb-0">Status at</span>
+              <input type="datetime-local" value={atLocal} onChange={(e) => setAtLocal(e.target.value)} className="input w-auto" aria-label="Moment to check" />
+              <button type="button" onClick={() => void select(selected.id, atLocal ? toUnixSeconds(atLocal) : undefined)} className="btn btn-secondary rounded-full">
                 Check
               </button>
-              <span className="text-xs text-muted">{selected.at === "now" ? "showing status now" : `showing status at ${formatChainTime(selected.at)}`}</span>
+              <span className="font-mono text-[11px] text-muted">{selected.at === "now" ? "showing status now" : `showing status at ${formatChainTime(selected.at)}`}</span>
             </div>
             {selected.registered && selected.withdrawnAt === "0" ? (
               <RequireRole roles={["programme", "admin"]}>
                 <button
                   type="button"
                   onClick={() => setPending({ action: "withdraw", role: "programme", id: selected.id, lines: [{ label: "Reference", value: selected.reference }, { label: "Action", value: "withdraw the notification; the record stays" }] })}
-                  className="btn btn-danger"
+                  className="btn btn-danger rounded-full"
                 >
                   Withdraw
                 </button>
@@ -326,21 +339,3 @@ export function WhiteFlagTab() {
 }
 
 
-
-function Panel({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="space-y-2 card p-4">
-      <h3 className="text-sm font-semibold">{title}</h3>
-      {children}
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="block text-sm">
-      <span className="text-muted">{label}</span>
-      <div className="mt-1">{children}</div>
-    </label>
-  );
-}

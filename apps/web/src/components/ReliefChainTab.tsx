@@ -4,7 +4,8 @@
 // location; the receiver accepts, or the custodian cancels. Every write goes through the
 // confirm dialog, browser signature and relayer. The timeline reads the ledger merged
 // with location labels. AI buttons return suggestions.
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { PackageCheck } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import { isAddress, type Address, type Hex } from "viem";
 import { supplyTrailRegistryAbi } from "@/lib/abi";
 import { deployment } from "@/lib/deployment";
@@ -16,7 +17,8 @@ import { useSession } from "@/lib/session";
 import { formatChainTime } from "@/lib/verifyInput";
 import { signCall } from "@/lib/wallet";
 import { ConfirmDialog } from "./ConfirmDialog";
-import { InlineError } from "./Feedback";
+import { EmptyState, InlineError } from "./Feedback";
+import { EntryRow, Field, Panel, SectionHeading } from "./Kit";
 import { RequireRole } from "./RequireRole";
 import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
@@ -168,38 +170,36 @@ export function SupplyTrailTab() {
   const hasPending = !!selected && selected.pendingCustodian !== ZERO_ADDRESS;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-8 lg:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="t-h2">Items</h2>
+        <SectionHeading num="01" title="Items" count={list.length} />
         <InlineError message={error} />
-        <ul className="space-y-1">
+        <ul className="space-y-2">
           {list.length === 0 ? <li className="text-sm text-muted">No items yet.</li> : null}
           {list.map((i) => (
             <li key={i.id}>
-              <button
-                type="button"
+              <EntryRow
+                selected={selected?.id === i.id}
                 onClick={() => void select(i.id)}
-                className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${selected?.id === i.id ? "border-ink bg-paper" : "border-line bg-surface"}`}
-              >
-                <span className="font-medium">{i.reference}</span>
-                <span className="ml-2 text-muted">{i.description}</span>
-                <span className="ml-2 text-xs text-muted">
-                  {i.registered ? `${i.transferCount} transfers${i.pendingCustodian !== ZERO_ADDRESS ? ", one pending" : ""}` : "not registered on-chain"}
-                </span>
-              </button>
+                code={i.reference}
+                title={i.description}
+                meta={i.registered ? `${i.transferCount} ${i.transferCount === 1 ? "transfer" : "transfers"} on the ledger` : "not registered on-chain"}
+                status={i.registered && i.pendingCustodian !== ZERO_ADDRESS ? "pending" : undefined}
+                tags={[`qty ${i.quantity}`, ...i.plan.slice(0, 2)]}
+              />
             </li>
           ))}
         </ul>
 
         <RequireRole roles={["logistics"]}>
-          <Panel title="Register an item (logistics)">
+          <Panel title="Register an item" kicker="Logistics">
             <Field label="Reference">
               <input value={reference} onChange={(e) => setReference(e.target.value)} placeholder="KIT-2026-0001" className="input" />
             </Field>
             <Field label="Description (public)">
               <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="hygiene kit batch" className="input" />
             </Field>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               <Field label="Quantity">
                 <input value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder="200" className="input" />
               </Field>
@@ -207,14 +207,14 @@ export function SupplyTrailTab() {
                 <input value={plan} onChange={(e) => setPlan(e.target.value)} placeholder="Warehouse Stockholm, Distribution point A" className="input" />
               </Field>
             </div>
-            <button type="button" onClick={() => void prepareRegister()} className="btn btn-primary">
+            <button type="button" onClick={() => void prepareRegister()} className="btn btn-primary rounded-full">
               Register
             </button>
           </Panel>
         </RequireRole>
 
-        <Panel title="Shortage forecast">
-          <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("shortages", () => supplyAiApi.shortages(), setShortages)} className="btn btn-ai">
+        <Panel title="Shortage forecast" kicker="AI suggestion">
+          <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("shortages", () => supplyAiApi.shortages(), setShortages)} className="btn btn-ai rounded-full">
             {aiBusy === "shortages" ? "Forecasting" : "Forecast shortages with AI"}
           </button>
           {shortages ? (
@@ -238,22 +238,43 @@ export function SupplyTrailTab() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="t-h2">{selected ? `Custody: ${selected.reference}` : "Custody"}</h2>
-        {!selected ? <p className="text-sm text-muted">Select an item.</p> : null}
+        <SectionHeading num="02" title={selected ? selected.reference : "Custody"} />
+        {!selected ? <EmptyState icon={PackageCheck} title="No item selected" text="Pick an item to follow its custody from the warehouse to the distribution point." /> : null}
         {selected ? (
           <>
-            <p className="text-xs text-muted">
-              {selected.description}, quantity {selected.quantity}. Planned route: {selected.plan.join(" > ") || "none"}.
-              {selected.registered ? ` Registered ${formatChainTime(selected.registeredAt)}.` : " Not registered on-chain yet."}
-            </p>
-            <p className="text-sm">
-              Custodian <code className="font-mono text-xs">{selected.custodian}</code>
-              {hasPending ? (
-                <>
-                  , pending hand over to <code className="font-mono text-xs">{selected.pendingCustodian}</code>
-                </>
-              ) : null}
-            </p>
+            <div className="card px-4 py-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[15px] font-semibold text-ink">{selected.description}</span>
+                <span className="tag">qty {selected.quantity}</span>
+                <span className="ml-auto font-mono text-[11px] text-muted">{selected.registered ? `registered ${formatChainTime(selected.registeredAt)}` : "not registered on-chain yet"}</span>
+              </div>
+              <dl className="ruled mt-2 border-t border-line text-[13px]">
+                <div className="kv">
+                  <dt>Planned route</dt>
+                  <dd className="flex flex-wrap gap-1.5">
+                    {selected.plan.length ? (
+                      selected.plan.map((stop) => (
+                        <span key={stop} className="tag">
+                          {stop}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-muted">none</span>
+                    )}
+                  </dd>
+                </div>
+                <div className="kv">
+                  <dt>Custodian</dt>
+                  <dd className="font-mono text-xs">{selected.custodian}</dd>
+                </div>
+                {hasPending ? (
+                  <div className="kv">
+                    <dt>Pending hand over</dt>
+                    <dd className="font-mono text-xs">{selected.pendingCustodian}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            </div>
             <Timeline
               entries={selected.transfers.map((t) => ({
                 index: `#${String(t.index + 1).padStart(2, "0")}`,
@@ -268,14 +289,14 @@ export function SupplyTrailTab() {
             />
 
             {selected.registered && isCustodian && !hasPending ? (
-              <Panel title="Hand over (you are the custodian)">
+              <Panel title="Hand over" kicker="You are the custodian">
                 <Field label="Receiver address (logistics or partner society)">
                   <input value={receiver} onChange={(e) => setReceiver(e.target.value.trim())} placeholder="0x..." className="input font-mono" />
                 </Field>
                 <Field label="Location (warehouse or distribution point)">
                   <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Warehouse Stockholm" className="input" />
                 </Field>
-                <button type="button" onClick={() => void prepareHandOver()} className="btn btn-primary">
+                <button type="button" onClick={() => void prepareHandOver()} className="btn btn-primary rounded-full">
                   Hand over
                 </button>
               </Panel>
@@ -284,7 +305,7 @@ export function SupplyTrailTab() {
               <button
                 type="button"
                 onClick={() => setPending({ action: "cancel", role: "logistics", id: selected.id, lines: [{ label: "Item", value: selected.reference }, { label: "Action", value: "cancel the pending hand over" }] })}
-                className="btn btn-danger"
+                className="btn btn-danger rounded-full"
               >
                 Cancel pending hand over
               </button>
@@ -293,13 +314,13 @@ export function SupplyTrailTab() {
               <button
                 type="button"
                 onClick={() => setPending({ action: "accept", role: "partnerSociety", id: selected.id, lines: [{ label: "Item", value: selected.reference }, { label: "Action", value: "accept custody" }] })}
-                className="btn btn-primary"
+                className="btn btn-primary rounded-full"
               >
                 Accept custody
               </button>
             ) : null}
 
-            <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("inconsistencies", () => supplyAiApi.inconsistencies(selected.id), setInconsistencies)} className="btn btn-ai">
+            <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("inconsistencies", () => supplyAiApi.inconsistencies(selected.id), setInconsistencies)} className="btn btn-ai rounded-full">
               {aiBusy === "inconsistencies" ? "Comparing" : "Compare plan and actual with AI"}
             </button>
             {inconsistencies ? (
@@ -333,23 +354,5 @@ export function SupplyTrailTab() {
         onCancel={() => setPending(null)}
       />
     </div>
-  );
-}
-
-function Panel({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="space-y-2 card p-4">
-      <h3 className="text-sm font-semibold">{title}</h3>
-      {children}
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="block text-sm">
-      <span className="text-muted">{label}</span>
-      <div className="mt-1">{children}</div>
-    </label>
   );
 }

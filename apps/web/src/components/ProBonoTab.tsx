@@ -3,13 +3,15 @@
 // skills required, effort, deadline) plus the submitting colleague and support network;
 // a professional pool by alias; matching and status tracking; an impact counter. Admin
 // writes are signed by the browser key. AI can suggest matches and normalise a request.
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { Users } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import type { Suggestion } from "@/lib/messagesApi";
 import { SUPPORT_NETWORK } from "@/lib/portfolio";
 import { ASSIGNMENT_STATUSES, ONBOARDING, SOURCE_LABELS, SOURCES, type Assignment, type Impact, type Professional } from "@/lib/probono";
 import { useSession } from "@/lib/session";
 import { getJson, postSigned } from "@/lib/signedRequest";
-import { DataCard, InlineError } from "./Feedback";
+import { EmptyState, InlineError } from "./Feedback";
+import { EntryRow, Field, Panel, SectionHeading, Stat, StatStrip } from "./Kit";
 import { RequireRole } from "./RequireRole";
 import { SuggestionLabel } from "./SuggestionLabel";
 
@@ -117,48 +119,53 @@ export function ProBonoTab() {
   const list = (v: string) => v.split(",").map((s) => s.trim()).filter(Boolean);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {board ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <DataCard label="Assignments" value={board.impact.assignments} />
-          <DataCard label="In progress" value={board.impact.inProgress} />
-          <DataCard label="Done" value={board.impact.done} />
-          <DataCard label="Hours delivered" value={board.impact.hoursDelivered} sub="across all assignments" />
-          <DataCard label="Professionals" value={board.impact.professionals} sub="in the pool, by alias" />
-        </div>
+        <StatStrip columns={5}>
+          <Stat label="Assignments" value={board.impact.assignments} sub="in the ToR structure" />
+          <Stat label="In progress" value={board.impact.inProgress} sub="matched and started" />
+          <Stat label="Done" value={board.impact.done} sub="with an outcome note" />
+          <Stat label="Hours delivered" value={board.impact.hoursDelivered} sub="across all assignments" />
+          <Stat label="Professionals" value={board.impact.professionals} sub="in the pool, by alias" />
+        </StatStrip>
       ) : null}
       <InlineError message={error} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="t-h2">Assignments</h2>
-            <RequireRole roles={["admin"]}>
-              <button type="button" onClick={() => setAssignment(blankAssignment())} className="btn btn-secondary">
-                New assignment
-              </button>
-            </RequireRole>
-          </div>
-          <ul className="space-y-1">
+      <div className="grid gap-8 lg:grid-cols-2">
+        <section className="space-y-4">
+          <SectionHeading
+            num="01"
+            title="Assignments"
+            count={board?.assignments.length}
+            action={
+              <RequireRole roles={["admin"]} hideWhenGated>
+                <button type="button" onClick={() => setAssignment(blankAssignment())} className="btn btn-secondary rounded-full">
+                  New assignment
+                </button>
+              </RequireRole>
+            }
+          />
+          <ul className="space-y-2">
             {board?.assignments.map((a) => (
               <li key={a.id}>
-                <button type="button" onClick={() => { setAssignment({ ...a }); setMatch(null); }} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${assignment?.id === a.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
-                  <span className="font-medium">
-                    {a.id} {a.title}
-                  </span>
-                  <span className="ml-2 text-xs text-muted">
-                    {a.status.replace("_", " ")}
-                    {a.assignedTo ? `, ${board.professionals.find((p) => p.id === a.assignedTo)?.alias ?? a.assignedTo}` : ""}
-                    {a.deadline ? `, due ${a.deadline}` : ""}
-                  </span>
-                </button>
+                <EntryRow
+                  selected={assignment?.id === a.id}
+                  onClick={() => {
+                    setAssignment({ ...a });
+                    setMatch(null);
+                  }}
+                  code={a.id}
+                  title={a.title}
+                  meta={[a.assignedTo ? board.professionals.find((p) => p.id === a.assignedTo)?.alias ?? a.assignedTo : "nobody assigned", a.deadline ? `due ${a.deadline}` : "no deadline", a.estimatedHours ? `${a.estimatedHours} h estimated` : null].filter(Boolean).join(" · ")}
+                  status={a.status}
+                  tags={a.skillsRequired.slice(0, 3)}
+                />
               </li>
             ))}
           </ul>
 
           <RequireRole roles={["admin"]}>
-            <div className="space-y-2 card p-4 text-sm">
-              <h3 className="font-semibold">Normalise a colleague's request</h3>
+            <Panel title="Normalise a colleague's request" kicker="Intake">
               <textarea rows={3} value={rawRequest} onChange={(e) => setRawRequest(e.target.value)} placeholder="Paste the request as the colleague wrote it" className="input" />
               <button type="button" disabled={!rawRequest.trim() || aiBusy !== null} onClick={() => void runAi("normalise", () => post<Suggestion<Normalised>>("/api/ai/probono-normalise", { text: rawRequest }), setNormalised)} className="btn btn-ai">
                 {aiBusy === "normalise" ? "Normalising" : "Normalise with AI"}
@@ -179,15 +186,15 @@ export function ProBonoTab() {
                   </button>
                 </SuggestionLabel>
               ) : null}
-            </div>
+            </Panel>
           </RequireRole>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="t-h2">{assignment ? assignment.title || "New assignment" : "Assignment"}</h2>
+        <section className="space-y-4">
+          <SectionHeading num="02" title={assignment ? assignment.title || "New assignment" : "Assignment"} />
           {assignment ? (
-            <div className="space-y-2 card p-4 text-sm">
-              <div className="grid grid-cols-2 gap-2">
+            <Panel title={assignment.updatedAt ? "Edit assignment" : "New assignment"} kicker={assignment.id || "Unsaved"}>
+              <div className="grid grid-cols-2 gap-3">
                 <Field label="Id">
                   <input value={assignment.id} onChange={(e) => setA("id", e.target.value)} disabled={!!assignment.updatedAt} className="input" />
                 </Field>
@@ -204,7 +211,7 @@ export function ProBonoTab() {
               <Field label="Skills required (comma separated)">
                 <input value={assignment.skillsRequired.join(", ")} onChange={(e) => setA("skillsRequired", list(e.target.value))} className="input" />
               </Field>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-3">
                 <Field label="Estimated hours">
                   <input type="number" min={0} value={assignment.estimatedHours ?? ""} onChange={(e) => setA("estimatedHours", e.target.value === "" ? null : Number(e.target.value))} className="input" />
                 </Field>
@@ -218,14 +225,14 @@ export function ProBonoTab() {
               <Field label="Support network">
                 <div className="flex flex-wrap gap-2">
                   {SUPPORT_NETWORK.map((n) => (
-                    <label key={n} className="flex items-center gap-1 text-xs">
-                      <input type="checkbox" checked={assignment.supportNetwork.includes(n)} onChange={(e) => setA("supportNetwork", e.target.checked ? [...assignment.supportNetwork, n] : assignment.supportNetwork.filter((x) => x !== n))} />
+                    <label key={n} className={`tag cursor-pointer ${assignment.supportNetwork.includes(n) ? "border-ink bg-ink text-paper" : ""}`}>
+                      <input type="checkbox" className="sr-only" checked={assignment.supportNetwork.includes(n)} onChange={(e) => setA("supportNetwork", e.target.checked ? [...assignment.supportNetwork, n] : assignment.supportNetwork.filter((x) => x !== n))} />
                       {n}
                     </label>
                   ))}
                 </div>
               </Field>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-3">
                 <Field label="Status">
                   <select value={assignment.status} onChange={(e) => setA("status", e.target.value as Assignment["status"])} className="input">
                     {ASSIGNMENT_STATUSES.map((s) => (
@@ -252,14 +259,14 @@ export function ProBonoTab() {
               <Field label="Outcome note">
                 <textarea rows={2} value={assignment.outcomeNote} onChange={(e) => setA("outcomeNote", e.target.value)} className="input" />
               </Field>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 border-t border-line pt-4">
                 <RequireRole roles={["admin"]}>
-                  <button type="button" disabled={saving} onClick={() => void saveAssignment()} className="btn btn-primary">
+                  <button type="button" disabled={saving} onClick={() => void saveAssignment()} className="btn btn-primary rounded-full">
                     {saving ? "Signing and saving" : "Save (signed)"}
                   </button>
                 </RequireRole>
                 {assignment.updatedAt ? (
-                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("match", () => post<Suggestion<Match>>("/api/ai/probono-match", { id: assignment.id }), setMatch)} className="btn btn-ai">
+                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("match", () => post<Suggestion<Match>>("/api/ai/probono-match", { id: assignment.id }), setMatch)} className="btn btn-ai rounded-full">
                     {aiBusy === "match" ? "Matching" : "Suggest matches with AI"}
                   </button>
                 ) : null}
@@ -277,35 +284,39 @@ export function ProBonoTab() {
                   </ul>
                 </SuggestionLabel>
               ) : null}
-            </div>
+            </Panel>
           ) : (
-            <p className="text-sm text-muted">Select an assignment.</p>
+            <EmptyState icon={Users} title="No assignment selected" text="Pick one from the list to edit it, match it with a professional or track its outcome." />
           )}
 
-          <div className="flex items-center justify-between">
-            <h2 className="t-h2">Professional pool</h2>
-            <RequireRole roles={["admin"]}>
-              <button type="button" onClick={() => setProfessional(blankProfessional())} className="btn btn-secondary">
-                New professional
-              </button>
-            </RequireRole>
-          </div>
-          <ul className="space-y-1">
+          <SectionHeading
+            num="03"
+            title="Professional pool"
+            count={board?.professionals.length}
+            action={
+              <RequireRole roles={["admin"]} hideWhenGated>
+                <button type="button" onClick={() => setProfessional(blankProfessional())} className="btn btn-secondary rounded-full">
+                  New professional
+                </button>
+              </RequireRole>
+            }
+          />
+          <ul className="space-y-2">
             {board?.professionals.map((p) => (
               <li key={p.id}>
-                <button type="button" onClick={() => setProfessional({ ...p })} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${professional?.id === p.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
-                  <span className="font-medium">{p.alias}</span>
-                  <span className="ml-2 text-xs text-muted">
-                    {SOURCE_LABELS[p.source]}, {p.onboardingStatus}, {p.skills.join(", ") || "no skills listed"}
-                  </span>
-                </button>
+                <EntryRow
+                  selected={professional?.id === p.id}
+                  onClick={() => setProfessional({ ...p })}
+                  title={p.alias}
+                  meta={`${SOURCE_LABELS[p.source]} · ${p.onboardingStatus}${p.availability ? ` · ${p.availability}` : ""}`}
+                  tags={p.skills.slice(0, 4)}
+                />
               </li>
             ))}
           </ul>
           {professional ? (
-            <div className="space-y-2 card p-4 text-sm">
-              <p className="text-xs text-muted">Use an alias or a role label, not a full name. The pool is a working list, not a personnel record.</p>
-              <div className="grid grid-cols-2 gap-2">
+            <Panel title={professional.updatedAt ? "Edit professional" : "New professional"} kicker="Alias or role label, never a full name">
+              <div className="grid grid-cols-2 gap-3">
                 <Field label="Id">
                   <input value={professional.id} onChange={(e) => setP("id", e.target.value)} disabled={!!professional.updatedAt} className="input" />
                 </Field>
@@ -316,7 +327,7 @@ export function ProBonoTab() {
               <Field label="Skills (comma separated)">
                 <input value={professional.skills.join(", ")} onChange={(e) => setP("skills", list(e.target.value))} className="input" />
               </Field>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-3">
                 <Field label="Availability">
                   <input value={professional.availability} onChange={(e) => setP("availability", e.target.value)} className="input" />
                 </Field>
@@ -340,23 +351,14 @@ export function ProBonoTab() {
                 </Field>
               </div>
               <RequireRole roles={["admin"]}>
-                <button type="button" disabled={saving} onClick={() => void saveProfessional()} className="btn btn-primary">
+                <button type="button" disabled={saving} onClick={() => void saveProfessional()} className="btn btn-primary rounded-full">
                   {saving ? "Signing and saving" : "Save (signed)"}
                 </button>
               </RequireRole>
-            </div>
+            </Panel>
           ) : null}
         </section>
       </div>
     </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className="text-muted">{label}</span>
-      <div className="mt-1">{children}</div>
-    </label>
   );
 }

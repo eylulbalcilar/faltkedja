@@ -8,6 +8,7 @@ import type { Report, ReportKind } from "@/lib/reporting";
 import { useSession } from "@/lib/session";
 import { getJson, postSigned } from "@/lib/signedRequest";
 import { InlineError } from "./Feedback";
+import { EntryRow, Field, Panel, SectionHeading } from "./Kit";
 import { RequireRole } from "./RequireRole";
 import { SuggestionLabel } from "./SuggestionLabel";
 
@@ -102,44 +103,54 @@ export function ReportingTab() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
-      <section className="space-y-3">
-        <h2 className="t-h2">Saved reports</h2>
+    <div className="grid gap-8 lg:grid-cols-3">
+      <section className="space-y-4">
+        <SectionHeading
+          num="01"
+          title="Saved reports"
+          count={reports.length}
+          action={
+            <button
+              type="button"
+              onClick={() => {
+                setSelected(null);
+                setTitle("");
+                setMarkdown("");
+                setDraft(null);
+              }}
+              className="btn btn-secondary rounded-full"
+            >
+              New report
+            </button>
+          }
+        />
         <InlineError message={error} />
-        <ul className="space-y-1">
+        <ul className="space-y-2">
           {reports.length === 0 ? <li className="text-sm text-muted">No reports yet.</li> : null}
           {reports.map((r) => (
             <li key={r.id}>
-              <button type="button" onClick={() => open(r)} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${selected?.id === r.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
-                <span className="font-medium">{r.title}</span>
-                <span className="ml-2 text-xs text-muted">
-                  {r.kind}, {r.periodLabel}
-                </span>
-              </button>
+              <EntryRow selected={selected?.id === r.id} onClick={() => open(r)} title={r.title} meta={r.periodLabel} tags={[r.kind === "weekly" ? "weekly update" : "monthly summary"]} />
             </li>
           ))}
         </ul>
-        <button type="button" onClick={() => { setSelected(null); setTitle(""); setMarkdown(""); setDraft(null); }} className="btn btn-secondary">
-          New report
-        </button>
       </section>
 
-      <section className="space-y-3 lg:col-span-2">
-        <h2 className="t-h2">{selected ? "Edit report" : "New report"}</h2>
-        <div className="space-y-3 card p-4 text-sm">
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="block">
-              <span className="text-muted">Kind</span>
-              <select value={kind} onChange={(e) => setKind(e.target.value as ReportKind)} disabled={!!selected} className="input mt-1 w-auto">
+      <section className="space-y-4 lg:col-span-2">
+        <SectionHeading num="02" title={selected ? "Edit report" : "New report"} />
+        <Panel title={selected ? selected.title : "Draft, edit, sign"} kicker={selected ? selected.periodLabel : "From the progress file and dashboard data"}>
+          <div className="flex flex-wrap items-end gap-3">
+            <Field label="Kind">
+              <select value={kind} onChange={(e) => setKind(e.target.value as ReportKind)} disabled={!!selected} className="input w-auto">
                 <option value="weekly">Weekly update</option>
                 <option value="monthly">Monthly management summary</option>
               </select>
-            </label>
-            <label className="block flex-1">
-              <span className="text-muted">Period label</span>
-              <input value={periodLabel} onChange={(e) => setPeriodLabel(e.target.value)} placeholder="week 39, 2026 or September 2026" className="input mt-1" />
-            </label>
-            <button type="button" disabled={busy !== null} onClick={() => void generate()} className="btn btn-ai">
+            </Field>
+            <div className="min-w-[220px] flex-1">
+              <Field label="Period label">
+                <input value={periodLabel} onChange={(e) => setPeriodLabel(e.target.value)} placeholder="week 39, 2026 or September 2026" className="input" />
+              </Field>
+            </div>
+            <button type="button" disabled={busy !== null} onClick={() => void generate()} className="btn btn-ai h-10 rounded-full">
               {busy === "draft" ? "Drafting" : "Draft with AI"}
             </button>
           </div>
@@ -150,28 +161,26 @@ export function ReportingTab() {
               {draft.content.openQuestions.length ? <p className="mt-1 text-xs text-muted">Open questions: {draft.content.openQuestions.join("; ")}</p> : null}
             </SuggestionLabel>
           ) : null}
-          <label className="block">
-            <span className="text-muted">Title</span>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} className="input mt-1" />
-          </label>
-          <label className="block">
-            <span className="text-muted">Markdown</span>
-            <textarea rows={18} value={markdown} onChange={(e) => setMarkdown(e.target.value)} className="input mt-1 font-mono text-xs" />
-          </label>
-          <div className="flex flex-wrap gap-2">
+          <Field label="Title">
+            <input value={title} onChange={(e) => setTitle(e.target.value)} className="input" />
+          </Field>
+          <Field label="Markdown">
+            <textarea rows={18} value={markdown} onChange={(e) => setMarkdown(e.target.value)} className="input font-mono text-xs leading-5" />
+          </Field>
+          <div className="flex flex-wrap gap-2 border-t border-line pt-4">
             <RequireRole roles={["admin"]}>
-              <button type="button" disabled={busy !== null || !title.trim() || !markdown.trim()} onClick={() => void save()} className="btn btn-primary">
+              <button type="button" disabled={busy !== null || !title.trim() || !markdown.trim()} onClick={() => void save()} className="btn btn-primary rounded-full">
                 {busy === "save" ? "Signing and saving" : "Save (signed)"}
               </button>
             </RequireRole>
-            <button type="button" disabled={!markdown.trim()} onClick={downloadMarkdown} className="btn btn-secondary">
+            <button type="button" disabled={!markdown.trim()} onClick={downloadMarkdown} className="btn btn-secondary rounded-full">
               Download markdown
             </button>
-            <button type="button" disabled={!markdown.trim()} onClick={printReport} className="btn btn-secondary">
+            <button type="button" disabled={!markdown.trim()} onClick={printReport} className="btn btn-secondary rounded-full">
               Print or save as PDF
             </button>
           </div>
-        </div>
+        </Panel>
       </section>
     </div>
   );

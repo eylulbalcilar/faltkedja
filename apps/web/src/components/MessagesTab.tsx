@@ -3,6 +3,7 @@
 // for a draft, a check or translations (all shown as suggestions), sees the hash and
 // short code the message will get, confirms in the dialog, signs in the browser and the
 // relayer anchors the hash on-chain. Published messages are listed and can be revoked.
+import { MessageSquareText } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { messageRegistryAbi } from "@/lib/abi";
 import { deployment } from "@/lib/deployment";
@@ -15,7 +16,8 @@ import { formatChainTime } from "@/lib/verifyInput";
 import { signCall } from "@/lib/wallet";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { HashDisplay } from "./HashDisplay";
-import { InlineError } from "./Feedback";
+import { EmptyState, ErrorBanner, InlineError } from "./Feedback";
+import { Field, Panel, SectionHeading } from "./Kit";
 import { RequireRole } from "./RequireRole";
 import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
@@ -111,31 +113,24 @@ export function MessagesTab() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-8 lg:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="t-h2">Compose</h2>
+        <SectionHeading num="01" title="Compose" />
         <RequireRole roles={["communicator"]}>
-          <div className="space-y-3 card p-4">
-            <label className="block text-sm">
-              <span className="text-muted">Brief for a draft (optional)</span>
-              <textarea
-                value={brief}
-                onChange={(e) => setBrief(e.target.value)}
-                rows={2}
-                placeholder="Shelter opens 18:00 at Storgatan school, bring ID, pets allowed."
-                className="mt-1 w-full rounded border border-line p-2 text-sm"
-              />
-            </label>
+          <Panel title="New official message" kicker="Communicator">
+            <Field label="Brief for a draft (optional)">
+              <textarea value={brief} onChange={(e) => setBrief(e.target.value)} rows={2} placeholder="Shelter opens 18:00 at Storgatan school, bring ID, pets allowed." className="input" />
+            </Field>
             <div className="flex flex-wrap items-center gap-2 text-sm">
-              <label className="flex items-center gap-1">
-                <span className="text-muted">Language</span>
-                <input value={language} onChange={(e) => setLanguage(e.target.value)} className="w-16 rounded border border-line px-2 py-1" />
+              <label className="flex items-center gap-2">
+                <span className="f-label mb-0">Language</span>
+                <input value={language} onChange={(e) => setLanguage(e.target.value)} className="input w-16" aria-label="Language code" />
               </label>
               <button
                 type="button"
                 disabled={!brief.trim() || aiBusy !== null}
                 onClick={() => void runAi("draft", () => aiApi.draft(brief, language), setDraft)}
-                className="btn btn-ai"
+                className="btn btn-ai rounded-full"
               >
                 {aiBusy === "draft" ? "Drafting" : "Draft with AI"}
               </button>
@@ -156,27 +151,21 @@ export function MessagesTab() {
               </SuggestionLabel>
             ) : null}
 
-            <label className="block text-sm">
-              <span className="text-muted">Message text (this exact text is what readers verify)</span>
-              <textarea
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={5}
-                className="mt-1 w-full rounded border border-line p-2 font-mono text-sm"
-              />
-            </label>
+            <Field label="Message text (this exact text is what readers verify)">
+              <textarea value={text} onChange={(e) => setText(e.target.value)} rows={5} className="input font-mono" />
+            </Field>
             {hash ? <HashDisplay hash={hash} label="Hash this message will get" /> : null}
 
-            <div className="flex flex-wrap gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4 text-sm">
               <button
                 type="button"
                 disabled={!hash || aiBusy !== null}
                 onClick={() => void runAi("flag", () => aiApi.flag(text), setFlag)}
-                className="btn btn-ai"
+                className="btn btn-ai rounded-full"
               >
                 {aiBusy === "flag" ? "Checking" : "Check draft with AI"}
               </button>
-              <input value={languages} onChange={(e) => setLanguages(e.target.value)} className="w-32 rounded border border-line px-2 py-1" />
+              <input value={languages} onChange={(e) => setLanguages(e.target.value)} className="input w-28" aria-label="Target languages" />
               <button
                 type="button"
                 disabled={!hash || aiBusy !== null}
@@ -187,7 +176,7 @@ export function MessagesTab() {
                     setTranslations,
                   )
                 }
-                className="btn btn-ai"
+                className="btn btn-ai rounded-full"
               >
                 {aiBusy === "translate" ? "Translating" : "Translate with AI"}
               </button>
@@ -195,7 +184,7 @@ export function MessagesTab() {
                 type="button"
                 disabled={!hash || tx.kind === "signing" || tx.kind === "relaying"}
                 onClick={() => hash && setPending({ action: "publish", hash, text, language })}
-                className="btn btn-primary"
+                className="btn btn-primary rounded-full"
               >
                 Publish
               </button>
@@ -241,48 +230,49 @@ export function MessagesTab() {
             ) : null}
             <TxStatus state={tx} />
             {unrecorded ? (
-              <div className="rounded border border-warn-line bg-warn-tint p-3 text-sm text-warn">
-                The proof is on-chain but the text is not in the index yet ({unrecorded.error}).
-                <button
-                  type="button"
-                  onClick={() => void recordText(unrecorded.text, unrecorded.language).then(refresh)}
-                  className="btn btn-secondary ml-2 h-8 min-h-0"
-                >
-                  Record the text again
-                </button>
-              </div>
+              <ErrorBanner
+                tone="warn"
+                title="Proof on-chain, text not recorded yet"
+                text={
+                  <span>
+                    {unrecorded.error}.{" "}
+                    <button type="button" onClick={() => void recordText(unrecorded.text, unrecorded.language).then(refresh)} className="font-medium text-ink underline">
+                      Record the text again
+                    </button>
+                  </span>
+                }
+              />
             ) : null}
-          </div>
+          </Panel>
         </RequireRole>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="t-h2">Published</h2>
+      <section className="space-y-4">
+        <SectionHeading num="02" title="Published" count={messages.length} />
         <InlineError message={listError} title="Could not load" />
-        {messages.length === 0 && !listError ? <p className="text-sm text-muted">Nothing published yet.</p> : null}
+        {messages.length === 0 && !listError ? <EmptyState icon={MessageSquareText} title="Nothing published yet" text="Messages published by a communicator appear here with their short code and status." /> : null}
         <ul className="space-y-2">
           {messages.map((m) => (
-            <li key={m.hash} className="card p-3 text-sm">
+            <li key={m.hash} className="card p-4 text-sm">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-base font-semibold tracking-widest">{m.shortCode}</span>
+                <span className="font-mono text-lg font-semibold tracking-[0.18em] text-ink">{m.shortCode}</span>
                 <StatusPill status={m.status} />
               </div>
-              <p className="mt-1 whitespace-pre-wrap">{m.text}</p>
-              <p className="mt-1 text-xs text-muted">
-                {m.language}. Published {formatChainTime(m.publishedAt)}
-                {m.status === "revoked" ? `, revoked ${formatChainTime(m.revokedAt)}` : ""}.
-              </p>
-              {m.status === "authentic" ? (
-                <RequireRole roles={["communicator"]}>
-                  <button
-                    type="button"
-                    onClick={() => setPending({ action: "revoke", hash: m.hash, text: m.text, language: m.language })}
-                    className="mt-2 text-xs text-accent underline"
-                  >
-                    Revoke
-                  </button>
-                </RequireRole>
-              ) : null}
+              <p className="mt-2 whitespace-pre-wrap leading-[22px] text-ink">{m.text}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+                <span className="tag">{m.language}</span>
+                <span className="font-mono text-[11px] text-muted">
+                  published {formatChainTime(m.publishedAt)}
+                  {m.status === "revoked" ? `, revoked ${formatChainTime(m.revokedAt)}` : ""}
+                </span>
+                {m.status === "authentic" ? (
+                  <RequireRole roles={["communicator"]} hideWhenGated>
+                    <button type="button" onClick={() => setPending({ action: "revoke", hash: m.hash, text: m.text, language: m.language })} className="btn btn-danger ml-auto h-7 min-h-0 rounded-full px-3 text-xs">
+                      Revoke
+                    </button>
+                  </RequireRole>
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>

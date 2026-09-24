@@ -3,7 +3,8 @@
 // with the seven criteria scores and the go/no-go status per entry. Reading is open;
 // editing needs the admin role and every save is signed by the browser key. AI can
 // suggest preliminary scores and point out similar entries; the Product Owner decides.
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { ListChecks } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import type { Suggestion } from "@/lib/messagesApi";
 import {
   averageScore,
@@ -18,9 +19,9 @@ import {
 } from "@/lib/portfolio";
 import { useSession } from "@/lib/session";
 import { getJson, postSigned } from "@/lib/signedRequest";
-import { InlineError } from "./Feedback";
+import { EmptyState, InlineError } from "./Feedback";
+import { Dots, EntryRow, Field, Panel, SectionHeading } from "./Kit";
 import { RequireRole } from "./RequireRole";
-import { StatusPill } from "./StatusPill";
 import { SuggestionLabel } from "./SuggestionLabel";
 
 type ScoreSuggestion = { scores: Record<Criterion, number>; reasoning: Record<Criterion, string>; evidenceNeeded: string[]; summary: string };
@@ -112,45 +113,50 @@ export function PortfolioTab() {
   const set = <K extends keyof PortfolioEntry>(key: K, value: PortfolioEntry[K]) => draft && setDraft({ ...draft, [key]: value });
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="t-h2">Entries</h2>
-          <RequireRole roles={["admin"]}>
-            <button type="button" onClick={() => open(blankEntry())} className="btn btn-secondary">
-              New entry
-            </button>
-          </RequireRole>
-        </div>
+    <div className="grid gap-8 lg:grid-cols-2">
+      <section className="space-y-4">
+        <SectionHeading
+          num="01"
+          title="Entries"
+          count={entries.length}
+          action={
+            <RequireRole roles={["admin"]} hideWhenGated>
+              <button type="button" onClick={() => open(blankEntry())} className="btn btn-secondary rounded-full">
+                New entry
+              </button>
+            </RequireRole>
+          }
+        />
         <InlineError message={error} />
-        <ul className="space-y-1">
+        <ul className="space-y-2">
           {entries.map((e) => (
             <li key={e.id}>
-              <button type="button" onClick={() => open(e)} className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${draft?.id === e.id ? "border-ink bg-paper" : "border-line bg-surface"}`}>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium">
-                    {e.id} {e.title}
+              <EntryRow
+                selected={draft?.id === e.id}
+                onClick={() => open(e)}
+                code={e.id}
+                title={e.title}
+                meta={
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>{e.torRef ? `ToR ${e.torRef}` : "new entry"}</span>
+                    <Dots value={averageScore(e)} label="score" />
                   </span>
-                  <span className="text-xs text-muted">P{e.priority}</span>
-                </div>
-                <div className="mt-1 flex flex-wrap gap-1 text-xs">
-                  <StatusPill status={e.status} />
-                  <StatusPill status={e.goNoGo} />
-                  {e.torRef ? <span className="text-muted">ToR {e.torRef}</span> : null}
-                  {averageScore(e) !== null ? <span className="text-muted">avg {averageScore(e)}</span> : <span className="text-muted">not scored</span>}
-                </div>
-              </button>
+                }
+                status={e.status}
+                tags={[e.goNoGo.replace("_", " "), e.owner || "owner not named"]}
+                aside={`P${e.priority}`}
+              />
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="t-h2">{draft ? draft.title || "New entry" : "Entry"}</h2>
-        {!draft ? <p className="text-sm text-muted">Select an entry.</p> : null}
+      <section className="space-y-4">
+        <SectionHeading num="02" title={draft ? draft.title || "New entry" : "Entry"} />
+        {!draft ? <EmptyState icon={ListChecks} title="No entry selected" text="Pick a problem from the registry to read it, score it against the seven criteria or record the go or no-go decision." /> : null}
         {draft ? (
-          <div className="space-y-3 card p-4 text-sm">
-            <div className="grid grid-cols-3 gap-2">
+          <Panel title={draft.updatedAt ? "Edit entry" : "New entry"} kicker={draft.id || "Unsaved"}>
+            <div className="grid grid-cols-3 gap-3">
               <Field label="Id">
                 <input value={draft.id} onChange={(e) => set("id", e.target.value)} disabled={!!draft.updatedAt} className="input" />
               </Field>
@@ -176,7 +182,7 @@ export function PortfolioTab() {
             <Field label="MVP scope">
               <textarea rows={2} value={draft.mvpScope} onChange={(e) => set("mvpScope", e.target.value)} className="input" />
             </Field>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               <Field label="Status">
                 <select value={draft.status} onChange={(e) => set("status", e.target.value as PortfolioEntry["status"])} className="input">
                   {PORTFOLIO_STATUSES.map((s) => (
@@ -199,9 +205,10 @@ export function PortfolioTab() {
             <Field label="Support network">
               <div className="flex flex-wrap gap-2">
                 {SUPPORT_NETWORK.map((n) => (
-                  <label key={n} className="flex items-center gap-1 text-xs">
+                  <label key={n} className={`tag cursor-pointer ${draft.supportNetwork.includes(n) ? "border-ink bg-ink text-paper" : ""}`}>
                     <input
                       type="checkbox"
+                      className="sr-only"
                       checked={draft.supportNetwork.includes(n)}
                       onChange={(e) => set("supportNetwork", e.target.checked ? [...draft.supportNetwork, n] : draft.supportNetwork.filter((x) => x !== n))}
                     />
@@ -210,42 +217,49 @@ export function PortfolioTab() {
                 ))}
               </div>
             </Field>
-            <Field label="Seven criteria scores (1 weak to 5 strong)">
-              <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="f-label mb-0">Seven criteria, 1 weak to 5 strong</span>
+                <Dots value={averageScore(draft)} label="average" />
+              </div>
+              <div className="ruled mt-2 rounded-[var(--fk-radius-md)] border border-line">
                 {CRITERIA.map((c) => (
-                  <label key={c} className="flex items-center justify-between gap-2 text-xs">
-                    <span>{CRITERION_LABELS[c]}</span>
-                    <select
-                      value={draft.scores[c] ?? ""}
-                      onChange={(e) => set("scores", { ...draft.scores, [c]: e.target.value === "" ? null : Number(e.target.value) })}
-                      className="input w-16"
-                    >
-                      <option value="">none</option>
-                      {[1, 2, 3, 4, 5].map((v) => (
-                        <option key={v} value={v}>
-                          {v}
-                        </option>
-                      ))}
-                    </select>
+                  <label key={c} className="flex items-center justify-between gap-3 px-3 py-2 text-[13px]">
+                    <span className="text-ink-2">{CRITERION_LABELS[c]}</span>
+                    <span className="flex items-center gap-3">
+                      <Dots value={draft.scores[c]} />
+                      <select
+                        value={draft.scores[c] ?? ""}
+                        onChange={(e) => set("scores", { ...draft.scores, [c]: e.target.value === "" ? null : Number(e.target.value) })}
+                        className="input h-8 min-h-0 w-[72px] py-0"
+                      >
+                        <option value="">none</option>
+                        {[1, 2, 3, 4, 5].map((v) => (
+                          <option key={v} value={v}>
+                            {v}
+                          </option>
+                        ))}
+                      </select>
+                    </span>
                   </label>
                 ))}
               </div>
-            </Field>
+            </div>
             <Field label="Notes">
               <textarea rows={2} value={draft.notes} onChange={(e) => set("notes", e.target.value)} className="input" />
             </Field>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 border-t border-line pt-4">
               <RequireRole roles={["admin"]}>
-                <button type="button" disabled={saving} onClick={() => void save()} className="btn btn-primary">
+                <button type="button" disabled={saving} onClick={() => void save()} className="btn btn-primary rounded-full">
                   {saving ? "Signing and saving" : "Save (signed)"}
                 </button>
               </RequireRole>
               {draft.updatedAt ? (
                 <>
-                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("score", () => post<Suggestion<ScoreSuggestion>>("/api/ai/portfolio-score", { id: draft.id }), setScore)} className="btn btn-ai">
+                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("score", () => post<Suggestion<ScoreSuggestion>>("/api/ai/portfolio-score", { id: draft.id }), setScore)} className="btn btn-ai rounded-full">
                     {aiBusy === "score" ? "Scoring" : "Suggest scores with AI"}
                   </button>
-                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("similar", () => post<Suggestion<SimilarEntries>>("/api/ai/portfolio-similar", { id: draft.id }), setSimilar)} className="btn btn-ai">
+                  <button type="button" disabled={aiBusy !== null} onClick={() => void runAi("similar", () => post<Suggestion<SimilarEntries>>("/api/ai/portfolio-similar", { id: draft.id }), setSimilar)} className="btn btn-ai rounded-full">
                     {aiBusy === "similar" ? "Comparing" : "Find similar entries with AI"}
                   </button>
                 </>
@@ -279,19 +293,9 @@ export function PortfolioTab() {
                 </ul>
               </SuggestionLabel>
             ) : null}
-          </div>
+          </Panel>
         ) : null}
       </section>
     </div>
-  );
-}
-
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className="text-muted">{label}</span>
-      <div className="mt-1">{children}</div>
-    </label>
   );
 }

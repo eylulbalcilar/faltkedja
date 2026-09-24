@@ -1,24 +1,11 @@
-// Small feedback pieces of the system: data cards for counters, empty states, error and
-// warning banners, and static skeletons (no shimmer; shapes match the rows they replace).
+// Small feedback pieces of the system: empty states, error and warning banners, and
+// static skeletons (no shimmer; shapes match the rows they replace).
 import { TriangleAlert, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-export function DataCard({ label, value, sub, icon: Icon, mono = false }: { label: string; value: ReactNode; sub?: ReactNode; icon?: LucideIcon; mono?: boolean }) {
-  return (
-    <div className="card p-[18px]">
-      <div className="t-label flex items-center gap-1.5">
-        {Icon ? <Icon size={14} strokeWidth={1.75} aria-hidden /> : null}
-        {label}
-      </div>
-      <div className={`mt-1.5 ${mono ? "font-mono text-2xl font-medium leading-[34px]" : "text-[26px] font-semibold leading-[34px] tracking-[-0.01em]"}`}>{value}</div>
-      {sub ? <div className="text-[13px] text-muted">{sub}</div> : null}
-    </div>
-  );
-}
-
 export function EmptyState({ icon: Icon, title, text, action }: { icon?: LucideIcon; title: string; text?: string; action?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-line-strong p-8 text-center">
+    <div className="rounded-[var(--fk-radius-lg)] border border-dashed border-line-strong bg-surface/60 p-8 text-center">
       {Icon ? (
         <div className="flex justify-center text-muted">
           <Icon size={24} strokeWidth={1.75} aria-hidden />
