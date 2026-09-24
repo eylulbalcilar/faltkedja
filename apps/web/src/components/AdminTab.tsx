@@ -172,13 +172,13 @@ export function AdminTab() {
                     ))}
                 </dl>
               </Panel>
-              <Panel title="How the estimate is made" kicker="Working assumptions, not measurements" actions={<Leaf size={16} strokeWidth={1.75} className="text-muted" aria-hidden />}>
+              <Panel title="How the estimate is made" kicker="Sourced assumptions, not measurements of this platform" actions={<Leaf size={16} strokeWidth={1.75} className="text-muted" aria-hidden />}>
                 <ul className="list-disc space-y-1.5 pl-5 text-[13px] leading-5 text-ink-2">
-                  <li>Each transaction costs its share of the Base sequencer, {footprint.assumptions.l2WhPerTx} Wh, plus its share of Ethereum for the data it posts: {footprint.assumptions.l1WhPerGas} Wh per unit of L1 gas, from Ethereum's post-Merge consumption of about 2,600 MWh a year (Crypto Carbon Ratings Institute).</li>
-                  <li>The L1 data gas comes from each receipt ({footprint.estimate.entriesWithL1Data} of {footprint.estimate.count} have it); otherwise {footprint.assumptions.defaultL1GasPerTx} units are assumed.</li>
-                  <li>CO2 uses a global average of {footprint.assumptions.gramsCo2PerWh} g per Wh (International Energy Agency), since nodes run in many countries.</li>
+                  <li>Each transaction costs its share of the Base sequencer, {footprint.assumptions.l2WhPerTx} Wh (1.5 kW of hardware assumed, about 125 user operations a second on Base over the past day, L2BEAT, read 2026-09-24), plus its share of Ethereum for the data it posts: {footprint.assumptions.l1WhPerGas} Wh per unit of L1 gas, from Ethereum's consumption of about 2,601 MWh a year (Crypto Carbon Ratings Institute, cited by ethereum.org) over about 81.8 trillion gas a year, measured from the chain on 2026-09-24.</li>
+                  <li>The L1 data gas comes from each receipt ({footprint.estimate.entriesWithL1Data} of {footprint.estimate.count} have it); otherwise {footprint.assumptions.defaultL1GasPerTx} units are assumed, this deployment's own average.</li>
+                  <li>CO2 uses the global average of {footprint.assumptions.gramsCo2PerWh} g per Wh, 445 g per kWh in 2024 (International Energy Agency, Electricity 2025), since nodes run in many countries.</li>
                   <li>Reference points: a plain email about {footprint.assumptions.emailWh} Wh, a card payment about {footprint.assumptions.cardPaymentWh} Wh. This deployment so far equals about {footprint.estimate.equivalentCardPayments} card payments.</li>
-                  <li>The figures are to be replaced with the current numbers from these sources before the go or no-go decision.</li>
+                  <li>Sources and dates are in the MVP report; they are to be read again before a go or no-go decision.</li>
                 </ul>
               </Panel>
             </>

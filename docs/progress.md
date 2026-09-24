@@ -59,9 +59,11 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-24, written comparison for criterion 3. `docs/comparison.md`: per built module, today's process in the ToR's own words, the prototype's process, the figures measured in this repository, a conventional alternative (signed PDF or official channel, shared spreadsheet or database, letter or email notification, spreadsheet plus paper plus partner system) compared point by point, and a blank table of the measurements only the problem owners can make, each with a unit and a named function. Summary table at the end. The MVP report's criterion 3 row now points to it; scores unchanged until the blanks are filled.
 
+- 2026-09-24, footprint assumptions replaced with sourced figures. Ethereum 2,601 MWh a year (Crypto Carbon Ratings Institute, cited by ethereum.org); gas throughput measured from the chain the same day (40 blocks sampled across the day, 31.4 million gas per block average, 7,139 blocks a day, 81.8 trillion gas a year), so one unit of L1 gas is 3.1797e-05 Wh instead of the earlier 0.000066; default L1 data gas per transaction 4,687 units, this deployment's own average, instead of 2,500; Base activity 125 user operations a second (L2BEAT), so 0.00333 Wh per L2 transaction instead of 0.005; carbon intensity 445 g per kWh (International Energy Agency, Electricity 2025) instead of 450. The sequencer power draw stays the platform's own assumption and is labelled so. Sources and dates in `estimate.ts`, on the dashboard and in the MVP report.
+
 ## Next
 
-- Nothing scheduled. Candidates: filling the comparison's blank tables with the problem owners, the Neuro comparison track for Cash Trail, a field usability test, naming the role holders, replacing the footprint assumptions with current published figures, the AI hosting decision.
+- Nothing scheduled. Candidates: filling the comparison's blank tables with the problem owners, the Neuro comparison track for Cash Trail, a field usability test, naming the role holders, the AI hosting decision.
 
 ## Open questions
 
