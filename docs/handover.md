@@ -16,6 +16,7 @@ packages/ai/            AI service: provider interface, Anthropic provider, mock
 packages/identity/      Identity and signature layer: Neuro provider, mock provider, local verification
 docs/product.md         Product definition and conventions
 docs/mvp-report.md      Decisions, seven criteria evidence, beyond the ToR
+docs/comparison.md      Criterion 3: today, prototype, measured, conventional alternative, blanks for owners
 docs/progress.md        Done, next, open questions, per step
 docs/handover.md        This file
 ```

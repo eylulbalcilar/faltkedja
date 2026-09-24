@@ -57,9 +57,11 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-24, portfolio scores completed. AI suggested scores applied to P-2.2 to P-2.6 through the Portfolio tab, each saved with a signed admin write, on the Product Owner's instruction; P-2.1 was already scored. Averages: P-2.1 3.4, P-2.2 3.3, P-2.3 2.7, P-2.4 3.3. The four built entries rest on the evidence in the progress file; P-2.5 and P-2.6 were then cleared again by the Product Owner's decision: the model's suggestions for them were placeholders (no proposal list, outside this platform) and would read as assessments in the matrix. Go or no-go stays pending everywhere. The seed file carries the same scores so a fresh checkout shows the full matrix; the score table and its reading are in the MVP report.
 
+- 2026-09-24, written comparison for criterion 3. `docs/comparison.md`: per built module, today's process in the ToR's own words, the prototype's process, the figures measured in this repository, a conventional alternative (signed PDF or official channel, shared spreadsheet or database, letter or email notification, spreadsheet plus paper plus partner system) compared point by point, and a blank table of the measurements only the problem owners can make, each with a unit and a named function. Summary table at the end. The MVP report's criterion 3 row now points to it; scores unchanged until the blanks are filled.
+
 ## Next
 
-- Nothing scheduled. Candidates: the written comparison with the current processes (criterion 3), the Neuro comparison track for Cash Trail, a field usability test, naming the role holders, replacing the footprint assumptions with current published figures, the AI hosting decision.
+- Nothing scheduled. Candidates: filling the comparison's blank tables with the problem owners, the Neuro comparison track for Cash Trail, a field usability test, naming the role holders, replacing the footprint assumptions with current published figures, the AI hosting decision.
 
 ## Open questions
 
