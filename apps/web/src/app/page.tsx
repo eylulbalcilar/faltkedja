@@ -88,14 +88,7 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="section-label">Modules</span>
-            <h2 className="t-display mt-4">Eight tabs, one public verifier.</h2>
-          </div>
-          <p className="max-w-[380px] text-sm leading-[22px] text-ink-2">Four modules serve field operations. Four keep the programme itself accountable: the portfolio, the pro bono board, the reports and the dashboard.</p>
-        </div>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((m, i) => (
             <li key={m.slug}>
               <Link href={`/${m.slug}`} className="card lift block overflow-hidden rounded-[var(--fk-radius-xl)] text-ink no-underline">
