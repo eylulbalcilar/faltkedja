@@ -37,16 +37,16 @@ Open `http://localhost:3100`.
 
 ## Demo script
 
-About fifteen minutes, in this order. One browser key holding all five roles is enough for a demonstration; in use, each role sits with a different person. The key is created from the wallet button in the header and granted roles by the admin (see the handover).
+About twenty minutes, in this order (rehearsed on 2026-09-24; each AI call takes ten to twenty seconds, each ledger write ten to twenty seconds to confirm). One browser key holding all five roles is enough for a demonstration; in use, each role sits with a different person. The key is created from the wallet button in the header and granted roles by the admin (see the handover).
 
-### 1. Verified Messages (four minutes)
+### 1. Verified Messages (five minutes)
 
 1. Messages tab. Write a short official message, for example "Shelter opens 18:00 at Storgatan school, bring ID." Optionally press Draft with AI on a brief and note the suggestion label.
 2. Press Publish, read the confirm dialog (hash, short code, role), confirm. Watch the three steps: signed in browser, sent to relayer, recorded on-chain. Note the short code.
 3. Public verifier, in a private window or on a phone. Paste the exact text: Authentic, with role and time. Change one character, paste again: Not found. Type the short code instead: Found, with the official text.
 4. Back on the Messages tab, press Revoke on the message, confirm. On the verifier the same text now returns Revoked, with both times. The record stays.
 
-### 2. Cash Trail (four minutes)
+### 2. Cash Trail (six minutes)
 
 1. Cash tab. Open a distribution: reference, currency, allocated amount. Confirm. The allocation is on the ledger; the reference and currency are off-chain.
 2. Record a financial service provider step with a provider name and transfer reference. Confirm.
@@ -54,14 +54,14 @@ About fifteen minutes, in this order. One browser key holding all five roles is 
 4. Press Check for anomalies with AI. Read the verdict as a suggestion for a reviewer. Ask a question in the box, for example how much has reached recipients.
 5. Public verifier, cash section: enter the reference. The steps appear with amounts and times, never with a person.
 
-### 3. Supply Trail (three minutes)
+### 3. Supply Trail (four minutes)
 
 1. Supply tab. Register an item: reference, description, quantity, planned route with two stops. Confirm.
 2. Hand over to a second address (a partner society or logistics holder) at the first stop. The transfer shows as pending until the receiver accepts; a hand over is never one party's word.
 3. As the receiver, accept. Hand onward to the distribution point and accept again. The custody timeline shows two accepted transfers with locations.
 4. Press Compare plan and actual with AI: consistent, or which stop is missing or out of order.
 
-### 4. White Flag Register (three minutes)
+### 4. White Flag Register (four minutes)
 
 1. White Flag tab. Draft a protection notification for a site with a deliberately weak text (a person's name, a loaded phrase). Press Check text with AI: the check names the problems against the requirements and suggests a neutral text. Use it.
 2. Register. The confirm dialog shows the legal identity signature made by the identity layer. Confirm.
