@@ -1,7 +1,7 @@
-// Home: a photo hero with the one sentence that matters, an about statement with the
-// numbers of the platform, the four principles, the modules as photo cards, and a dark
-// call to action for the public verifier. Nothing here claims more than the platform does.
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+// Home: a photo hero with the one sentence that matters, why the platform exists with the
+// four promises it keeps, the modules as photo cards, and a dark call to action for the
+// public verifier. Nothing here claims more than the platform does.
+import { ArrowRight, ArrowUpRight, Globe, Lock, PenLine, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { RoleBadge } from "@/components/RoleBadge";
 import { deployment } from "@/lib/deployment";
@@ -11,18 +11,14 @@ import { MODULES } from "@/lib/modules";
 // reporting, admin); the cover and the call to action use the two sharpest files.
 const PHOTOS = ["/img/care.jpg", "/img/delegate.jpg", "/img/warehouse.jpg", "/img/riverside.jpg", "/img/comfort.jpg", "/img/volunteers.jpg", "/img/field.jpg", "/img/supplies.jpg"];
 
-const STEPS = [
-  ["01", "Someone responsible signs", "A message, a cash step, a supply hand over or a protection notice is signed by the Red Cross role in charge, on their own device."],
-  ["02", "Only a proof is recorded", "The public ledger keeps a fingerprint of the record and the time. Never the text, never a name, never a bank detail."],
-  ["03", "Anyone can check it", "Paste the message or type its short code on the verifier. No account, and nothing you paste is stored."],
-];
-
-const PRINCIPLES = [
-  ["01", "Public ledger", "Proofs are anchored on a public ledger. They cannot be deleted and anyone can verify them without contacting SRC."],
-  ["02", "Identity off-chain", "Recipient identity, names and locations of individuals never go on-chain. They live in the identity layer, behind a hash."],
-  ["03", "Human confirmation", "Every ledger write passes one confirm dialog that shows exactly what will be recorded and which role signs."],
-  ["04", "AI as suggestion", "Every AI output is labelled as a suggestion. A person checks it; nothing is published until they confirm."],
-];
+// Why the platform exists, said once, plus the four promises it keeps. Each promise is a
+// design decision that is already built, not an aspiration.
+const PROMISES = [
+  [PenLine, "Signed by a person", "Every record is signed by the Red Cross role responsible for it, on their own device. No anonymous writes, no back office edits."],
+  [Lock, "Nothing personal on the ledger", "The ledger holds a fingerprint of the record and the time. Names, texts and bank details stay with the Red Cross."],
+  [Globe, "Open to anyone", "Partners, donors, journalists and the public verify a record without an account and without asking us."],
+  [Sparkles, "AI only suggests", "Drafts, checks and translations are labelled as suggestions. Nothing is published until a person confirms it."],
+] as const;
 
 export default function HomePage() {
   return (
@@ -53,37 +49,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+      <section className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div>
-          <span className="section-label">About</span>
-          <p className="t-statement mt-6 text-ink">
-            Got a message in the Red Cross name? Want to know whether the cash reached the family it was meant for, or
-            where a shipment is right now? Each of those has an answer you can check yourself, in seconds.
+          <span className="section-label">Why Fältkedja</span>
+          <h2 className="t-display mt-5 text-[36px] leading-[1.08] sm:text-[44px]">Trust you can check, not just promise.</h2>
+          <p className="mt-5 max-w-[var(--fk-max-reading)] text-base leading-7 text-ink-2">
+            In a crisis the Swedish Red Cross sends messages, moves cash and supplies and places people under protection.
+            Until now, proving that any of it really happened meant a phone call and someone&apos;s word. Fältkedja records
+            each of those moments on a public ledger the moment it happens, signed by the person responsible, so the proof
+            stands on its own.
           </p>
+          <Link href="/verify" className="btn btn-navy btn-lg mt-8 rounded-full">
+            Check a record now
+            <ArrowUpRight size={16} strokeWidth={2} aria-hidden />
+          </Link>
         </div>
-        <ol className="space-y-6">
-          {STEPS.map(([n, title, text]) => (
-            <li key={n} className="grid grid-cols-[44px_minmax(0,1fr)] gap-4 border-t border-line pt-5">
-              <span className="font-mono text-sm text-accent-text">{n}</span>
-              <div>
-                <h3 className="t-h3">{title}</h3>
-                <p className="mt-1 text-sm leading-[22px] text-ink-2">{text}</p>
-              </div>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {PROMISES.map(([Icon, title, text]) => (
+            <li key={title} className="card lift p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy text-white">
+                <Icon size={20} strokeWidth={1.75} aria-hidden />
+              </span>
+              <h3 className="t-h2 mt-5">{title}</h3>
+              <p className="mt-2 text-sm leading-[22px] text-ink-2">{text}</p>
             </li>
           ))}
-        </ol>
-      </section>
-
-      <section className="grid gap-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
-        {PRINCIPLES.map(([n, title, text]) => (
-          <div key={n}>
-            <div className="flex items-baseline gap-2">
-              <span className="font-mono text-xs text-muted">{n}.</span>
-              <h3 className="t-h3">{title}</h3>
-            </div>
-            <p className="mt-2 text-[13px] leading-5 text-ink-2">{text}</p>
-          </div>
-        ))}
+        </ul>
       </section>
 
       <section>
