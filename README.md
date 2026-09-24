@@ -6,7 +6,7 @@ SRC blockchain prototype platform. Phase 1 of the Blockchain Exploration and Val
 
 This placement establishes a six-month blockchain exploration and validation stream within the humanitarian impact area of the technology strategy. It is designed to answer one question with evidence built on SRC's own operational problems: should blockchain become a work stream that SRC offers, and if so, where, how and with whom? Phase 1 tests blockchain against SRC's own problems (ToR section 2). Phase 2 is out of scope for this repo.
 
-Source of truth for scope, problems and wording: [docs/tor.md](docs/tor.md). Design decisions and evidence: [docs/mvp-report.md](docs/mvp-report.md). Weekly status: [docs/progress.md](docs/progress.md).
+Scope, problems and wording follow the Terms of Reference, which the Product Owner holds outside this repository. Design decisions and evidence: [docs/mvp-report.md](docs/mvp-report.md). Weekly status: [docs/progress.md](docs/progress.md).
 
 ## Layout
 
@@ -14,7 +14,6 @@ Source of truth for scope, problems and wording: [docs/tor.md](docs/tor.md). Des
 faltkedja/
   README.md
   docs/product.md       product definition, conventions, order of work
-  docs/tor.md           Terms of Reference, source of truth
   docs/progress.md      done, next, open questions
   docs/mvp-report.md    decisions, criteria, beyond the ToR
   packages/contracts/   Solidity contracts (Foundry), Base Sepolia

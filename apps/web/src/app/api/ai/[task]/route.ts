@@ -62,6 +62,13 @@ function readDoc(name: string): string {
   return existsSync(path) ? readFileSync(path, "utf8") : `(${name} not found)`;
 }
 
+/// Reads a document that may be absent (the Terms of Reference are held outside the
+/// repository); an absent file contributes no passages rather than an error text.
+function readOptionalDoc(name: string): string {
+  const path = resolve(process.cwd(), "../../docs", name);
+  return existsSync(path) ? readFileSync(path, "utf8") : "";
+}
+
 /// Gathers the dashboard data the reporting tasks summarise. The footprint comes from the
 /// relayer when it is reachable; the rest from the off-chain stores.
 async function dashboardData(): Promise<DashboardData> {
@@ -86,8 +93,9 @@ async function dashboardData(): Promise<DashboardData> {
   };
 }
 
-/// The three sources the question box may read: the ToR, the progress file and the
-/// portfolio entries as short passages. Nothing else, by the Product Owner's decision.
+/// The three sources the question box may read: the Terms of Reference when a local copy
+/// exists, the progress file and the portfolio entries as short passages. Nothing else, by
+/// the Product Owner's decision.
 function documentPassages(): Passage[] {
   const portfolio = collection<PortfolioEntry>("portfolio")
     .list()
@@ -97,7 +105,7 @@ function documentPassages(): Passage[] {
       heading: `${e.id} ${e.title}`,
       text: `ToR ${e.torRef || "none"}. Owner: ${e.owner || "not named"}. Status ${e.status}, ${e.goNoGo.replace("_", " ")}, priority ${e.priority}. ${e.description} Hypothesis: ${e.hypothesis} MVP scope: ${e.mvpScope} Notes: ${e.notes}`,
     }));
-  return [...splitMarkdown("tor", readDoc("tor.md")), ...splitMarkdown("progress", readDoc("progress.md")), ...portfolio];
+  return [...splitMarkdown("tor", readOptionalDoc("tor.md")), ...splitMarkdown("progress", readDoc("progress.md")), ...portfolio];
 }
 
 async function loadItem(id: string): Promise<SupplyItem> {

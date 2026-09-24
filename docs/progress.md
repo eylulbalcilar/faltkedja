@@ -49,6 +49,8 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-24, Product Owner decision: the earlier name of the ToR 2.4 module is removed from the code, the interface, the documents and the chain. Contract renamed to `SupplyTrailRegistry` and deployed again on Base Sepolia at `0x5927ea1D50b682C7De588FA0de59e5E07998B891` (tx `0x95600d21b3bb97133a9f50d8d3353aaa49d67ef763d48e8fdb4215dd70b0dadd`, 932,630 gas, source verified on Basescan) with `script/DeploySupplyTrail.s.sol`, which deploys one registry against the existing forwarder and roles contract and rewrites the deployment file. Relayer routes `/supply`, web route `/supply`, AI tasks `supply-inconsistencies` and `supply-shortages`, package files and identifiers renamed to match; ABI files regenerated; 46 contract, 37 relayer, 19 ai and 23 web tests pass. The previous registry at `0x10656C4d78AD4a46525a2A80230EF206DDA1d695` stays on the chain (nothing on a public ledger can be removed) but is no longer referenced; the KIT-2026-0001 demo lives there and is to be run again on the new registry. Untouched on purpose: `docs/tor.md` (the ToR text as received), the Foundry broadcast records of the first deployment, and the git history before this entry.
 
+- 2026-09-24, Product Owner decision: the Terms of Reference are no longer kept in the repository; the Product Owner presents them separately. `docs/tor.md` removed from git and ignored locally, README and product definition updated, the admin question box reads the file only when a local copy exists.
+
 ## Next
 
 - Step 11: MVP report completion, README demo script, handover package.

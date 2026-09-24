@@ -2,7 +2,7 @@
 
 SRC blockchain prototype platform. Phase 1 of the Blockchain Exploration and Validation Stream at the Swedish Red Cross (SRC), October 2026 to March 2027. Product Owner: Eylül Balcılar. Innovation lead: Melanie Rideout.
 
-Source of truth for scope, problems, wording and claims: `docs/tor.md`. Never add problems, benefits, names or claims that are not in it. Anything that goes beyond the ToR is a Product Owner decision and must be listed under "Beyond the ToR" in `docs/mvp-report.md`.
+Source of truth for scope, problems, wording and claims: the Terms of Reference, held by the Product Owner outside this repository (a local copy at `docs/tor.md` is ignored by git). Never add problems, benefits, names or claims that are not in it. Anything that goes beyond the ToR is a Product Owner decision and must be listed under "Beyond the ToR" in `docs/mvp-report.md`.
 
 ## Goal
 
@@ -70,7 +70,6 @@ Solidity 0.8.x, Foundry, OpenZeppelin AccessControl, Base Sepolia. viem. Relayer
 faltkedja/
   README.md
   docs/product.md
-  docs/tor.md
   docs/progress.md
   docs/mvp-report.md
   packages/contracts/
