@@ -83,7 +83,7 @@ export function AppHeader() {
           <img src="/srk-logo.svg" alt="Svenska Röda Korset, Swedish Red Cross" className="block h-8 w-auto sm:h-9" />
           {/* The platform mark: a separate tile so the page reads as a platform built for the
               Swedish Red Cross, not as the organisation's own website. */}
-          <span className="flex h-8 items-center rounded-md bg-ink px-2.5 text-[13px] font-semibold tracking-[-0.01em] text-paper sm:h-9 sm:px-3 sm:text-[15px]" title="Fältkedja, a platform built for the Swedish Red Cross">
+          <span className="flex h-8 items-center rounded-md bg-accent px-2.5 text-[13px] font-semibold tracking-[-0.01em] text-white sm:h-9 sm:px-3 sm:text-[15px]" title="Fältkedja, a platform built for the Swedish Red Cross">
             Fältkedja
           </span>
         </Link>
@@ -94,7 +94,7 @@ export function AppHeader() {
               key={t.href}
               href={t.href}
               aria-current={isActive(t.href) ? "page" : undefined}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${isActive(t.href) ? "bg-ink text-paper" : "text-ink-2 hover:bg-sunken hover:text-ink"}`}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${isActive(t.href) ? "bg-accent text-white" : "text-ink-2 hover:bg-sunken hover:text-ink"}`}
             >
               {t.label}
             </Link>
@@ -188,7 +188,7 @@ export function AppHeader() {
               </div>
             ) : null}
           </div>
-          <Link href="/verify" className={`btn h-10 w-10 shrink-0 whitespace-nowrap rounded-full px-0 sm:w-auto sm:px-4 ${isActive("/verify") ? "btn-primary" : "btn-ink"}`} aria-label="Public verifier">
+          <Link href="/verify" className={`btn h-10 w-10 shrink-0 whitespace-nowrap rounded-full px-0 sm:w-auto sm:px-4 ${isActive("/verify") ? "btn-ink" : "btn-primary"}`} aria-label="Public verifier">
             <span className="hidden sm:inline">Public verifier</span>
             <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
           </Link>
@@ -196,7 +196,7 @@ export function AppHeader() {
       </header>
       <nav className="mx-auto mt-2 flex max-w-[var(--fk-max-content)] gap-1 overflow-x-auto pb-1 xl:hidden" aria-label="Modules">
         {TABS.map((t) => (
-          <Link key={t.href} href={t.href} aria-current={isActive(t.href) ? "page" : undefined} className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium ${isActive(t.href) ? "border-ink bg-ink text-paper" : "border-line bg-surface text-ink-2"}`}>
+          <Link key={t.href} href={t.href} aria-current={isActive(t.href) ? "page" : undefined} className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium ${isActive(t.href) ? "border-accent bg-accent text-white" : "border-line bg-surface text-ink-2"}`}>
             {t.label}
           </Link>
         ))}

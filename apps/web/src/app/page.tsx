@@ -42,7 +42,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/verify" className="btn btn-paper btn-lg rounded-full">
               Verify a record
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-paper">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-white">
                 <ArrowUpRight size={14} strokeWidth={2} aria-hidden />
               </span>
             </Link>
