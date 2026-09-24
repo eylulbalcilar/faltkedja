@@ -57,6 +57,10 @@
   --fk-shadow-float: 0 12px 32px rgba(27, 25, 22, 0.16), 0 2px 6px rgba(27, 25, 22, 0.08);
   --fk-ring: 0 0 0 2px var(--fk-paper), 0 0 0 4px var(--fk-focus);
 
+  /* Swedish flag blue, used only for the platform mark and the navigation accents. */
+  --fk-flag: #006aa7;
+  --fk-flag-hover: #005a8e;
+
   /* Layout */
   --fk-max-content: 1200px;
   --fk-max-reading: 680px;
@@ -138,6 +142,8 @@
   --color-ai-tint: var(--fk-ai-tint);
   --color-ai-line: var(--fk-ai-line);
   --color-disabled: var(--fk-disabled-fg);
+  --color-flag: var(--fk-flag);
+  --color-flag-hover: var(--fk-flag-hover);
   --font-sans: var(--fk-font-sans);
   --font-mono: var(--fk-font-mono);
   --radius-sm: var(--fk-radius-sm);
@@ -303,6 +309,15 @@
   .btn-primary:active:not(:disabled) {
     background: var(--fk-accent-active);
     border-color: var(--fk-accent-active);
+  }
+  .btn-flag {
+    background: var(--fk-flag);
+    border-color: var(--fk-flag);
+    color: #ffffff;
+  }
+  .btn-flag:hover:not(:disabled) {
+    background: var(--fk-flag-hover);
+    border-color: var(--fk-flag-hover);
   }
   .btn-ink {
     background: var(--fk-ink);
