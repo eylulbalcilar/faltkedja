@@ -57,11 +57,9 @@
   --fk-shadow-float: 0 12px 32px rgba(27, 25, 22, 0.16), 0 2px 6px rgba(27, 25, 22, 0.08);
   --fk-ring: 0 0 0 2px var(--fk-paper), 0 0 0 4px var(--fk-focus);
 
-  /* Swedish flag blue, used only for the platform mark and the navigation accents. */
-  --fk-flag: #006aa7;
-  --fk-flag-hover: #005a8e;
-  --fk-sun: #fecc02;
-  --fk-sun-hover: #f5c000;
+  /* Navy, used only for the platform mark, the active tab and the verifier button. */
+  --fk-navy: #0f2d5c;
+  --fk-navy-hover: #163d78;
 
   /* Layout */
   --fk-max-content: 1200px;
@@ -144,9 +142,7 @@
   --color-ai-tint: var(--fk-ai-tint);
   --color-ai-line: var(--fk-ai-line);
   --color-disabled: var(--fk-disabled-fg);
-  --color-flag: var(--fk-flag);
-  --color-flag-hover: var(--fk-flag-hover);
-  --color-sun: var(--fk-sun);
+  --color-navy: var(--fk-navy);
   --font-sans: var(--fk-font-sans);
   --font-mono: var(--fk-font-mono);
   --radius-sm: var(--fk-radius-sm);
@@ -313,23 +309,14 @@
     background: var(--fk-accent-active);
     border-color: var(--fk-accent-active);
   }
-  .btn-flag {
-    background: var(--fk-flag);
-    border-color: var(--fk-flag);
+  .btn-navy {
+    background: var(--fk-navy);
+    border-color: var(--fk-navy);
     color: #ffffff;
   }
-  .btn-flag:hover:not(:disabled) {
-    background: var(--fk-flag-hover);
-    border-color: var(--fk-flag-hover);
-  }
-  .btn-sun {
-    background: var(--fk-sun);
-    border-color: var(--fk-sun);
-    color: var(--fk-ink);
-  }
-  .btn-sun:hover:not(:disabled) {
-    background: var(--fk-sun-hover);
-    border-color: var(--fk-sun-hover);
+  .btn-navy:hover:not(:disabled) {
+    background: var(--fk-navy-hover);
+    border-color: var(--fk-navy-hover);
   }
   .btn-ink {
     background: var(--fk-ink);
