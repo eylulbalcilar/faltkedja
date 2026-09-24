@@ -161,21 +161,25 @@ Product Owner decisions that go beyond the ToR scope, as listed in `docs/product
 * Portfolio status values (assessed / building / testing / validated / invalidated) are the PO's; the ToR says built, tested or dropped.
 * AI features not named in the ToR: draft and multilingual suggestions, natural language queries, White Flag text check, portfolio scoring and similar-entry lookup, pro bono matching and normalisation, PDF export.
 * Neuro sandbox used as the comparison track: the Cash Trail distribution flow is also run on Neuro (state machines, tokens, wallet) so criterion 3 (comparison with conventional alternatives) is measured with real data, same flow on Base Sepolia and on Neuro, footprint and duration side by side.
+* Admin dashboard scope (2026-09-24): criteria matrix read from the portfolio, environmental counter with stated assumptions, system status, role holders from ledger events, and a question box over the stream's own documents. The dashboard writes nothing.
+* Naming and brand (2026-09-24): the ToR 2.4 module is named Supply Trail and its registry was deployed again under that name; the platform carries its own wordmark beside the Swedish Red Cross emblem so the site reads as a platform built for SRC, not as SRC's website; the emblem is never redrawn or recoloured.
+* The Neuro comparison track for Cash Trail, listed above, was not started in the build period. Criterion 3 therefore rests on the written comparison still to be made.
+* The Terms of Reference are kept outside the repository (2026-09-24) and presented by the Product Owner separately; the interface shows no reference numbers, phases or steps.
 * Ecosystem partners beyond Neuro and Enclave (AI Institutet, BloXcel, Blockchain Sweden, Kaupr, HyperMind Network, Sullis) appear only in the support network field and in the MVP report (responsible AI review, production roadmap, showcase), never as product claims.
 
 ## Seven criteria
 
-Each MVP is evaluated against the criteria in ToR section 5. Scores and evidence are recorded here per module once testing starts.
+Each MVP is evaluated against the criteria in ToR section 5. What follows is the evidence at the end of the build (2026-09-24), per criterion, with what was measured, what was demonstrated and what is still missing. Scores are set by the Product Owner on the Portfolio tab and shown on the admin dashboard; P-2.1 carries a preliminary AI suggested score, reviewed but not yet confirmed with the problem owner.
 
-| Criterion | Evidence |
-| --- | --- |
-| 1. Problem fit | (pending) |
-| 2. Technical feasibility | (pending) |
-| 3. Comparison with conventional alternatives | (pending) |
-| 4. Environmental footprint | Counter live on the admin dashboard: gas and fees measured per transaction from receipts, energy and CO2 as labelled estimates under the assumptions above. To be read per module at the end of testing. |
-| 5. Data protection | (pending) |
-| 6. Alignment with humanitarian principles | (pending) |
-| 7. Operational readiness of the organisation to adopt it | (pending) |
+| Criterion | Measured or demonstrated | Still missing |
+| --- | --- | --- |
+| 1. Problem fit | Four modules built against the four ToR problems and demonstrated end to end on Base Sepolia: message published, verified, revoked (3KXJ-FD77); cash distribution CVA-2026-001 with FSP and two recipient steps; supply item KIT-2026-0001 through two custody transfers; protection notification WF-2026-001 with a legal identity signature. Each one answers the problem statement literally: a third party can confirm the record without contacting SRC. | Confirmation by the internal problem owners (ToR section 9, not yet named) that the flows match how the work is done today. |
+| 2. Technical feasibility | 46 contract, 37 relayer, 19 AI, 15 identity and 23 web tests; six verified contracts; meta transactions so users pay no gas; identity layer with the Neuro sandbox (login, signing, vault) and a local mock; public verifier with no login. Public RPC limits (1,000 block log range, rate limiting) handled in the relayer. | Load and availability under realistic use; key management for real role holders; the AI hosting decision. |
+| 3. Comparison with conventional alternatives | Not measured. The prototype records reconciliation data (time stamps per step) that a comparison would use. | The written comparison with the current process (spreadsheets, email, phone calls) for each problem, and the Neuro comparison track for Cash Trail, which was not started. |
+| 4. Environmental footprint | Counter live on the admin dashboard. 29 transactions since deployment (deployment, role grants, every demo, the supply registry redeployment): 4,005,627 gas, 0.000024 ETH in fees at testnet prices, an estimated 8.931 Wh and 4.019 g CO2 under the stated assumptions, 0.308 Wh per transaction. | Replacement of the working assumptions with current published figures; a per-module reading at the end of testing. |
+| 5. Data protection | Every decision above, taken as the modules were built: only hashes on-chain; recipient records in the identity vault behind a salted hash; message texts indexed only after their hash is anchored; nothing a verifier pastes is stored; AI prompts forbid personal data and receive only public views; no user database; role holders as addresses only. | A formal review by SRC's data protection function; the mapping between addresses and people, which stays off-chain by design, needs an owner. |
+| 6. Alignment with humanitarian principles | Independence of verification from SRC and from the relayer operator (forwarder checks signatures on-chain); revocation keeps history; each party attests only to its own step; the AI never decides authenticity, anomaly, custody or protection status; the White Flag text check is measured against the ToR's own requirements; legal identity signatures verifiable by third parties without Neuro or SRC. | Review against the Fundamental Principles by the responsible AI reviewer named in the support network. |
+| 7. Operational readiness | The flows run from a browser with a key created in one click, no wallet extension, no gas; short codes readable over the radio; one confirm dialog per write; roles read from the ledger. | Named role holders; organisational key management; a field usability test; integration cost with the systems the modules would replace. |
 
 ## AI hosting
 

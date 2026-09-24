@@ -51,9 +51,11 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-24, Product Owner decision: the Terms of Reference are no longer kept in the repository; the Product Owner presents them separately. `docs/tor.md` removed from git and ignored locally, README and product definition updated, the admin question box reads the file only when a local copy exists.
 
+- 2026-09-24, step 11: MVP report, demo script, handover. Supply Trail demo run again on the new registry, two parties: KIT-2026-0001 (200 hygiene kits, route Warehouse Stockholm then Distribution point A) registered from the web app (tx `0x186f96858a0b961c6628ed57711c0e7834a96778e5bec3f15eceefc73f24b65b`, 164,274 gas), handed over to the admin address at Warehouse Stockholm (tx `0xcd6f343de7acfb1f061685a73916f7e94b11b0caca379ebca517eb6c72a65179`, 172,261 gas), accepted by the admin (tx `0x614852c1d2825b796804429df179f48f1f92aa513d36c93e2ad7ca4e5efdab2d`, 43,123 gas), handed onward to the browser key at Distribution point A (tx `0xc9ec9735a1b83f66a0b7c883c7fcc8997a8281272e465f28da7fdc418396467a`, 133,187 gas), accepted in the web app (tx `0x25aeddef95d1ea48d75764410ee9e7e7bed8b037e03dd3c58e5ac2dc31b7ed2a`, 65,054 gas). Relayed transactions now record their block and L1 data share in the footprint. Counter at the end of the build: 29 transactions, 4,005,627 gas, 8.931 Wh estimated. MVP report: the seven criteria table filled with what was measured, demonstrated and what is still missing per criterion; "Beyond the ToR" extended with the admin dashboard scope, the naming and brand decisions, the comparison track not started and the ToR kept outside the repository. README rewritten around a fifteen minute demo script in five parts. `docs/handover.md` written: repository map, tools, the four environment files by field, deployed addresses, running, roles and role grants, data outside git, footprint sync, Neuro sandbox notes, tests, known limits, where to look first. All eleven steps of the order of work are done.
+
 ## Next
 
-- Step 11: MVP report completion, README demo script, handover package.
+- Nothing scheduled. Candidates: the written comparison with the current processes (criterion 3), the Neuro comparison track for Cash Trail, a field usability test, naming the role holders, replacing the footprint assumptions with current published figures, the AI hosting decision.
 
 ## Open questions
 

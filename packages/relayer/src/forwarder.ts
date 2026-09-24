@@ -119,11 +119,16 @@ export function createRelayer(clients: Clients, deployment: Deployment, footprin
     const receipt: TransactionReceipt = await publicClient.waitForTransactionReceipt({ hash: txHash });
     if (receipt.status !== "success") throw new RelayError(502, `transaction ${txHash} reverted`);
 
+    // OP Stack receipts carry the L1 data share; the plain receipt type does not declare it.
+    const op = receipt as TransactionReceipt & { l1GasUsed?: bigint; l1Fee?: bigint };
     footprint.record({
       txHash,
       module: target.module,
+      blockNumber: receipt.blockNumber,
       gasUsed: receipt.gasUsed,
       effectiveGasPrice: receipt.effectiveGasPrice,
+      l1GasUsed: op.l1GasUsed ?? null,
+      l1FeeWei: op.l1Fee ?? null,
     });
 
     return {
