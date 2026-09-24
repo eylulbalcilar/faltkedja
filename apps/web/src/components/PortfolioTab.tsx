@@ -205,7 +205,7 @@ export function PortfolioTab() {
             <Field label="Support network">
               <div className="flex flex-wrap gap-2">
                 {SUPPORT_NETWORK.map((n) => (
-                  <label key={n} className={`tag cursor-pointer ${draft.supportNetwork.includes(n) ? "border-ink bg-ink text-paper" : ""}`}>
+                  <label key={n} className={`tag cursor-pointer ${draft.supportNetwork.includes(n) ? "border-navy bg-navy text-white" : ""}`}>
                     <input
                       type="checkbox"
                       className="sr-only"

@@ -17,7 +17,7 @@ type StepState = "done" | "now" | "todo" | "ok" | "bad";
 
 function Step({ label, state }: { label: string; state: StepState }) {
   const square =
-    state === "done" ? "bg-ink border-ink" : state === "ok" ? "bg-ok border-ok" : state === "bad" ? "bg-bad border-bad" : state === "now" ? "bg-warn-tint border-warn" : "border-line-strong";
+    state === "done" ? "bg-navy border-navy" : state === "ok" ? "bg-ok border-ok" : state === "bad" ? "bg-bad border-bad" : state === "now" ? "bg-warn-tint border-warn" : "border-line-strong";
   const text = state === "todo" ? "text-muted" : "text-ink";
   const weight = state === "now" || state === "ok" || state === "bad" ? "font-semibold" : "";
   return (

@@ -57,7 +57,7 @@
   --fk-shadow-float: 0 12px 32px rgba(27, 25, 22, 0.16), 0 2px 6px rgba(27, 25, 22, 0.08);
   --fk-ring: 0 0 0 2px var(--fk-paper), 0 0 0 4px var(--fk-focus);
 
-  /* Navy, used only for the platform mark, the active tab and the verifier button. */
+  /* Navy: every filled dark surface (platform mark, active tab, dark buttons, role codes, footer). */
   --fk-navy: #0f2d5c;
   --fk-navy-hover: #163d78;
 
@@ -319,8 +319,8 @@
     border-color: var(--fk-navy-hover);
   }
   .btn-ink {
-    background: var(--fk-ink);
-    border-color: var(--fk-ink);
+    background: var(--fk-navy);
+    border-color: var(--fk-navy);
     color: var(--fk-paper);
   }
   .btn-secondary {
@@ -498,7 +498,7 @@
     border-color: #ffffff;
   }
   .dark-block {
-    background: var(--fk-ink);
+    background: var(--fk-navy);
     color: var(--fk-paper);
     border-radius: var(--fk-radius-xl);
   }
@@ -506,7 +506,7 @@
     position: relative;
     overflow: hidden;
     border-radius: var(--fk-radius-xl);
-    background: var(--fk-ink);
+    background: var(--fk-navy);
   }
   .photo-panel img {
     position: absolute;

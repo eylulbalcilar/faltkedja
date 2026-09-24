@@ -15,7 +15,7 @@ export function RoleBadge({ role, compact = false }: { role: RoleName; compact?:
     <span
       className={`inline-flex items-center gap-2 rounded-md border border-line-strong bg-surface font-medium text-ink ${compact ? "h-6 pl-[3px] pr-2 text-xs" : "h-[30px] pl-1 pr-2.5 text-sm"}`}
     >
-      <span className={`inline-flex items-center justify-center rounded-sm bg-ink font-mono font-semibold tracking-[0.04em] text-paper ${compact ? "h-[18px] min-w-6 text-[10px]" : "h-[22px] min-w-7 text-[11px]"}`}>
+      <span className={`inline-flex items-center justify-center rounded-sm bg-navy font-mono font-semibold tracking-[0.04em] text-paper ${compact ? "h-[18px] min-w-6 text-[10px]" : "h-[22px] min-w-7 text-[11px]"}`}>
         {ROLE_CODES[role]}
       </span>
       {ROLE_LABELS[role]}

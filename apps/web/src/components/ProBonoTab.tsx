@@ -225,7 +225,7 @@ export function ProBonoTab() {
               <Field label="Support network">
                 <div className="flex flex-wrap gap-2">
                   {SUPPORT_NETWORK.map((n) => (
-                    <label key={n} className={`tag cursor-pointer ${assignment.supportNetwork.includes(n) ? "border-ink bg-ink text-paper" : ""}`}>
+                    <label key={n} className={`tag cursor-pointer ${assignment.supportNetwork.includes(n) ? "border-navy bg-navy text-white" : ""}`}>
                       <input type="checkbox" className="sr-only" checked={assignment.supportNetwork.includes(n)} onChange={(e) => setA("supportNetwork", e.target.checked ? [...assignment.supportNetwork, n] : assignment.supportNetwork.filter((x) => x !== n))} />
                       {n}
                     </label>
