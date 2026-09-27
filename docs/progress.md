@@ -69,6 +69,8 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-27, codes and section numbers removed everywhere. Product Owner rule: nothing is referred to by a code or a bare section number, in the documents, the interface, the code comments or the data; the thing itself is named. Applied to the proposal (headings without numbers, problems named, the horizons called first, second and third), the field test protocol (tasks named instead of lettered), the comparison, MVP report, product definition and this log (problem names instead of ToR numbers and portfolio codes), the module and contract comments, and the portfolio entries (descriptive ids such as crisis-communication, and the Terms of Reference problem written out instead of a number; the interface shows "From the Terms of Reference" or "New problem"). Tests updated and passing.
 
+- 2026-09-27, proposal rewritten in plain language. Shorter sentences, common words, no padding; the same facts. The wide score table is turned so criteria are rows and problems are columns. Word versions are produced outside the repository for delivery.
+
 ## Next
 
 - A presentation version of the proposal, if the Product Owner wants it built from the same content. Candidates otherwise: filling the comparison's blank tables with the problem owners, a funded sandbox wallet for the Neuro token form, running the field tests in `docs/field-test.md`, naming the role holders, the AI hosting decision.
