@@ -688,39 +688,43 @@
   .dots > i.on {
     background: var(--fk-accent);
   }
+  /* Stat strip: the counters flow into as many columns as fit, dividers drawn with a negative
+     margin so wrapped rows keep one line between cells and the outer edge stays clean. */
   .stat-strip {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     background: var(--fk-surface);
     border: 1px solid var(--fk-line);
     border-radius: var(--fk-radius-lg);
     overflow: hidden;
   }
   .stat {
+    min-width: 0;
     padding: 18px 20px;
+    margin: -1px 0 0 -1px;
     border-top: 1px solid var(--fk-line);
+    border-left: 1px solid var(--fk-line);
   }
-  .stat-strip > .stat:first-child {
-    border-top: 0;
-  }
-  @media (min-width: 640px) {
+  @media (min-width: 1100px) {
     .stat-strip {
       grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
-    }
-    .stat {
-      border-top: 0;
-      border-left: 1px solid var(--fk-line);
-    }
-    .stat-strip > .stat:first-child {
-      border-left: 0;
     }
   }
   .stat-value {
     margin-top: 6px;
-    font-size: 34px;
-    line-height: 40px;
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1.15;
     font-weight: 600;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .stat-unit {
+    margin-left: 0.15em;
+    font-size: 0.55em;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--fk-muted);
   }
   .gate {
     display: flex;

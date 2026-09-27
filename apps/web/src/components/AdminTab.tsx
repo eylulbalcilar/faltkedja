@@ -97,8 +97,8 @@ export function AdminTab() {
         <StatStrip columns={5}>
           <Stat label="Transactions" value={formatNumber(footprint.totals.count)} sub="on the public ledger since deployment" />
           <Stat label="Gas used" value={formatNumber(footprint.totals.totalGasUsed)} sub={`${formatEth(footprint.totals.totalFeeWei)} ETH in fees`} />
-          <Stat label="Energy, estimate" value={`${footprint.estimate.wattHours} Wh`} sub={`${footprint.estimate.wattHoursPerTx} Wh per transaction`} />
-          <Stat label="CO2, estimate" value={`${footprint.estimate.gramsCo2} g`} sub={`about ${footprint.estimate.equivalentEmails} emails`} />
+          <Stat label="Energy, estimate" value={<>{footprint.estimate.wattHours}<span className="stat-unit">Wh</span></>} sub={`${footprint.estimate.wattHoursPerTx} Wh per transaction`} />
+          <Stat label="CO2, estimate" value={<>{footprint.estimate.gramsCo2}<span className="stat-unit">g</span></>} sub={`about ${footprint.estimate.equivalentEmails} emails`} />
           <Stat label="Portfolio" value={`${scored} / ${entries.length}`} sub={`scored, ${go} go`} />
         </StatStrip>
       ) : null}
@@ -126,7 +126,7 @@ export function AdminTab() {
                   <tr key={e.id} className="hover:bg-sunken/60">
                     <td className="px-4 py-3">
                       <Link href="/portfolio" className="no-underline">
-                        <span className="font-mono text-xs font-medium text-accent-text">{e.id}</span> <span className="font-medium text-ink">{e.title}</span>
+                        <span className="font-medium text-ink">{e.title}</span>
                       </Link>
                       <div className="mt-0.5 text-xs text-muted">{e.torRef ? "From the Terms of Reference" : "New problem"} · {e.status}</div>
                     </td>
