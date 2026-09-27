@@ -2,242 +2,295 @@
 
 Prepared by Eylül Balcılar, Product Owner, for Melanie Rideout, Innovation lead, Swedish Red Cross. Written 2026-09-27 at the end of the Phase 1 build of the Blockchain Exploration and Validation Stream (October 2026 to March 2027, Terms of Reference of September 2026).
 
-This document does two things. Sections 1 to 5 describe what was built, how it works and what evidence it has produced, in enough technical detail that an engineer can take it over and a manager can defend a decision built on it. Sections 6 to 8 set out what the stream needs if SRC takes it forward: teams, roles, resources, roadmap, gates and risks. Effort is given in bands, roles as a role and a responsibility. Everything in the ToR is marked as such; everything the ToR does not name is marked as a new ask. No costs in money are given; those depend on sourcing decisions that are SRC's.
+## How to read this document
 
-Companion documents in the repository: `docs/product.md` (product definition), `docs/mvp-report.md` (decisions and criteria evidence), `docs/comparison.md` (criterion 3), `docs/field-test.md` (usability protocol), `docs/handover.md` (operations), `docs/progress.md` (log). The Terms of Reference are held by the Product Owner outside the repository.
+The document does two things. Sections 1 to 5 describe what was built, how it works and what evidence it has produced, in enough detail that an engineer can take the work over and a manager can defend a decision built on it. Sections 6 to 8 set out what the stream needs if SRC takes it forward: teams, roles, resources, roadmap, decision points and risks.
+
+Some conventions:
+
+- The Terms of Reference (ToR) are the agreement between the Product Owner and the Innovation lead that defines the stream. They number the operational problems the stream works on as 2.1 to 2.6. This document always uses the problem's name and gives the number only in brackets, so a reader who has not seen the ToR can follow.
+- Effort is given in bands, for example "0.5 FTE, 3 months", where FTE is a full-time equivalent: 0.5 FTE means half of one person's working time. Roles are described as a role and a responsibility, not as a person.
+- Everything the ToR already asks for is marked "ToR". Everything the ToR does not name, and this document adds on the evidence of the build, is marked "new ask".
+- No costs in money are given. They depend on sourcing decisions that are SRC's.
+- Technical terms are explained in one sentence the first time they appear, and collected in the glossary in annex 9.4. A reader who is not an engineer can skip section 3 and lose nothing needed for sections 4 to 8.
+
+The six problems in the ToR, with the name this document uses for each:
+
+| ToR number | Name used here | In one sentence |
+| --- | --- | --- |
+| 2.1 | Verified crisis communication | People cannot tell whether a message that claims to come from the Red Cross is real, and a spoofed message cannot be withdrawn |
+| 2.2 | Cash and voucher assistance | Money distributed through several intermediaries is reconciled afterwards from separate systems, slowly and partially |
+| 2.3 | Protection of sites and personnel | A hospital, shelter or convoy under protection has no shared, tamper-proof record that a third party can check |
+| 2.4 | Supply distribution | Kits, boxes and medical supplies are tracked in spreadsheets, paper and partner systems that arrive late and disagree |
+| 2.5 | Enclave's proposals | Blockchain use cases proposed by the partner Enclave, to be assessed with the same criteria and merged into the problems above where they overlap |
+| 2.6 | Joint SRC and UNICEF problems | Candidate problems for Phase 2 with the UNICEF Office of Innovation: verified field data, cross-organisation aid tracking, beneficiary-safe digital identity |
+
+Companion documents in the repository: `docs/product.md` (product definition), `docs/mvp-report.md` (decisions and criteria evidence), `docs/comparison.md` (comparison with conventional alternatives), `docs/field-test.md` (usability test protocol), `docs/handover.md` (operations), `docs/progress.md` (log). The ToR is held by the Product Owner outside the repository.
 
 ## 1. Executive summary
 
-The ToR asks one question: should blockchain become a work stream that SRC offers, and if so, where, how and with whom. Phase 1 was scoped as one MVP for verified crisis communication plus a written assessment or lightweight prototype of the second-ranked problem.
+The ToR asks one question: should blockchain become a work stream that SRC offers, and if so, where, how and with whom. Phase 1 (the first three months) was scoped as one MVP for verified crisis communication, plus a written assessment or a lightweight prototype of the second-ranked problem. An MVP, a minimum viable product, is the smallest working version of a product that can be tested with real users.
 
-What exists at the end of the build is one platform, Fältkedja, with four field modules working end to end on a public test network (Verified Messages, Cash Trail, Supply Trail, White Flag Register), three programme office modules (Problem Portfolio, Pro Bono Board, Reporting), an admin dashboard with the seven criteria and a live environmental counter, and one public verifier that anyone can use without contacting SRC. Every write is signed by the person holding the role, relayed so nobody pays for gas, and confirmed in one dialog. Every AI output is labelled as a suggestion. No personal data is on the ledger.
+What exists at the end of the build is more than that scope, by Product Owner decision: one platform, Fältkedja, with four modules for field work that write to a public ledger (Verified Messages, Cash Trail, Supply Trail, White Flag Register), three modules for the programme office that do not (Problem Portfolio, Pro Bono Board, Reporting), an admin dashboard with the seven evaluation criteria and a live environmental counter, and one public verifier that anyone can use to check a record without contacting SRC. A ledger, here, is a shared public record that nobody can alter afterwards; the platform runs on a test network, a copy of a real blockchain where nothing has monetary value.
+
+Three product rules hold everywhere. Every write to the ledger is signed by the person holding the role, and a relayer run by SRC pays the network fee so no user needs cryptocurrency. Every write is confirmed by that person in one dialog that shows what will be recorded. Every output from the AI features is labelled as a suggestion; a person decides. No personal data is on the ledger.
 
 The evidence so far, against the ToR's seven criteria:
 
-- Problem fit and technical feasibility are demonstrated for all four ToR problems: publish, verify, catch a changed word, revoke; a cash distribution with a provider step and a recipient step whose record lives in protected storage; a supply item through two custody transfers accepted by two different parties; a protection notification signed with a verified legal identity and checked by a third party.
-- The environmental cost question, a blocker for blockchain in the organisation, has a measured answer: 36 transactions since deployment used 4.9 million gas and an estimated 5.5 Wh in total under sourced assumptions, about 0.15 Wh per transaction, the order of magnitude of a few emails.
-- Data protection and humanitarian principles decisions were taken and written down as each module was built; the design keeps identity, content and locations of people off the ledger and keeps verification independent of SRC and of whoever runs the infrastructure.
-- Comparison with conventional alternatives is written per module and one alternative ledger (the Neuro sandbox) was measured on the same cash flow. Operational readiness and the organisation's side of the comparison (how long today's processes take) remain open, because they need named problem owners and field tests.
+- Problem fit and technical feasibility are demonstrated for all four operational problems, on the test network: a message published, verified, caught when one word was changed, and withdrawn; a cash distribution with a provider step and a recipient step whose record lives in protected storage off the ledger; a supply item moved through two custody transfers accepted by two different parties; a protection notification signed with a verified legal identity and checked by a third party.
+- The environmental cost question, a blocker for blockchain in the organisation, has a measured answer for this platform: 36 transactions since deployment used 4.9 million gas and an estimated 5.5 Wh in total, about 0.15 Wh per transaction, the order of magnitude of a few emails. Gas is the unit in which a blockchain charges for work; the energy figure is an estimate built on named public sources.
+- Data protection and humanitarian principles decisions were taken and written down as each module was built. The design keeps identity, content and locations of people off the ledger, and keeps verification independent of SRC and of whoever runs the infrastructure.
+- Comparison with conventional alternatives is written per problem, and one alternative platform (the Neuro sandbox) was measured on the same cash flow. Operational readiness and the organisation's side of the comparison (how long today's processes take) remain open, because they need named problem owners and field tests that have not yet happened.
 
-The recommendation of this document is not yet a go or a no-go on blockchain as a work stream; the ToR places that decision at month 6, after Phase 2. The recommendation is narrower and can be acted on now: name the problem owners, run the two field tests, fill the comparison blanks, take the AI hosting and key management decisions, and take the Phase 1 go or no-go at month 3 on that basis. Section 6 lists what that needs. Section 7 shows the path from there to Phase 2 with UNICEF and, if the case is proven, to production with professional partners without restarting.
+What this evidence is and is not. It was produced by one person, the Product Owner, who built the platform and also played every role in the demonstrations. The 140 automated tests were written by the same person. The scores against the seven criteria are the Product Owner's preliminary scores. No colleague from the crisis communication group, logistics, programme or finance has used the platform yet, and no partner organisation has. The evidence shows that the approach works technically and answers the problem statements as the ToR wrote them. It does not yet show that the organisation would use it or that it beats today's process, because those measurements need people who have not been named.
+
+The recommendation of this document is therefore not a go or a no-go on blockchain as a work stream; the ToR places that decision at month 6, after Phase 2. The recommendation is narrower and can be acted on now: name the problem owners, run the two field tests, fill in the organisation's own numbers in the comparison, take the AI hosting and key management decisions, and take the Phase 1 go or no-go at month 3 on that basis. Section 6 lists what that needs. Section 7 shows the path from there to Phase 2 with UNICEF and, if the case is proven, to production with professional partners without restarting.
 
 ## 2. What was built
 
 ### 2.1 Against the ToR deliverables
 
-| ToR deliverable (section 6) | Status | Where |
-| --- | --- | --- |
-| Detailed problem portfolio 2.1 to 2.6 with prioritisation and validation framework | Done as a living module: six entries, seven criteria scores on four, status per entry | Problem Portfolio tab; `apps/web/seed/portfolio.json` |
-| Verified crisis communication MVP with source code, architecture documentation and test results | Done and demonstrated on Base Sepolia | Verified Messages module; this document; `docs/mvp-report.md` |
-| Interim validation report | This document together with `docs/mvp-report.md` and `docs/comparison.md` | `docs/` |
-| Phase 2 plan agreed with UNICEF | Not started; outside this platform, depends on the partnership being formalised | Section 7 below gives the plan on SRC's side |
-| Reusable assignment structure for the pro bono professional model | Done: assignment entry with context, expected outcome, skills, effort, deadline; this stream seeded as the first assignment | Pro Bono Board tab |
-| Weekly written progress update and monthly review | Progress log kept after every step; drafting of both reports built into the Reporting tab | `docs/progress.md`; Reporting tab |
+The ToR lists seven deliverables in its section 6. Their status:
 
-Beyond the ToR, by Product Owner decision and listed as such in the MVP report: four modules built instead of one plus an assessment; the Pro Bono Board's professional pool, matching and impact counter; a question box over the stream's own documents; additional AI features; the Neuro comparison track. These are additions to the evidence base, not to the claims.
+| Deliverable, in plain words | Status | Where to find it |
+| --- | --- | --- |
+| A detailed problem portfolio: the six problems in the table above, prioritised, with the framework and criteria used to validate each | Done as a living module. Six entries; the four built ones carry scores on the seven criteria; each has a status | Problem Portfolio tab of the web app; seed data in `apps/web/seed/portfolio.json` |
+| The verified crisis communication MVP with source code, architecture documentation and test results | Done and demonstrated on the test network | Verified Messages module; section 3 of this document; `docs/mvp-report.md` |
+| An interim validation report at month 3 | This document, together with the MVP report and the comparison document | `docs/` |
+| A Phase 2 plan agreed with the UNICEF Office of Innovation | Not started. It sits outside this platform and depends on the partnership being formalised | Section 7 gives the plan on SRC's side |
+| A reusable assignment structure for the pro bono professional model: problem, owner, support network, feedback loop | Done. An assignment entry with context, expected outcome, skills required, effort and deadline; this stream is recorded as the first assignment | Pro Bono Board tab |
+| Weekly written progress update and monthly review with the Innovation lead | The progress log was kept after every step of the build; drafting of both reports is built into the Reporting tab | `docs/progress.md`; Reporting tab |
+| Final recommendation report at month 6 | Not due yet; this document is the input to it | Section 7 |
+
+Beyond the ToR, by Product Owner decision and listed as such in the MVP report: four modules were built instead of one plus an assessment; the Pro Bono Board has a professional pool, matching and an impact counter that the ToR does not ask for; the admin dashboard has a question box over the stream's own documents; several AI features are additions; the Neuro comparison track is an addition. These add to the evidence base. They do not add to the claims: nothing in this document says blockchain solves a problem the ToR does not name.
 
 ### 2.2 The modules
 
-Field operations, each anchored on the ledger:
+Field operations. Each of these writes to the ledger.
 
-- Verified Messages (ToR 2.1). A communicator signs and publishes a message; only its hash goes on the ledger. Anyone pastes the text or types an eight-character short code on the public verifier and gets authentic, revoked or not found, with the signing role and the time. Revocation keeps the record. AI suggests a draft, a translation and a fake message check; none of them decide anything.
-- Cash Trail (ToR 2.2). A distribution is opened with an allocation; the financial service provider, partner and recipient steps are recorded as time-stamped events, each signed by the party that performed it. The recipient record goes to protected off-chain storage and only a salted hash of its reference is anchored. AI suggests anomalies, a donor-ready report and answers to natural language questions from the public view only.
-- Supply Trail (ToR 2.4). Logistics registers an item with a planned route; custody moves in two steps, hand over and accept, so no party can move custody alone. Anyone follows the custody on the verifier. AI compares plan and actual and forecasts shortages, as suggestions.
-- White Flag Register (ToR 2.3). Programme staff register a protection notification for a site, team or convoy with a validity period. The notification hash is signed with the organisation's legal identity in the identity layer and anchored with a programme role's key, two independent proofs. The verifier answers whether the entity was under registered protection at any given moment. The registry is an entry point compatible with the Japanese Red Cross White Flag Protocol, carrying its external reference, not a reimplementation. AI checks the text against the requirements (identification, period, basis, neutrality, personal data, clarity).
+- Verified Messages, for the problem of verified crisis communication. A communicator writes an official message, confirms, and signs it. Only a fingerprint of the message (a hash, explained in section 3) goes on the ledger, never the text. Anyone can paste the text, or type an eight-character short code that can be read out over the radio, on the public verifier, and gets one of three answers: authentic, revoked or not found, with the role that signed and the time. A revoked message stays visible as revoked, so history is never erased. The AI features suggest a draft, a translation and a check of whether a suspicious message looks like a Red Cross message without proof; none of them decide anything.
+- Cash Trail, for the problem of cash and voucher assistance. A distribution is opened with an allocation. The steps that follow (money to the financial service provider, to the partner society, to the recipient) are recorded as time-stamped events, each signed by the party that performed that step. The recipient's record goes to protected storage off the ledger, and only a scrambled reference to it is anchored, so nobody can work back from the ledger to a person. The AI features suggest anomalies (duplicates, unusual routing, delays), a donor-ready report and answers to plain language questions, using only the public view of the data.
+- Supply Trail, for the problem of supply distribution. Logistics registers an item (for example 200 hygiene kits) with its planned route. Custody moves in two steps: the holder hands over, the receiver accepts. Until the receiver accepts, the transfer is pending, so no party can move custody alone and the two organisations cannot end up with disagreeing records. Anyone can follow the custody on the verifier. The AI features compare the plan with what actually happened and forecast shortages, as suggestions.
+- White Flag Register, for the problem of protection of sites and personnel. Programme staff register a protection notification for a site, team or convoy with a validity period. The notification is signed twice: once with the organisation's verified legal identity in the identity layer, and once with the programme role's key on the ledger. The verifier answers whether the entity was under registered protection at any given moment, past or future. The registry is an entry point compatible with the White Flag Protocol that the Japanese Red Cross is developing, carrying that protocol's reference number, not a reimplementation of it. The AI feature checks the notification text against the requirements before registration: does it identify the entity, state the period and the basis, stay neutral, avoid personal data and stay clear.
 
-Programme office, off-chain, admin-signed:
+Programme office. These keep their data in the web app, off the ledger, and only the admin role can write to them.
 
-- Problem Portfolio: the six ToR problems and new ones, with owner, hypothesis, MVP scope, priority, status and the seven criteria scores; AI preliminary scoring and similar-entry lookup for merging Enclave proposals into existing problems.
-- Pro Bono Board: assignments in the ToR structure, a professional pool by alias with skills, availability, source and onboarding status, matching suggestions and an impact counter.
-- Reporting: weekly update and monthly management summary drafted from the progress log and dashboard data, edited by a person, exported as markdown or PDF.
-- Admin dashboard: criteria matrix and go or no-go per entry, environmental counter with its assumptions and sources, recent transactions with explorer links, system status, role holders read from the ledger, and a question box that answers only from the stream's own documents and shows its sources.
+- Problem Portfolio: the six problems and any new ones, each with owner, hypothesis, MVP scope, priority, status and the seven criteria scores. The AI features suggest preliminary scores and find similar entries, which is how Enclave's proposals can be merged into existing problems as the ToR asks.
+- Pro Bono Board: assignments in the ToR's structure, a pool of professionals recorded by alias with skills, availability, source (Netlight bench, Neuro bench, independent) and onboarding status, matching suggestions and an impact counter. Bench capacity means consultants between paid assignments whose employer makes their time available.
+- Reporting: the weekly update and the monthly management summary, drafted from the progress log and dashboard data, edited by a person, exported as text or PDF.
+- Admin dashboard: the criteria matrix and the go or no-go status per entry, the environmental counter with its assumptions and sources, recent transactions with links to the public explorer, system status, the list of who holds which role (read from the ledger), and a question box that answers only from the stream's own documents and shows the passages it used.
 
 ### 2.3 The public verifier
 
-One screen, no login, no contact with SRC, for four kinds of record: a message (by text or short code), a cash distribution (by reference), a supply item (by reference) and a protection notification (by reference). The verifier reads the ledger through the relayer's read-only endpoints and hashes anything the reader pastes in the browser, so nothing a reader types is stored. It is the product's answer to the ToR's core requirement: a third party can confirm a Red Cross record in seconds without trusting SRC's systems or reaching SRC.
+One screen, no login, no contact with SRC, for four kinds of record: a message (by text or short code), a cash distribution (by reference), a supply item (by reference) and a protection notification (by reference). The verifier computes the fingerprint of anything the reader pastes inside the reader's own browser and looks up only that fingerprint, so nothing a reader types is ever sent to or stored by SRC. This is the product's answer to the ToR's core requirement: a third party can confirm a Red Cross record in seconds without trusting SRC's systems or reaching SRC.
 
 ## 3. Technical architecture
 
+This section is for the engineer who takes the work over, and for a manager who wants to know what the organisation would be running. A reader without a technical background can read 3.1 and 3.8 and skip the rest.
+
 ### 3.1 Overview
 
-Five layers, each a package in one repository:
+Five layers, each a package in one code repository:
 
 | Layer | Package | Runs where | What it does |
 | --- | --- | --- | --- |
-| Ledger | `packages/contracts` | Base Sepolia (public test network, chain 84532) | Roles, meta transaction forwarder, four registries. The only place records are anchored. |
-| Relayer | `packages/relayer` | A Node server SRC runs | Checks signed requests, pays gas, indexes the off-chain half of each record, serves read endpoints, keeps the footprint. |
-| Identity and signature | `packages/identity` | Inside the relayer | Provider interface with a Neuro implementation (legal identity signing, protected storage) and a local mock. |
-| AI service | `packages/ai` | Inside the web server | Provider interface with an Anthropic implementation and a mock; one task per module feature; every output typed and labelled. |
-| Web app | `apps/web` | A Next.js server SRC runs, and the browser | Module tabs, public verifier, admin dashboard, off-chain stores, browser-held keys. |
+| Ledger | `packages/contracts` | Base Sepolia, a public test network | The programs (smart contracts) that hold roles, check signatures and store the records. The only place records are anchored. |
+| Relayer | `packages/relayer` | A server SRC runs | Checks signed requests, pays the network fee, stores the readable half of each record, serves the read endpoints the verifier uses, keeps the environmental counter. |
+| Identity and signature | `packages/identity` | Inside the relayer | Connects to Neuro for legal identity signatures and protected storage; has a local stand-in for running without Neuro. |
+| AI service | `packages/ai` | Inside the web server | Connects to the AI provider; one task per module feature; every output typed and labelled as a suggestion. |
+| Web app | `apps/web` | A web server SRC runs, and the user's browser | The module tabs, the public verifier, the admin dashboard, the programme office data, and the user's key. |
 
-Two things are deliberately absent. There is no user database: the identity a user has is a key in their browser, and the role that key holds is read from the ledger. There is no trusted middle: the relayer cannot write in anyone's name because the ledger checks the user's signature itself.
+Base Sepolia is the test network of Base, which is a layer 2 on Ethereum: a network that processes transactions cheaply and periodically writes a compressed summary of them to Ethereum. Nothing on a test network has monetary value, and it can be reset by its operators; it is for testing exactly what was done here.
+
+Two things are deliberately absent. There is no user database: a user's identity is a key in their browser, and the role that key holds is read from the ledger. There is no trusted middle: the relayer cannot write in anyone's name because the ledger checks the user's signature itself.
 
 ### 3.2 The ledger layer
 
-Solidity 0.8.28 with Foundry and OpenZeppelin. Six contracts, all source verified on the public explorer.
+Written in Solidity, the language of Ethereum smart contracts, with Foundry as the test toolkit and OpenZeppelin, a widely used and audited library, for roles and signatures. Six contracts, all with their source code published and verified on the public explorer, so anyone can read what they do.
 
-- `FaltkedjaRoles`: OpenZeppelin AccessControl with five roles, admin (the default admin role), communicator, logistics, programme and partner society. The admin grants and revokes with a command line tool; the app never does. Role holders are addresses; the mapping to people stays off-chain.
-- `ERC2771Forwarder`: OpenZeppelin's meta transaction forwarder. A user signs a typed request (target contract, call data, nonce, deadline) in the browser; the relayer submits it and pays gas; the forwarder verifies the signature on-chain and calls the target with the user's address appended. The registry sees the user as the caller, not the relayer.
-- `FaltkedjaModule`: the abstract base every registry inherits. It knows the shared roles contract and the forwarder and provides the `onlyRole` check, so each registry has one line of access control per function and the same trust model.
-- `MessageRegistry`: `publish(contentHash)` and `revoke(contentHash)` for communicators, `verify(contentHash)` for anyone. Stores signer, publish time, revoker and revoke time per hash. Any communicator may revoke, because in a crisis the original signer may be unreachable.
-- `CashTrailRegistry`: `openDistribution(id, allocationHash, amount)` for the programme role, `recordStep(id, stepType, payloadHash, amount)` for programme (provider step) and partner society (partner and recipient steps), read functions for anyone. Amounts are on-chain in minor units; currency, programme and every recipient detail are off-chain.
-- `SupplyTrailRegistry`: `registerItem`, `handOver(itemId, to, locationHash)`, `accept(itemId)`, `cancelHandOver(itemId)`. The contract checks that the receiver holds the logistics or partner society role, and custody moves only when the receiver accepts. Cancelled hand overs stay in the history.
-- `WhiteFlagRegistry`: `register(...)` with entity hash, notification hash, validity period, external protocol reference and the legal identity signature; `withdraw`; `verify` and `statusAt(id, time)` for anyone, so "was this site protected at time t" is answered from the same record for any t.
+- `FaltkedjaRoles` holds who is allowed to do what: five roles, admin, communicator, logistics, programme and partner society. A role is granted to an address (the public half of a key), by the admin, with a command line tool; the web app never grants roles. The ledger knows addresses; who is behind an address is an organisational record kept off the ledger.
+- `ERC2771Forwarder` makes it possible for users to act without paying fees. The user signs a request in the browser; the relayer submits it and pays; the forwarder checks the user's signature on the ledger and passes the call on marked as coming from the user. This pattern is called a meta transaction. The registries therefore see the user, not the relayer, as the actor.
+- `FaltkedjaModule` is the common base the four registries inherit: it knows the roles contract and the forwarder, so each registry has one line of access control per function and the same trust model.
+- `MessageRegistry`: publish a message fingerprint, revoke it, verify it. Any communicator may revoke, not only the original signer, because in a crisis the signer may be unreachable and a spoofed message must be withdrawn at once.
+- `CashTrailRegistry`: open a distribution (programme role), record a step (programme for the provider step, partner society for the partner and recipient steps), read everything. Amounts are on the ledger in minor units (öre, cents); the currency, the programme and every recipient detail are off the ledger.
+- `SupplyTrailRegistry`: register an item, hand over, accept, cancel a hand over. The contract itself checks that the receiver holds the logistics or partner society role, and custody moves only when the receiver accepts.
+- `WhiteFlagRegistry`: register a notification with its validity period, the White Flag Protocol reference and the legal identity signature; withdraw it; and answer, for any moment in time, whether the entity was under registered protection then.
 
-Every registry is append-only in effect: nothing is deleted, revocations and withdrawals add a time and an actor. Events are emitted for every state change so the history can be rebuilt from the chain alone.
+All records are append-only: nothing is ever deleted; a revocation, withdrawal or cancellation adds a time and an actor. Every state change emits an event, so the complete history can be rebuilt from the ledger alone if SRC's own servers were lost.
 
-Tests: 46 Foundry tests covering role checks, meta transaction paths, state transitions and the negative cases (wrong role, double publish, accept without a pending hand over, withdraw by the wrong role).
+Tests: 46 automated tests covering role checks, the meta transaction path, state transitions and the failure cases (wrong role, publishing the same message twice, accepting without a pending hand over, withdrawing with the wrong role).
 
 ### 3.3 The write path, end to end
 
-1. The user fills a form in a module tab. The app builds the exact call and shows a confirm dialog listing what will be recorded and which role signs. Nothing leaves the browser before this confirmation.
-2. The browser key signs an EIP-712 typed request for the forwarder (domain and nonce fetched from the relayer).
-3. The relayer receives the signed request, checks the target is one of the four registries (it refuses any other target so the gas wallet cannot be spent outside the platform), submits the transaction and pays the gas.
-4. The forwarder verifies the signature on-chain and calls the registry as the user.
-5. The relayer records the transaction hash, gas used, fee and the L1 data share from the receipt into the footprint, and, where the module has an off-chain half (message text, distribution detail, item record, notification text), accepts it into its index only once the ledger reports the hash as anchored. This order means no text can be attached to a hash SRC never signed.
-6. The tab polls the transaction status and shows pending, then done with the explorer link.
+What happens when a communicator publishes a message, in order:
 
-Signing to confirmation takes 10 to 20 seconds on the test network, 15 to 30 seconds when a legal identity signature is included.
+1. The communicator fills the form. The app shows a confirm dialog listing exactly what will be recorded and which role will sign. Nothing leaves the browser before this confirmation.
+2. The browser key signs a structured request (target contract, call, a counter called a nonce that prevents replay, and a deadline). The signing standard used, EIP-712, means the signer signs readable fields rather than an opaque blob.
+3. The relayer receives the signed request, checks that the target is one of the four registries (it refuses any other target, so SRC's fee wallet cannot be used for anything else), submits the transaction and pays the fee.
+4. The forwarder on the ledger verifies the signature and calls the registry as the communicator.
+5. The relayer records the transaction's fee, gas and the share of Ethereum data cost that Base reports into the environmental counter. Then, and only then, it accepts the message text into its readable index, after checking the ledger already reports that fingerprint as published. This order means no text can ever be attached to a fingerprint SRC did not sign.
+6. The tab shows pending, then done, with a link to the transaction on the public explorer.
+
+Signing to confirmation takes 10 to 20 seconds on the test network, 15 to 30 seconds when a legal identity signature from Neuro is included.
 
 ### 3.4 The relayer
 
-Express 5 with viem and zod. Endpoints, all under one process:
+A Node server (Express) with the viem library for the ledger and zod for input validation. Its endpoints, all in one process:
 
 | Path | Purpose |
 | --- | --- |
-| `POST /relay`, `GET /relay/domain`, `GET /relay/nonce/:address` | Meta transaction submission and the data the browser needs to sign |
-| `GET /verify/message/:hash`, `/verify/cash/:id`, `/verify/supply/:id`, `/verify/whiteflag/:id` | Public, read-only, no login: the verifier's backend |
-| `/messages`, `/cash`, `/supply`, `/whiteflag` | Module indexes: the off-chain half of each record, listing and lookup, step preparation (hashing and vault storage for recipient records) |
-| `GET /footprint` | Totals, per-module totals, energy estimate with assumptions and sources |
-| `GET /status`, `GET /status/roles` | Chain, wallet balance, identity provider, contract addresses; role holders replayed from RoleGranted and RoleRevoked events |
-| `GET /health` | Liveness |
+| `/relay` | Receives signed requests and submits them; also serves the two values the browser needs to sign (domain and nonce) |
+| `/verify/...` | Public, read-only, no login: the verifier's backend for messages, cash distributions, supply items and notifications |
+| `/messages`, `/cash`, `/supply`, `/whiteflag` | The readable half of each record: message texts, distribution and step details, item records and routes, notification texts; listing and lookup; for Cash Trail, the step that stores a recipient record in protected storage and returns the scrambled reference to anchor |
+| `/footprint` | Totals, per-module totals and the energy estimate with its assumptions and sources |
+| `/status` | Chain, wallet balance, identity provider, contract addresses; and the list of role holders rebuilt from the ledger's events |
+| `/health` | Is the server up |
 
-Indexes are JSON files on disk in the prototype; they hold no personal data (message texts are public by nature, cash detail is limited to eight short labelled strings, supply locations are site labels, notification texts are public and checked for personal data). Recipient records themselves are in the identity layer's protected storage, and the relayer keeps only the pair of vault id and salt that produced the on-chain hash, never returning it.
+The readable indexes are JSON files on disk in the prototype. They hold no personal data: message texts are public by nature; cash step detail is limited to eight short labelled fields such as a provider name or a batch label; supply locations are site names like "Warehouse Stockholm"; notification texts are public and checked for personal data before registration. Recipient records themselves are in the identity layer's protected storage. What the relayer keeps for a recipient step is the storage reference plus a random value (a salt) whose combined fingerprint is on the ledger; it never returns that pair to anyone.
 
-The footprint module records every transaction's gas including the L1 data share Base reports, turns gas into an energy and CO2 estimate with sourced assumptions (see 4.4), persists to disk and can rescan the chain for transactions sent outside the relayer (deployments, role grants). The public RPC caps log queries at 1,000 blocks and rate limits bursts; the relayer chunks and parallelises accordingly.
+The environmental counter records every transaction's gas including the Ethereum data share, converts it to an energy and CO2 estimate with the sourced assumptions in 4.4, saves to disk, and can rescan the ledger for transactions sent outside the relayer, such as the deployment itself and the role grants. The free public access point to the network limits how much history can be read per request and slows down bursts; the relayer works around both.
 
-Tests: 37, including integration tests that start a local chain, deploy the contracts and run the write path.
+Tests: 37, including integration tests that start a local copy of the ledger, deploy the contracts and run the full write path.
 
 ### 3.5 The identity and signature layer
 
-An `IdentityProvider` interface with five operations: who am I, get identity, sign data, store private, load private. Two implementations:
+Neuro is a Swedish company named in the ToR as technical mentor and bench capacity. Its platform provides verified legal identities for people and organisations, legally binding digital signatures and protected storage. In Fältkedja, Neuro is the identity and signature layer, never the ledger: the record is anchored on the public test network, and Neuro proves who signed it.
 
-- Neuro: HMAC login and JWT, legal identity lookup, `SignData` with the organisation's legal identity (Ed448), public key lookup, and vault storage for recipient records. The provider never creates accounts, keys or identities; it uses what the operator has set up. Credentials stay in the server's environment; the browser never calls Neuro.
-- Mock: the same interface with local keys and in-memory storage, the default, so the platform runs without the sandbox.
+The layer is a small interface with five operations: who am I, look up an identity, sign data, store a private record, load a private record. Two implementations:
 
-Signatures made by the legal identity are verifiable by anyone with the published public key, locally, without Neuro or SRC. This was confirmed on the sandbox and is what makes the White Flag proof independent of any single intermediary. Anchoring stays on Base Sepolia; Neuro is the identity and signature layer, never the ledger.
+- Neuro: logs in to Neuro's sandbox (their test environment) with the account SRC's Product Owner holds, looks up the organisation's legal identity, signs with it, publishes the key others need to check the signature, and stores recipient records in Neuro's vault. It never creates accounts, keys or identities; it uses what the operator set up. Credentials stay on the server; the browser never talks to Neuro.
+- Mock: the same interface with local keys and in-memory storage. It is the default, so the platform runs without Neuro.
 
-Known sandbox limit: vault items above roughly 100 characters of tag content cannot be read back. The provider reads every item back before its id is used, and recipient records are kept to four short fields. Tests: 15.
+A signature made with the legal identity can be checked by anyone who has the published public key, on their own machine, without asking Neuro or SRC. This was confirmed on the sandbox and is what makes the White Flag proof independent of any single intermediary, which the ToR requires for that problem.
+
+Known sandbox limit: stored records above roughly 100 characters cannot be read back. The layer reads every record back before using its reference, and recipient records are kept to four short fields. Whether this is a sandbox limit or a defect is a question for Neuro. Tests: 15.
 
 ### 3.6 The AI service
 
-An `AiProvider` interface with one method per task and structured, typed outputs. The Anthropic implementation calls the Anthropic API from the server with the key in the server's environment; the browser calls the platform's own route, never the vendor. A mock returns fixed answers for tests and for running without a key.
+An interface with one method per task, returning typed and structured answers. The implementation used in the prototype calls the Anthropic API from the server, with the key kept on the server; the browser calls the platform's own route, never the vendor. A mock returns fixed answers for tests and for running without a key.
 
-Tasks: fake message flag, draft, translate; cash anomalies, donor report, natural language query; supply inconsistencies, shortage forecast; White Flag text check; portfolio score and similar entries; pro bono match and normalise; weekly and monthly report drafts; questions over the stream's documents (retrieval by BM25 over the ToR, progress log and portfolio, with the passages shown beside the answer and every citation checked against them).
+The tasks: fake message check, draft, translation; cash anomalies, donor report, plain language question; supply plan versus actual, shortage forecast; White Flag text check; portfolio scoring and similar entries; pro bono matching and text normalisation; weekly and monthly report drafts; and questions over the stream's documents, which first finds the relevant passages with a standard text search ranking (BM25) over the ToR, the progress log and the portfolio, then shows those passages beside the answer and checks every citation against them.
 
-Three rules hold for every task: prompts forbid personal data and invented facts; inputs are public views only (never a recipient record, never a reader's pasted text unless the reader presses the separate check button on purpose); the output is shown with a suggestion label and a person decides. The provider is swappable so the documented target, a Swedish sovereign cloud or a self-hosted model in line with SRC's AI strategy, replaces the prototype's provider without touching the modules. Tests: 19.
+Three rules hold for every task. The prompts forbid personal data and invented facts. The inputs are public views only: never a recipient record, and never a reader's pasted text unless the reader presses the separate check button on purpose. The output is shown with a suggestion label and a person decides. Because the provider sits behind an interface, the documented target, a Swedish sovereign cloud or a self-hosted model in line with SRC's AI strategy, replaces the prototype's provider by configuration, without touching the modules. Tests: 19.
 
 ### 3.7 The web app
 
-Next.js App Router, React, TypeScript, Tailwind. One shell with a header, module tabs grouped as Field operations and Programme office, a public verifier and an admin dashboard. Shared components: confirm dialog, transaction status, suggestion label, role gate (a tab shows what role it needs and offers a refresh), timeline, hash display, lookups per module, a page kit for consistent layout.
+Next.js with React and TypeScript, styled with Tailwind. One shell with a header, module tabs grouped as Field operations and Programme office, the public verifier and the admin dashboard. Shared components: the confirm dialog, transaction status, suggestion label, role gate (a tab shows which role it needs), timeline, fingerprint display, lookups per module.
 
-Login is a key created or imported from the wallet button and kept in the browser's local storage. Only signatures leave the browser. The role a key holds is read from the ledger, so the app has no accounts, passwords or sessions. Off-chain stores for the programme office (portfolio, pro bono, reports) are JSON files written only through admin-signed requests. Tests: 23, plus a production build.
+Login is a key created or imported from the wallet button and kept in the browser's local storage. Only signatures leave the browser. The role a key holds is read from the ledger, so the app has no accounts, passwords or sessions. The programme office data (portfolio, pro bono, reports) are JSON files on the web server, written only through requests signed by the admin key. Tests: 23, plus a production build.
 
-### 3.8 What is on-chain and what is not
+### 3.8 What is on the ledger and what is not
 
-| On the ledger | Off the ledger |
+The ledger is public. This table is the single most important data protection fact about the platform.
+
+| On the ledger, public | Off the ledger, under SRC's control |
 | --- | --- |
-| Hashes of messages, allocation and step payloads, item descriptions, locations, entities and notification documents | Every text, label, description and document behind those hashes |
+| Fingerprints (hashes) of messages, allocation and step details, item descriptions, locations, entities and notification documents | Every text, label, description and document behind those fingerprints |
 | Amounts in minor units | Currency, programme, partner and provider names |
-| Signing addresses and roles | The mapping from an address to a person or organisation unit |
-| Time stamps of publish, revoke, step, hand over, accept, cancel, register, withdraw | Planned routes (the plan may change; only what happened is anchored) |
-| Legal identity signature and the White Flag Protocol reference | The legal identity record itself, in the identity layer |
-| Nothing about any recipient | Recipient records in protected storage behind a salted hash |
+| The addresses that signed, and which role they hold | The mapping from an address to a person or organisation unit |
+| Times of publish, revoke, step, hand over, accept, cancel, register, withdraw | Planned routes (the plan may change; only what happened is anchored) |
+| The legal identity signature and the White Flag Protocol reference | The legal identity record itself, inside Neuro |
+| Nothing about any recipient | Recipient records in protected storage, referenced by a scrambled value |
+
+A hash, or fingerprint, is a fixed-length code computed from a text. The same text always gives the same code; a single changed character gives a completely different one; and the text cannot be recovered from the code. Anchoring a hash therefore proves that a specific text existed unchanged at a specific time without revealing the text.
 
 ### 3.9 Security model in brief
 
-- A record proves which role acted because the forwarder checks the user's signature on-chain; the relayer operator cannot forge it.
-- The relayer's gas wallet can only pay for calls to the four registries.
+- A record proves which role acted, because the ledger checks the user's signature; the relayer operator cannot forge a record.
+- The relayer's fee wallet can only pay for calls to the four registries.
 - Read endpoints are public and read-only; write endpoints require a valid signature from a key holding the role.
-- The admin key governs roles and the off-chain programme office stores; it is one key on the test network today, which is a prototype limit, not a design.
-- Secrets (RPC, relayer key, identity credentials, AI key) live in server environment files that are never in the repository.
+- The admin key governs roles and the programme office data. On the test network today it is one key held by the Product Owner, which is a prototype shortcut, not the design.
+- Secrets (network access, the relayer's key, Neuro credentials, the AI key) live in server configuration files that are never in the repository.
 
-What has not been done and must be before any production use: an external security review of contracts and relayer, organisational key management, rate limiting and abuse protection on the relayer, monitoring and backups run by an operations function.
+What has not been done, and must be before any production use: an external security review of the contracts and the relayer; a decision on how real role holders get and lose keys; rate limiting and abuse protection on the relayer; monitoring and backups run by an operations function.
 
 ## 4. Evidence
 
 ### 4.1 Demonstrations on the public test network
 
-Every claim below is backed by a transaction listed in `docs/progress.md` with its hash and gas.
+Every claim below is backed by a transaction listed in `docs/progress.md` with its identifier and gas, and can be looked up on the public explorer by anyone. All roles in these demonstrations were played by the Product Owner, using separate keys where two parties were needed.
 
-- Verified Messages: message published (short code 9EN0-40K2 in the rehearsal), verified as authentic by exact text, reported not found with one changed word, found by short code, revoked and shown as revoked with both times. AI draft in Swedish with editorial notes; fake message check on the published text returned consistent.
-- Cash Trail: distribution CVA-2026-002 opened for 50,000.00 SEK, provider step, recipient step of 2,500.00 SEK with the record in the Neuro vault; AI anomaly check returned review and named the missing partner step; a natural language question was answered from the public view; the verifier listed the steps without any person.
-- Supply Trail: item KIT-2026-0001 registered and moved through two custody transfers between two different key holders (logistics and partner society), each accepted by the receiver; AI plan versus actual returned consistent; a cancelled hand over stays in the history.
-- White Flag Register: a deliberately bad draft (a person's name and phone number, partisan wording, vague period) rated do not register with a neutral suggested text; the corrected notification registered with the legal identity signature, shown as not yet valid now and active at a later moment, verified on the public verifier including the signature, then withdrawn.
-- The whole demo script runs in about twenty minutes; the rehearsal on 2026-09-24 found and fixed four small defects (an output limit, step numbering, time and amount formatting in prompts, a form reset).
+- Verified Messages: a message was published (its short code in the rehearsal was 9EN0-40K2), verified as authentic from its exact text, reported as not found when one word was changed, found again by short code, revoked, and shown as revoked with both times. The AI drafted a Swedish version with editorial notes; the fake message check on the published text returned consistent.
+- Cash Trail: distribution CVA-2026-002 was opened for 50,000.00 SEK; a provider step and a recipient step of 2,500.00 SEK were recorded, the recipient's record stored in Neuro's vault. The AI anomaly check returned review and named the missing partner step; a plain language question was answered from the public view; the verifier listed the steps without any person appearing.
+- Supply Trail: item KIT-2026-0001 was registered and moved through two custody transfers between two different keys (one holding the logistics role, one the partner society role), each accepted by the receiver. The AI plan versus actual check returned consistent. A cancelled hand over remained visible as cancelled.
+- White Flag Register: a deliberately bad draft (a person's name and phone number, partisan wording, a vague period) was rated do not register, with a neutral suggested text. The corrected notification was registered with the legal identity signature, shown as not yet valid at the time and active at a later moment, verified on the public verifier including the signature, then withdrawn.
+- The whole demonstration script runs in about twenty minutes. The rehearsal on 2026-09-24 found and fixed four small defects (an output limit in the text check, step numbering, time and amount formatting in AI inputs, a form that did not reset).
 
 ### 4.2 Test coverage
 
+Automated tests are programs that check the platform's behaviour and can be rerun at any time. They were written by the Product Owner alongside the code.
+
 | Package | Tests |
 | --- | --- |
-| Contracts (Foundry) | 46 |
-| Relayer (unit and integration against a local chain) | 37 |
+| Ledger contracts | 46 |
+| Relayer, including integration tests against a local ledger | 37 |
 | AI service | 19 |
 | Identity layer | 15 |
-| Web app (plus production build) | 23 |
+| Web app, plus a production build | 23 |
 | Total | 140 |
 
 ### 4.3 The seven criteria at the end of the build
 
-Scores are set by the Product Owner on the Portfolio tab (1 to 5) and shown on the admin dashboard. The four built entries are scored on the evidence in the repository; the Enclave entry and the joint SRC and UNICEF entry are unscored on purpose, since a placeholder would read as an assessment.
+The ToR names seven criteria for every MVP: problem fit, technical feasibility, comparison with conventional alternatives, environmental footprint, data protection, alignment with humanitarian principles, and operational readiness of the organisation to adopt it. Each is scored 1 to 5 on the Portfolio tab, where 1 means no evidence or a negative finding and 5 means confirmed with real users or real measurements. The scores below are the Product Owner's preliminary scores based on the evidence in the repository, applied on 2026-09-24. They are not an independent assessment. The Enclave entry and the joint SRC and UNICEF entry are left unscored on purpose: there is no proposal list and no confirmed joint problem yet, and a placeholder would read as an assessment.
 
-| Entry | Fit | Tech | Conv | Env | Data | Hum | Ops | Average |
+| Problem | Problem fit | Technical feasibility | Comparison with alternatives | Environmental footprint | Data protection | Humanitarian principles | Operational readiness | Average |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Verified crisis communication | 4 | 4 | 2 | 4 | 4 | 4 | 2 | 3.4 |
 | Cash and voucher assistance | 4 | 4 | 2 | 4 | 4 | 3 | 2 | 3.3 |
 | Protection of sites and personnel | 3 | 4 | 2 | 4 | 2 | 2 | 2 | 2.7 |
 | Supply distribution | 4 | 4 | 2 | 4 | 4 | 3 | 2 | 3.3 |
 
-| Criterion | Demonstrated | Missing |
+Why the low scores are low: comparison with alternatives is 2 everywhere because the organisation's own numbers for today's processes are missing; operational readiness is 2 everywhere because no colleague has used the platform and no key management exists for real role holders; protection of sites and personnel scores 2 on data protection and humanitarian principles because a public record of a protected site raises legal and neutrality questions that only the Movement's legal function and the problem owner can settle.
+
+| Criterion | What has been demonstrated | What is missing |
 | --- | --- | --- |
-| 1 Problem fit | Four modules answer the four problem statements literally: a third party confirms the record without contacting SRC | Confirmation by the internal problem owners that the flows match today's work; the two field tests |
-| 2 Technical feasibility | 140 tests, six verified contracts, meta transactions, identity layer on the sandbox and a mock, public verifier | Behaviour under realistic load, key management for real role holders, the AI hosting decision |
-| 3 Comparison with conventional alternatives | Written per module; the same cash flow measured on the Neuro sandbox | The organisation's own numbers (reconciliation days, detection times, data delays, disagreement shares); the Neuro token form, blocked by wallet funding |
-| 4 Environmental footprint | Live counter with sourced assumptions; see 4.4 | A per-module reading at the end of testing; one assumption (sequencer power) has no published source |
-| 5 Data protection | Every decision recorded as taken; only hashes on-chain; recipient records in protected storage; no user database | A formal review by SRC's data protection function; an owner for the address to person mapping |
-| 6 Humanitarian principles | Verification independent of SRC and of the relayer operator; history never deleted; each party attests only to its own step; AI never decides | Review against the Fundamental Principles by a responsible AI reviewer |
-| 7 Operational readiness | Runs from a browser, no wallet extension, no gas, one confirm per write, short codes readable over the radio | Named role holders, organisational key management, field usability tests, integration cost with the systems replaced |
+| Problem fit | Four modules answer the four problem statements as the ToR wrote them: a third party confirms the record without contacting SRC | Confirmation by the internal problem owners that the flows match how the work is done today; the two field tests |
+| Technical feasibility | 140 automated tests, six verified contracts, fee-free writes for users, identity layer working against Neuro's sandbox, public verifier | Behaviour under realistic load; key management for real role holders; the AI hosting decision |
+| Comparison with conventional alternatives | Written per problem (`docs/comparison.md`): today's process as the ToR describes it, the prototype's process, what was measured, a conventional alternative set against it point by point; the same cash flow measured on Neuro | The organisation's own numbers: reconciliation days, time to detect and correct a spoofed message, data delays, disagreement shares. Blank tables with units and a named function wait for each |
+| Environmental footprint | Live counter with sourced assumptions; see 4.4 | A per-module reading at the end of testing; one assumption has no published source |
+| Data protection | Every decision recorded as it was taken; only fingerprints on the ledger; recipient records in protected storage; no user database | A formal review by SRC's data protection function; an owner for the address to person mapping |
+| Humanitarian principles | Verification independent of SRC and of the relayer operator; history never deleted; each party attests only to its own step; the AI never decides | Review against the Fundamental Principles by a responsible AI reviewer from the support network |
+| Operational readiness | Runs from a browser, no wallet software to install, no fees for users, one confirm per write, short codes readable over the radio | Named role holders; organisational key management; field usability tests; the cost of integrating with the systems the modules would replace |
 
 ### 4.4 The environmental footprint
 
-The counter measures gas from every receipt, including the L1 data share Base reports, and converts to energy with assumptions that are named on the dashboard and sourced in the MVP report: Ethereum's post-Merge electricity use (Crypto Carbon Ratings Institute, cited by ethereum.org), Ethereum's gas throughput measured from the chain on 2026-09-24, Base's activity (L2BEAT), a global carbon intensity (International Energy Agency, Electricity 2025). The one assumption without a published source, the power draw of Base's sequencer, is labelled as the platform's own.
+The ToR asks for a documented answer to the environmental cost question with current data on proof-of-stake and layer 2 networks. Proof of stake is the way Ethereum has secured itself since 2022, replacing the energy-intensive mining that gave blockchain its reputation.
 
-| Figure since deployment (2026-09-27) | Value |
+The counter measures gas from every transaction receipt, including the share of Ethereum data cost that Base reports, and converts it to energy with four assumptions that are named on the dashboard and sourced in the MVP report:
+
+- Ethereum's electricity use after the switch to proof of stake: 2,601 MWh a year, the bottom-up estimate by the Crypto Carbon Ratings Institute that ethereum.org cites.
+- Ethereum's total gas per year, measured from the network on 2026-09-24 by sampling 40 blocks. Dividing the first by the second gives the energy per unit of gas.
+- Base's activity: about 125 operations a second (L2BEAT), and an assumed 1.5 kW for the servers that run Base's sequencer. No published figure exists for that power draw, so it is labelled as the platform's own assumption.
+- Carbon intensity: 445 g CO2 per kWh, the global average for 2024 (International Energy Agency), because network operators sit in many countries.
+
+| Since deployment, read on 2026-09-27 | Value |
 | --- | --- |
-| Transactions (deployments, role grants, every demo and rehearsal) | 36 |
+| Transactions (deployments, role grants, every demonstration and rehearsal) | 36 |
 | Gas used | 4,923,098 |
-| Fees at test network prices | 0.0000295 ETH |
+| Fees at test network prices (no real value) | 0.0000295 ETH |
 | Estimated energy | 5.485 Wh |
 | Estimated CO2 | 2.441 g |
-| Estimated energy per transaction | 0.152 Wh (about one email at 1 Wh; a card payment is about 1.5 Wh) |
+| Estimated energy per transaction | 0.152 Wh (an email is about 1 Wh; a card payment about 1.5 Wh) |
 
-The gas figures are measurements; the energy figures are estimates and are labelled so everywhere. The ToR's expected result, a documented answer to the environmental cost question with current proof-of-stake and layer 2 data, is met at the level of a stated, reproducible method with named sources; the sources are to be read again before any go or no-go.
+Two cautions. The gas figures are measurements; the energy and CO2 figures are estimates and are labelled so everywhere they appear. Thirty-six transactions is a small sample from one prototype; the method is what matters, and it is reproducible: the sources are named with dates and are to be read again before any go or no-go.
 
 ### 4.5 The comparison track on Neuro
 
-To give criterion 3 a measured alternative rather than an argument, the Cash Trail flow was also run on the Neuro sandbox, with the platform's own account and without any request to Neuro (the Product Owner cannot ask Neuro for support during the FIRSTBLOCK-ATHON).
+To give the comparison criterion a measured alternative rather than an argument, the Cash Trail flow was also run on Neuro's own platform, in its sandbox, with the account the Product Owner holds. Neuro was not asked for help: during the FIRSTBLOCK-ATHON, the Red Cross blockchain hackathon and mentoring programme in which the Product Owner takes part, asking Neuro for support would be a conflict of interest towards other participants.
 
-- Signed record form: one countersigned contract per step from an approved template. Three steps (allocation, provider, recipient) recorded in 61 seconds end to end, about 20 seconds per step, 20 to 21 API calls per step, against 10 to 20 seconds per step on the ledger.
-- Token and state machine form (the design the product definition names): template and creation contract work, countersigned by the sandbox's trust provider; token creation fails because the sandbox wallet holds no test units and offers no way to obtain them through the API. It stays blocked until the operator funds the wallet.
+Neuro's platform records agreements as digital contracts: a template is approved once, then each instance is created from it, signed by the parties and countersigned by Neuro's server (the trust provider), which adds its own time stamp. Two forms were tried:
 
-Side by side, the ledger gives public, independently verifiable records readable by anyone with a reference; Neuro gives records signed by a verified legal identity, readable by the parties and accounts granted access, with no published footprint figure. The full table is in `docs/comparison.md`. The conclusion for the architecture stands: Neuro as identity and signature layer, a public ledger for anchoring.
+- Signed record form: one contract per distribution step (allocation, provider, recipient), signed by the organisation's legal identity and countersigned by Neuro. Three steps were recorded in 61 seconds end to end, about 20 seconds per step, against 10 to 20 seconds per step on the public ledger. This form was run with one identity playing all three parties.
+- Token and state machine form: the design the product definition originally named, where each distribution is a digital token whose state changes are the steps. The template and the creation contract worked and were countersigned, but creating the token failed every time, because the sandbox account's wallet holds no test funds and the sandbox offers no way to obtain them through its interface. This form stays blocked until Neuro funds the wallet, which can be asked for after the hackathon.
+
+What the side by side shows. The public ledger gives records that anyone with the reference can read and verify independently, on any explorer, with a measured fee and footprint. Neuro gives records signed by a verified legal identity, readable by the parties and by accounts granted access, with no published footprint figure. The two are not competitors in this design: Neuro proves who signed, the public ledger proves what was recorded and when, for everyone. The full table is in `docs/comparison.md`.
 
 ### 4.6 What the evidence does not yet cover
 
-- The organisation's own numbers for today's processes: reconciliation time, time to notice and correct a spoofed message, data delays, disagreement shares. Blank tables with a unit and a named function exist for each in `docs/comparison.md`.
-- Fit with how the crisis communication group and logistics actually work: the two one-hour protocols in `docs/field-test.md` are written and not yet run.
-- Real partners in the loop: the financial service provider and partner society steps were performed by the Product Owner's second key, not by a partner.
-- Review by SRC's data protection function, by a responsible AI reviewer against the Fundamental Principles, and by the Movement's legal function on White Flag texts.
+- The organisation's own numbers for today's processes. Blank tables with a unit and a named function exist for each in `docs/comparison.md`.
+- Fit with how the crisis communication group and logistics actually work. The two one-hour protocols in `docs/field-test.md` are written and have not been run.
+- Real partners in the loop. The financial service provider and partner society steps were performed by the Product Owner's second key, not by a partner.
+- Reviews by SRC's data protection function, by a responsible AI reviewer against the Fundamental Principles, and by the Movement's legal function on White Flag texts.
 - Load, availability and operations under realistic use.
 
 ## 5. Data protection and humanitarian principles
@@ -246,32 +299,32 @@ Every decision touching either was written in `docs/mvp-report.md` when it was m
 
 Data protection
 
-- No personal data on the ledger, by construction. Hashes, amounts, addresses and times only. Recipient records go to protected storage and are hashed with a salt so even a brute force over a list of names cannot reverse them.
+- No personal data on the ledger, by construction. Fingerprints, amounts, addresses and times only. Recipient records go to protected storage and are referenced through a fingerprint that includes a random value, so even a brute force attempt over a list of names cannot reverse it.
 - No user database, no sessions, no names in the app. The identity is a key; the role is on the ledger; the mapping to people is an organisational record outside the platform.
-- What a reader pastes on the verifier is hashed in the browser and never stored. The separate AI check is the only action that sends a text to the AI provider, and the reader presses it on purpose.
-- AI prompts receive public views only and forbid personal data; the White Flag text check flags names of individuals and information that would endanger people before a notification is registered.
+- What a reader pastes on the verifier is fingerprinted in the browser and never stored. The separate AI check is the only action that sends a text to the AI provider, and the reader presses it on purpose.
+- AI features receive public views only and their prompts forbid personal data; the White Flag text check flags names of individuals and information that would endanger people before a notification is registered.
 - Professionals on the Pro Bono Board are aliases with skills and availability, not a personnel record.
 
 Humanitarian principles
 
 - Independence of verification: a third party checks a record without SRC, without the relayer operator and, for legal identity signatures, without Neuro.
-- Nothing deleted: revocations, withdrawals and cancellations add to the history.
+- Nothing deleted: revocations, withdrawals and cancellations add to the history rather than erase it.
 - Each party attests only to its own step; custody needs both parties; the relayer cannot act in anyone's name.
-- Neutrality is a check in the White Flag text review, and the AI never decides authenticity, anomaly, custody or protection status.
+- Neutrality is an explicit check in the White Flag text review, and the AI never decides authenticity, anomaly, custody or protection status.
 - Every AI output is a suggestion; nothing is written without a person's confirmation in a dialog that shows what will be recorded.
 
 Risks that remain and who should own them
 
 | Risk | Why it matters | Owner to name |
 | --- | --- | --- |
-| Staff addresses are visible on a public ledger and could be linked to people over time | Pseudonymous, but a pattern of activity is public | Data protection function, with the key management owner |
-| Publishing a hash of a notification or message that later turns out to contain personal data | The hash stays public forever even if the text is withdrawn | Programme role holders, with the text check as support, and a review step in the procedure |
-| The AI provider processes message texts and notification drafts outside Sweden in the prototype | SRC's AI strategy names a sovereign or self-hosted target | Innovation lead, AI hosting decision |
-| A public record that a site is protected could be read by parties who wish it harm | The ToR's own premise is that notifications are made to parties; the record contains no coordinates of individuals and the legal review must confirm the approach | Programme owner for 2.3, Movement legal function |
+| Staff addresses are visible on a public ledger and their pattern of activity could be linked to people over time | An address is pseudonymous, not anonymous | Data protection function, with the key management owner |
+| A fingerprint of a notification or message is published, and the text later turns out to contain personal data | The fingerprint stays public forever even if the text is withdrawn; it reveals nothing by itself, but confirms the text to anyone who has it | Programme role holders, with the text check as support and a review step in the procedure |
+| The AI provider processes message texts and notification drafts outside Sweden in the prototype | SRC's AI strategy names a sovereign or self-hosted target | Innovation lead, through the AI hosting decision |
+| A public record that a site is protected could be read by parties who wish it harm | The ToR's own premise is that notifications are made to parties; the record contains no coordinates of individuals, but the legal review must confirm the approach | Programme owner for protection of sites and personnel, with the Movement's legal function |
 
 ## 6. If taken forward: teams, roles and resources
 
-Effort is written in bands (share of a full-time equivalent over a period). Roles are a role and a responsibility, not a person. "ToR" marks something the ToR already names; "new" marks an ask the ToR does not contain and that this document adds on the evidence of the build. Three horizons are given because they need different things.
+Three horizons are given because they need different things: closing Phase 1, running Phase 2 as the ToR describes it, and, only after a positive decision, taking one module towards production. Effort is in bands; roles are a role and a responsibility. "ToR" marks something the ToR already names; "new ask" marks something it does not.
 
 ### 6.1 Horizon A: close Phase 1 (now to the end of month 3)
 
@@ -279,55 +332,55 @@ Purpose: turn the built platform into decision material by adding what only the 
 
 | Role | Responsibility | Effort band | Source |
 | --- | --- | --- | --- |
-| Blockchain Product Owner | Runs the field tests, fills the comparison tables with the owners, revises the scores, writes the interim validation report and the Phase 1 recommendation | 1.0 FTE, to month 3 | ToR |
-| Innovation lead | Steers and reviews; weekly check-in; names the problem owners with management; takes the AI hosting decision to the right forum | About 2 hours a week | ToR (weekly 30 minutes and monthly review) plus the decisions in ToR section 9 |
-| Problem owner, verified crisis communication (crisis communication group) | Confirms the flow fits live work; supplies today's detection and correction times; takes part in the field test | 1 to 2 days in total | ToR section 9 |
-| Problem owner, cash and voucher assistance (programme and finance) | Supplies reconciliation days, proof request time, leakage cases; confirms the step model | 1 to 2 days in total | ToR section 9 |
-| Problem owner, supply distribution (logistics) | Takes part in the field test with a partner society contact; supplies data delay and disagreement share | 1 to 2 days in total | ToR section 9 |
-| Problem owner, protection of sites and personnel (programme) | Reviews the notification texts and the record model; brings the Movement's legal function in | 1 to 2 days in total | ToR section 9 |
-| Partner society contact | Plays the partner in the Supply Trail test with a browser key on their own device | Half a day | New: the ToR names Movement partners as testers in general, not a specific contact |
-| Technical mentor (Enclave committed; Neuro and Netlight to confirm) | Code review of contracts and relayer; architecture questions | 0.1 FTE, to month 3 | ToR |
-| Data protection function | Reviews the decisions in the MVP report and the on-chain data model; names the owner of the address to person mapping | 1 to 2 days | New |
-| Responsible AI reviewer (from the support network) | Reviews the AI tasks against the Fundamental Principles and SRC's AI strategy | 1 to 2 days | New; the support network is in the ToR, the review is not |
-| Facilitator for the field tests | Runs the two one-hour protocols and records results, so the Product Owner is not both builder and tester | 2 days | New; can be the technical mentor or a colleague |
+| Blockchain Product Owner | Runs the field tests, fills the comparison tables with the owners, revises the scores, writes the interim validation report and the Phase 1 recommendation | 1.0 FTE to month 3 | ToR |
+| Innovation lead | Steers and reviews; weekly check-in; names the problem owners with management; takes the AI hosting decision to the right forum | About 2 hours a week | ToR (weekly 30 minutes and a monthly review) plus the decisions in ToR section 9 |
+| Problem owner for verified crisis communication (the crisis communication group) | Confirms the flow fits live work; supplies today's detection and correction times; takes part in the field test | 1 to 2 days in total | ToR section 9 asks SRC to name an owner per problem |
+| Problem owner for cash and voucher assistance (programme and finance) | Supplies reconciliation days, proof request time, leakage cases; confirms the step model | 1 to 2 days in total | ToR section 9 |
+| Problem owner for supply distribution (logistics) | Takes part in the field test with a partner society contact; supplies data delay and disagreement share | 1 to 2 days in total | ToR section 9 |
+| Problem owner for protection of sites and personnel (programme) | Reviews the notification texts and the record model; brings the Movement's legal function in | 1 to 2 days in total | ToR section 9 |
+| Partner society contact | Plays the partner in the Supply Trail test with a browser key on their own device | Half a day | New ask: the ToR names Movement partners as testers in general, not a specific contact |
+| Technical mentor (Enclave has committed; Neuro and Netlight to confirm) | Reviews the contracts and relayer code; answers architecture questions | 0.1 FTE to month 3 | ToR |
+| Data protection function | Reviews the decisions in the MVP report and the on-ledger data model; names the owner of the address to person mapping | 1 to 2 days | New ask |
+| Responsible AI reviewer (from the support network) | Reviews the AI features against the Fundamental Principles and SRC's AI strategy | 1 to 2 days | New ask: the support network is in the ToR, this review is not |
+| Facilitator for the field tests | Runs the two one-hour protocols and records results, so the Product Owner is not both builder and tester | 2 days | New ask: can be the technical mentor or a colleague |
 
-Resources: the existing test network deployment, the sandbox account, a small amount of test network ETH for the relayer wallet, the AI provider key until the hosting decision, two laptops or phones per test session. Decisions needed in this horizon: problem owners named, AI hosting direction chosen, FIRSTBLOCK-ATHON support package confirmed (all three in ToR section 9).
+Resources: the existing test network deployment; the Neuro sandbox account; a small amount of test network currency for the relayer wallet (free from public faucets); the AI provider key until the hosting decision; two laptops or phones per test session. Decisions needed in this horizon, all listed in ToR section 9: problem owners named, AI hosting direction chosen, FIRSTBLOCK-ATHON support package confirmed.
 
 ### 6.2 Horizon B: Phase 2 as the ToR describes it (months 4 to 6)
 
-Purpose: one joint SRC and UNICEF MVP built with the Phase 1 method, MVP #1 refined on feedback, and the final recommendation at month 6. Conditional on the partnership being formalised by month 3; the ToR's minimum scenario replaces the joint MVP with a written assessment and plan.
+Purpose: one joint SRC and UNICEF MVP built with the Phase 1 method, the first MVP refined on feedback, and the final recommendation at month 6. Conditional on the UNICEF partnership being formalised by month 3. If it is not, the ToR's minimum scenario applies: a written assessment and plan for the joint problem instead of a built MVP.
 
 | Role | Responsibility | Effort band | Source |
 | --- | --- | --- | --- |
-| Blockchain Product Owner | Owns the joint problem selection, builds the joint MVP on the shared contract set and relayer, runs tests with both organisations, writes the final recommendation with conditions and roadmap | 1.0 FTE, 3 months | ToR |
-| Innovation lead | Sponsor and line manager; UNICEF relationship with the counterpart; presents the recommendation with the Product Owner | About 2 hours a week plus the month 6 presentation | ToR |
-| UNICEF Office of Innovation counterpart | Confirms the joint problem from ToR 2.6, gives access to the U-Report or data channel involved, names testers on the UNICEF side | 0.2 FTE, 3 months | ToR (partnership to be formalised) |
+| Blockchain Product Owner | Owns the joint problem selection, builds the joint MVP on the shared contracts and relayer, runs tests with both organisations, writes the final recommendation with conditions and roadmap | 1.0 FTE, 3 months | ToR |
+| Innovation lead | Sponsor and line manager; owns the UNICEF relationship; presents the recommendation with the Product Owner | About 2 hours a week plus the month 6 presentation | ToR |
+| UNICEF Office of Innovation counterpart | Confirms the joint problem, gives access to the UNICEF channel involved (for verified field data this would be U-Report, UNICEF's messaging platform for young people), names testers on the UNICEF side | 0.2 FTE, 3 months | ToR (partnership to be formalised) |
 | Technical mentor | Code review and architecture guidance; alignment with UNICEF's blockchain standards | 0.1 FTE, 3 months | ToR |
 | Problem owner on the SRC side for the joint problem | Confirms the SRC half of the flow and takes part in the tests | 2 to 3 days in total | ToR section 9, extended to the joint problem |
 | Testers at SRC and UNICEF | One test round each on the joint MVP | Half a day each, 4 to 6 people | ToR (tested with both organisations) |
-| Data protection functions of both organisations | Joint review, especially if the beneficiary-safe credential is chosen | 2 to 3 days each | New; the ToR asks for assessment against both organisations' rules but names no function |
-| Second developer from bench capacity (Netlight or Neuro) | Pairs on the joint MVP so the Product Owner is not the single point of failure and knowledge transfer starts | 0.5 FTE, 3 months | New; the ToR names bench capacity for assignments, not for this phase |
+| Data protection functions of both organisations | Joint review, essential if the beneficiary-safe credential is chosen | 2 to 3 days each | New ask: the ToR asks for assessment against both organisations' rules but names no function |
+| Second developer from bench capacity (Netlight or Neuro) | Pairs with the Product Owner on the joint MVP, so one person is no longer the single point of failure and knowledge transfer starts | 0.5 FTE, 3 months | New ask: the ToR names bench capacity for assignments in general, not for this phase |
 
-Resources as in Horizon A, plus: a shared test environment reachable by UNICEF testers (the web app and relayer hosted somewhere other than a laptop), the AI service on the chosen hosting, and access to the UNICEF channel the joint problem uses. If the joint problem is verified field data or cross-organisation aid tracking, the existing registries and verifier cover most of it; if it is beneficiary-safe digital identity, the identity layer is the starting point and the data protection review is the gate.
+Resources as in Horizon A, plus: a shared test environment reachable by UNICEF testers (the web app and relayer hosted somewhere other than a laptop); the AI service on the chosen hosting; access to the UNICEF channel the joint problem uses. If the joint problem is verified field data or cross-organisation aid tracking, the existing registries and verifier cover most of it. If it is beneficiary-safe digital identity, the identity layer is the starting point and the data protection review is the gate.
 
 ### 6.3 Horizon C: production track after a go (not in the ToR, conditional)
 
-The ToR states that the stream produces tested MVPs and decision material, not production systems, and that if the case is proven, professional partners can take the MVPs into production without restarting. This horizon is therefore a new ask that only exists after a go, and its shape depends on which module gets the go. It is written so that management can see what a yes would commit the organisation to. Bands assume one module first, most likely Verified Messages, for a pilot with the crisis communication group.
+The ToR states that the stream produces tested MVPs and decision material, not production systems, and that if the case is proven, professional partners can take the MVPs into production without restarting. This horizon is therefore a new ask that only exists after a positive decision, and its shape depends on which module gets that decision. It is written so that management can see what a yes would commit the organisation to. The bands assume one module first, most likely Verified Messages, in a pilot with the crisis communication group.
 
 | Role | Responsibility | Effort band | Source |
 | --- | --- | --- | --- |
-| Product owner (continuing) | Backlog, pilot design, acceptance, evidence for the pilot review | 0.5 to 1.0 FTE, 6 months | New |
-| Development team from professional partners (bench capacity or a contract) | Hardening: organisational key management, relayer abuse protection, monitoring, backups, production deployment, accessibility | 2 developers, 1.0 FTE each, 3 to 4 months, then 0.5 FTE for the pilot | New |
-| External security review | Contracts and relayer audit before mainnet or a permissioned network is used | One engagement, 2 to 4 weeks | New |
-| Operations owner (SRC IT or a partner) | Hosts the relayer and web app, holds the gas wallet and the admin key under a procedure, on call during the pilot | 0.2 FTE ongoing | New |
-| Identity and key management owner | Decides how role holders get keys (organisational wallets or the identity layer), onboarding and revocation procedure, the address to person register | 0.2 FTE for set-up, then small | New |
-| Crisis communication group (pilot users) | Uses the module in exercises and, if agreed, in a real incident; feedback | 2 to 4 people, a few hours a month | ToR names the group as the problem owner; the pilot is new |
-| Communications function | Publishes how the public can verify a message; the short code convention; the verifier's public address | 2 to 3 days | New |
-| Data protection function | Signs off the production data model and the retention rules | 2 to 3 days | New |
-| Responsible AI reviewer | Signs off the AI tasks on the chosen hosting | 1 to 2 days | New |
-| Legal | Terms for the public verifier, liability for revoked messages, White Flag questions if that module is included | 2 to 3 days | New |
+| Product owner (continuing) | Backlog, pilot design, acceptance, evidence for the pilot review | 0.5 to 1.0 FTE, 6 months | New ask |
+| Development team from professional partners (bench capacity or a contract) | Hardening: organisational key management, relayer abuse protection, monitoring, backups, production deployment, accessibility | 2 developers at 1.0 FTE for 3 to 4 months, then 0.5 FTE during the pilot | New ask |
+| External security review | Independent audit of the contracts and relayer before a real network is used | One engagement, 2 to 4 weeks | New ask |
+| Operations owner (SRC IT or a partner) | Hosts the relayer and web app, holds the fee wallet and the admin key under a written procedure, on call during the pilot | 0.2 FTE ongoing | New ask |
+| Identity and key management owner | Decides how role holders get keys (organisational wallets or the identity layer), the onboarding and revocation procedure, the address to person register | 0.2 FTE for set-up, then small | New ask |
+| Crisis communication group (pilot users) | Uses the module in exercises and, if agreed, in a real incident; feedback | 2 to 4 people, a few hours a month | The ToR names the group as the problem owner; the pilot is new |
+| Communications function | Publishes how the public can verify a message, the short code convention, the verifier's public address | 2 to 3 days | New ask |
+| Data protection function | Signs off the production data model and the retention rules | 2 to 3 days | New ask |
+| Responsible AI reviewer | Signs off the AI features on the chosen hosting | 1 to 2 days | New ask |
+| Legal | Terms for the public verifier, liability for revoked messages, White Flag questions if that module is included | 2 to 3 days | New ask |
 
-Resources: a production or permissioned network decision (a public layer 2 mainnet needs a funded gas wallet; the footprint counter gives the expected order of magnitude), hosting for the relayer and web app with monitoring, the sovereign or self-hosted AI service, an incident procedure. The environmental counter continues in production and gives the per-message footprint the organisation can publish.
+Resources: a decision between a public network (which needs a funded fee wallet; the counter gives the expected order of magnitude per message) and a permissioned network run by known parties; hosting for the relayer and web app with monitoring; the sovereign or self-hosted AI service; an incident procedure. The environmental counter continues in production and gives the per-message footprint the organisation can publish.
 
 ### 6.4 What SRC needs to put in place, from the ToR, with status
 
@@ -335,41 +388,41 @@ Resources: a production or permissioned network decision (a public layer 2 mainn
 | --- | --- |
 | Management approval of the placement | Given; the stream is running |
 | Technical mentor | Enclave committed; Neuro and Netlight to confirm. Neuro cannot be approached during the FIRSTBLOCK-ATHON |
-| Problem owners for each problem in section 2 | Not yet named; the single largest blocker for criteria 1, 3 and 7 |
-| Tools and environment: deployment platform and AI hosting | Pending; the prototype uses a public test network, a laptop and the Anthropic API through a swappable provider |
+| Problem owners for each problem | Not yet named. This is the single largest blocker for problem fit, comparison and operational readiness |
+| Tools and environment: deployment platform and AI hosting | Pending. The prototype uses a public test network, a laptop and the Anthropic API behind a swappable interface |
 | Working agreement | In place as the placement runs |
-| UNICEF partnership formalised by month 3 | Pending; determines whether Phase 2 builds a joint MVP or writes an assessment |
+| UNICEF partnership formalised by month 3 | Pending. Determines whether Phase 2 builds a joint MVP or writes an assessment |
 | FIRSTBLOCK-ATHON support package | To confirm |
 
-## 7. Roadmap and gates
+## 7. Roadmap and decision points
 
-| When | What | Gate |
+| When | What | Decision point |
 | --- | --- | --- |
-| Now to month 3 | Horizon A: problem owners named, two field tests run, comparison blanks filled, data protection and responsible AI reviews, scores revised, interim validation report | Phase 1 go or no-go per entry, taken by the Innovation lead with management on the seven criteria. Possible outcomes per entry: continue into Phase 2 or a pilot, park with the conditions to reopen, drop |
-| Month 3 | UNICEF partnership formalised or not | Decides between the ToR's ideal scenario (joint MVP) and minimum scenario (written assessment and plan) |
-| Months 4 to 5 | Horizon B: joint MVP built on the shared infrastructure, tested with both organisations; MVP #1 refined on field test feedback | Test results from both organisations; comparative assessment |
+| Now to month 3 | Horizon A: problem owners named, two field tests run, comparison tables filled, data protection and responsible AI reviews, scores revised, interim validation report | Phase 1 go or no-go per problem, taken by the Innovation lead with management on the seven criteria. Possible outcomes per problem: continue into Phase 2 or a pilot; park with the conditions to reopen; drop |
+| Month 3 | UNICEF partnership formalised or not | Decides between the ToR's ideal scenario (a joint MVP) and its minimum scenario (a written assessment and plan) |
+| Months 4 to 5 | Horizon B: joint MVP built on the shared infrastructure and tested with both organisations; the first MVP refined on field test feedback | Test results from both organisations; comparative assessment |
 | Month 6 | Evidence consolidated; final recommendation to the Innovation lead, management and the UNICEF counterpart; handover documentation | Final go or no-go on blockchain as an SRC work stream, with conditions |
 | After month 6, only on a go | Horizon C: hardening, security review, pilot with the crisis communication group on one module | Pilot review after 3 months of use: keep, extend to a second module, or stop |
 
-Conditions under which this document would recommend a no-go at month 3 for a given entry: the problem owner does not confirm the problem or the fit; the organisation's own numbers show the conventional process is fast and trusted enough; the data protection or legal review finds a public record unacceptable for that problem; or no owner can be found for key management. Conditions that would reopen a no-go later: a change in any of those four.
+Conditions under which this document would recommend a no-go at month 3 for a given problem: the problem owner does not confirm the problem or the fit; the organisation's own numbers show today's process is fast and trusted enough; the data protection or legal review finds a public record unacceptable for that problem; or no owner can be found for key management. Conditions that would reopen a no-go later: a change in any of those four.
 
 ## 8. Risks and open decisions
 
-| Risk or decision | Effect if unresolved | Mitigation or who decides |
+| Risk or decision | Effect if unresolved | Mitigation, or who decides |
 | --- | --- | --- |
-| Problem owners not named | Criteria 1, 3 and 7 cannot move; the go or no-go rests on the builder's evidence alone | Innovation lead with management, in Horizon A |
-| AI hosting undecided | The prototype's provider processes texts outside Sweden; blocks any pilot | Innovation lead; the provider interface makes the switch a configuration change |
-| Single key holds every role on the test network | Demonstrations, not operations; real role separation untested with real people | Key management owner; field tests use separate keys per participant |
-| Neuro sandbox wallet unfunded; Neuro unreachable during the FIRSTBLOCK-ATHON | The token form of the comparison track stays blocked; the vault limit question stays open | Raise both with Neuro after the event |
-| Public RPC limits | Slow role holder scans, occasional retries | A paid RPC endpoint or SRC's own node in any hosted environment |
-| One person built everything | Knowledge concentrated; handover documented but untested by another engineer | A second developer in Horizon B; the handover document to be walked through with the mentor |
-| Sequencer power assumption unsourced | The energy estimate could be challenged on that one figure | Labelled as an assumption; replace when a published figure exists; the gas figures stand regardless |
-| Public protection records could be misused | Core question for 2.3 | Legal and neutrality review before any test with real sites |
-| Test network only | Fees, finality and availability differ from a production network | A production network decision only in Horizon C, after the security review |
+| Problem owners not named | Problem fit, comparison and operational readiness cannot move; the go or no-go would rest on the builder's evidence alone | Innovation lead with management, in Horizon A |
+| AI hosting undecided | The prototype's provider processes texts outside Sweden; this blocks any pilot | Innovation lead; the provider interface makes the switch a configuration change |
+| One key holds every role on the test network | Demonstrations, not operations; real separation of roles between real people is untested | Key management owner; the field tests use a separate key per participant |
+| Neuro sandbox wallet unfunded; Neuro unreachable during the FIRSTBLOCK-ATHON | The token form of the comparison stays blocked; the storage limit question stays open | Raise both with Neuro after the hackathon |
+| Free public network access point is rate limited | Slow role holder scans, occasional retries on the dashboard | A paid access point or SRC's own node in any hosted environment |
+| One person built everything | Knowledge concentrated; the handover document exists but no other engineer has followed it | A second developer in Horizon B; walk through the handover with the mentor |
+| Sequencer power assumption unsourced | The energy estimate could be challenged on that one figure | Labelled as an assumption; replace when a published figure exists; the gas measurements stand regardless |
+| Public protection records could be misused | The core question for protection of sites and personnel | Legal and neutrality review before any test with real sites |
+| Test network only | Fees, finality and availability differ on a real network | A network decision only in Horizon C, after the security review |
 
 ## 9. Annexes
 
-### 9.1 Deployed contracts (Base Sepolia, chain 84532, deployment block 47211535)
+### 9.1 Deployed contracts (Base Sepolia test network, chain 84532, deployment block 47211535)
 
 | Contract | Address |
 | --- | --- |
@@ -380,7 +433,7 @@ Conditions under which this document would recommend a no-go at month 3 for a gi
 | SupplyTrailRegistry | `0x5927ea1D50b682C7De588FA0de59e5E07998B891` |
 | WhiteFlagRegistry | `0xE5bb79333aaf3F88cB6BE9178d04AC77940386Fa` |
 
-Admin and relayer address: `0x1572e983a3DB16beA25429BC013b0a4c9E2B1817`. All six contracts are source verified on the public explorer.
+Admin and relayer address: `0x1572e983a3DB16beA25429BC013b0a4c9E2B1817`. All six contracts have their source code verified on the public explorer.
 
 ### 9.2 Running the platform
 
@@ -390,7 +443,7 @@ From the repository root, once:
 corepack pnpm install
 ```
 
-Relayer, in `packages/relayer` (identity settings from `packages/identity/.env`; set `IDENTITY_PROVIDER=neuro` in the shell to use the sandbox):
+Relayer, in `packages/relayer` (identity settings come from `packages/identity/.env`; set `IDENTITY_PROVIDER=neuro` in the shell to use the Neuro sandbox):
 
 ```bash
 corepack pnpm dev
@@ -402,31 +455,43 @@ Web app, in `apps/web`:
 corepack pnpm dev --port 3100
 ```
 
-Then open `http://localhost:3100`. Tests: `forge test` in `packages/contracts`, `corepack pnpm test` in each other package. Footprint rescan after transactions sent outside the relayer: `corepack pnpm sync-footprint` in `packages/relayer`. Full operations detail in `docs/handover.md`; the twenty-minute demo script in `README.md`.
+Then open `http://localhost:3100`. Tests: `forge test` in `packages/contracts`, `corepack pnpm test` in each other package. Environmental counter rescan after transactions sent outside the relayer: `corepack pnpm sync-footprint` in `packages/relayer`. Full operations detail in `docs/handover.md`; the twenty-minute demonstration script in `README.md`.
 
 ### 9.3 Document map
 
 | Document | Answers |
 | --- | --- |
-| `README.md` | What it is, how to run it, the demo script |
+| `README.md` | What it is, how to run it, the demonstration script |
 | `docs/product.md` | Scope, conventions, modules, what is beyond the ToR |
 | `docs/mvp-report.md` | Every data protection and humanitarian principles decision, footprint assumptions, criteria evidence, score table |
-| `docs/comparison.md` | Criterion 3 per module, Neuro comparison track, blank tables for the owners |
-| `docs/field-test.md` | The two usability tests, forms, pass rule |
+| `docs/comparison.md` | Comparison with conventional alternatives per problem, the Neuro comparison, blank tables for the owners |
+| `docs/field-test.md` | The two usability tests, observation forms, pass rule |
 | `docs/handover.md` | Environment, addresses, roles, data locations, known limits |
-| `docs/progress.md` | The log: done, next, open questions, every transaction hash |
+| `docs/progress.md` | The log: done, next, open questions, every transaction identifier |
 | `docs/proposal.md` | This document |
 
 ### 9.4 Glossary
 
-- Ledger, chain: the public network where records are anchored. Base Sepolia is a test network of Base, a layer 2 on Ethereum; nothing on it has monetary value.
-- Hash: a fixed-length fingerprint of a text or document. The same input always gives the same hash; a changed character gives a different one; the input cannot be recovered from it.
-- Anchoring: writing a hash and a time stamp on the ledger so that anyone can later prove the document existed unchanged at that time.
-- Gas: the unit in which a network charges for a transaction; the footprint counter converts it into an energy estimate.
+- Anchoring: writing a fingerprint and a time stamp on the ledger so that anyone can later prove the document existed unchanged at that time.
+- Append-only: a record to which entries can only be added, never changed or removed.
+- Bench capacity: consultants between paid assignments whose employer (Netlight, Neuro) makes their time available to SRC.
+- FIRSTBLOCK-ATHON: the Red Cross blockchain hackathon and mentoring programme that produced the problems the ToR builds on and offers a three-month support package for the first MVP.
+- FTE: full-time equivalent; 0.5 FTE is half of one person's working time.
+- Gas: the unit in which a blockchain charges for the work a transaction takes; the counter converts it to an energy estimate.
+- Go or no-go: the decision, per problem and at the end of each phase, to continue, park or stop.
+- Hash, fingerprint: a fixed-length code computed from a text. Same text, same code; one changed character, a different code; the text cannot be recovered from the code.
+- Key, address: a pair of a private key (held in the browser, never shared) and a public address derived from it; the address is the identity the ledger knows.
+- Layer 2: a network that processes transactions cheaply and periodically writes a compressed summary to Ethereum, inheriting its security. Base is one.
+- Ledger, chain: the shared public record where entries are anchored and cannot be altered afterwards.
+- Legal identity: a verified identity of a person or organisation in Neuro's platform, able to make legally binding signatures.
 - Meta transaction: a transaction signed by the user but submitted and paid for by someone else (the relayer), with the network checking the user's signature.
-- Role: a permission recorded on the ledger against an address; five exist in this platform.
-- Key, address: a key pair held in the browser; the address derived from it is the identity the ledger knows.
-- Legal identity: a verified identity of a person or organisation in the identity layer (Neuro), able to make legally binding signatures.
-- Relayer: the server SRC runs that pays gas, indexes off-chain data and serves the verifier.
+- MVP: minimum viable product, the smallest working version of a product that can be tested with real users.
+- Proof of stake: the way Ethereum has secured itself since 2022, replacing energy-intensive mining.
+- Public explorer: a website (Basescan for Base) where anyone can look up any transaction and any contract on the network.
 - Public verifier: the screen anyone can use, without login, to check a record.
-- Suggestion label: the mark on every AI output stating it is a suggestion and that nothing is recorded until a person confirms.
+- Relayer: the server SRC runs that pays fees, keeps the readable half of records and serves the verifier.
+- Role: a permission recorded on the ledger against an address; five exist in this platform.
+- Sandbox: a provider's test environment; Neuro's sandbox is where the identity layer was tested.
+- Smart contract: a program stored on the ledger whose code anyone can read and whose rules the network enforces.
+- Suggestion label: the mark on every AI output stating that it is a suggestion and that nothing is recorded until a person confirms.
+- Test network: a copy of a real blockchain for testing, where the currency has no value.
