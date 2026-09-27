@@ -5,7 +5,7 @@ import {FaltkedjaModule} from "./FaltkedjaModule.sol";
 import {RoleIds} from "./RoleIds.sol";
 
 /// @title WhiteFlagRegistry
-/// @notice White Flag Register (ToR 2.3). Protected status and notifications for sites,
+/// @notice White Flag Register (for the problem of protection of sites and personnel). Protected status and notifications for sites,
 /// teams and convoys on a shared ledger that third parties can verify without trusting a
 /// single intermediary. This is an entry point compatible with the Japanese Red Cross
 /// White Flag Protocol, not a reimplementation: `externalRef` carries the protocol's own

@@ -1,5 +1,5 @@
 "use client";
-// Cash Trail tab (ToR 2.2). Programme staff open a distribution and record the financial
+// Cash Trail tab (for the problem of cash and voucher assistance). Programme staff open a distribution and record the financial
 // service provider step; the partner society records partner and recipient steps. Each
 // step is prepared off-chain by the relayer (recipient records go to the identity vault),
 // confirmed in the dialog, signed in the browser and anchored by the relayer. The timeline

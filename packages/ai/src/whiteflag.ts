@@ -1,4 +1,4 @@
-// AI task for the White Flag Register (ToR 2.3): check a protection notification text
+// AI task for the White Flag Register (for the problem of protection of sites and personnel): check a protection notification text
 // against what the ToR says such a record must do. It must say what is protected (a
 // site, team or convoy), from when and until when, and on what basis; it must be
 // verifiable by a third party without trusting SRC; and it must hold up against the

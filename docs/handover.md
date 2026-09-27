@@ -127,7 +127,7 @@ Host, account and key ids are in `packages/identity/.env`. The provider uses onl
 - The public RPC rate limits bursts; the admin dashboard's role holder scan may need one retry on first load.
 - The energy estimate rests on stated working assumptions, to be replaced with current published figures before any go or no-go.
 - The AI provider is the Anthropic API until SRC decides on hosting (sovereign cloud or self-hosted).
-- The comparison track on Neuro (same cash flow on Neuro's state machines and tokens, for criterion 3) was not started.
+- The comparison track on Neuro (same cash flow on Neuro's state machines and tokens, for the comparison with conventional alternatives) was not started.
 
 ## Where to look first
 

@@ -128,7 +128,7 @@ export function AdminTab() {
                       <Link href="/portfolio" className="no-underline">
                         <span className="font-mono text-xs font-medium text-accent-text">{e.id}</span> <span className="font-medium text-ink">{e.title}</span>
                       </Link>
-                      <div className="mt-0.5 text-xs text-muted">{e.torRef ? `Ref ${e.torRef}` : "new entry"} · {e.status}</div>
+                      <div className="mt-0.5 text-xs text-muted">{e.torRef ? "From the Terms of Reference" : "New problem"} · {e.status}</div>
                     </td>
                     {CRITERIA.map((c) => (
                       <td key={c} className="px-2 py-3 text-center">

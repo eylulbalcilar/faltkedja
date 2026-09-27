@@ -1,10 +1,10 @@
 # Comparison with conventional alternatives
 
-Criterion 3 of the seven. This document puts, for each of the four built modules, the process as the Terms of Reference describe it today next to what the prototype does, lists what this repository has measured, sets a conventional alternative against it, and leaves the measurements only the problem owner can make as blank rows. Written 2026-09-24; the blanks are to be filled with the problem owners once they are named. Nothing here claims more than the Terms of Reference say about today or more than the prototype has demonstrated.
+The comparison with conventional alternatives, one of the seven criteria. This document puts, for each of the four built modules, the process as the Terms of Reference describe it today next to what the prototype does, lists what this repository has measured, sets a conventional alternative against it, and leaves the measurements only the problem owner can make as blank rows. Written 2026-09-24; the blanks are to be filled with the problem owners once they are named. Nothing here claims more than the Terms of Reference say about today or more than the prototype has demonstrated.
 
 How to read the measured figures: every ledger figure comes from Base Sepolia transactions listed in `docs/progress.md`; durations are what the web app showed during the demonstrations and the rehearsal of 2026-09-24; energy figures are estimates under the assumptions in the MVP report.
 
-## 1. Verified crisis communication (2.1)
+## Verified crisis communication
 
 **Today, as the Terms of Reference describe it.** Official messages circulate on social media and messaging apps next to rumours, scams and disinformation. There is no way to prove, at the moment of reading, that a message is authentic and unaltered, and no way to revoke a message that has been spoofed.
 
@@ -42,7 +42,7 @@ How to read the measured figures: every ledger figure comes from Base Sepolia tr
 | Share of messages that go out through a channel a reader can verify today | | percent | crisis communication group |
 | Whether the publish flow fits how the group works in a live crisis | | yes or no, with notes | crisis communication group, usability test |
 
-## 2. Cash and voucher assistance (2.2)
+## Cash and voucher assistance
 
 **Today, as the Terms of Reference describe it.** Distribution runs through multiple intermediaries (financial service providers, partner societies, local agents) and the chain from donor to recipient is reconstructed afterwards from separate systems and reports. Reconciliation is slow, audit trails are partial, leakage is hard to detect, and donors ask for proof that funds reached the intended people.
 
@@ -107,7 +107,7 @@ Three steps in 61 seconds end to end, against 10 to 20 seconds per step on the l
 | Leakage or duplicate cases found per year, and how they were found | | count, method | finance |
 | Steps per distribution and parties involved in a real programme | | count | programme |
 
-## 3. Protection of sites and personnel (2.3)
+## Protection of sites and personnel
 
 **Today, as the Terms of Reference describe it.** A hospital, shelter or convoy is protected by the emblem and by notifications sent to parties through channels that are slow, unverifiable and easy to dispute. There is no shared, tamper-proof record that a location or team is under protection at a given time, and no way for a third party to check it independently.
 
@@ -142,7 +142,7 @@ Three steps in 61 seconds end to end, against 10 to 20 seconds per step on the l
 | Whether the record and the text meet the Movement's neutrality and legal requirements | | review outcome | legal, responsible AI reviewer |
 | What the White Flag Protocol team needs from a National Society entry point | | list | White Flag Protocol contact |
 
-## 4. Supply distribution (2.4)
+## Supply distribution
 
 **Today, as the Terms of Reference describe it.** Items move from warehouses through partners to distribution points, and their status is tracked in spreadsheets, paper and separate partner systems. Stock and delivery data arrive late and disagree, so it is hard to know what reached where, what is missing and what was diverted.
 
@@ -186,4 +186,4 @@ Three steps in 61 seconds end to end, against 10 to 20 seconds per step on the l
 | Protection of sites and personnel | slow, unverifiable, disputable notifications | ledger record with legal identity signature, status at any moment | timings, third-party signature check, text check | notification lead time, legal and neutrality review |
 | Supply distribution | spreadsheets, paper, disagreeing partner data | two-party custody record, planned versus actual | timings, gas, two-party transfers | data delay, disagreement share, field usability |
 
-What the prototype cannot show on its own: how long the conventional processes take today. Those numbers exist only inside the organisation, which is why every module ends with a blank table and a named function to fill it. Until they are filled, criterion 3 stays at its current score for the four built entries.
+What the prototype cannot show on its own: how long the conventional processes take today. Those numbers exist only inside the organisation, which is why every module ends with a blank table and a named function to fill it. Until they are filled, the comparison with conventional alternatives stays at its current score for the four built entries.

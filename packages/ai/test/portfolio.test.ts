@@ -12,9 +12,9 @@ import {
 } from "../src/index";
 
 const entry: PortfolioEntryInput = {
-  id: "P-2.1",
+  id: "crisis-communication",
   title: "Verified crisis communication",
-  torRef: "2.1",
+  torRef: "Crisis communication problem in the Terms of Reference",
   description: "People cannot tell whether a message that claims to come from the Red Cross is real.",
   owner: "",
   hypothesis: "Signed messages anchored on a public ledger can be verified without contacting SRC.",
@@ -36,7 +36,7 @@ describe("portfolio tasks", () => {
 
   it("excludes the candidate itself from the existing entries", async () => {
     const provider = new MockAiProvider();
-    await findSimilarEntries(provider, { entry, existing: [entry, { ...entry, id: "P-2.2", title: "CVA transparency" }] });
+    await findSimilarEntries(provider, { entry, existing: [entry, { ...entry, id: "cash-assistance", title: "CVA transparency" }] });
     const user = provider.calls[0].user;
     expect(user.split("Verified crisis communication").length - 1).toBe(1);
     expect(user).toContain("CVA transparency");
@@ -60,7 +60,7 @@ describe("pro bono and reporting tasks", () => {
     const provider = new MockAiProvider();
     const result = await draftWeeklyUpdate(provider, {
       progress: "## Done\n- step 1",
-      data: { asOf: "2026-09-24", footprint: { count: 3, totalGasUsed: "1000", totalFeeWei: "5" }, portfolio: [{ id: "P-2.1", title: "x", status: "testing", goNoGo: "pending", scored: false }], proBono: { assignments: 1, inProgress: 1, done: 0, hoursDelivered: 0, professionals: 1 } },
+      data: { asOf: "2026-09-24", footprint: { count: 3, totalGasUsed: "1000", totalFeeWei: "5" }, portfolio: [{ id: "crisis-communication", title: "x", status: "testing", goNoGo: "pending", scored: false }], proBono: { assignments: 1, inProgress: 1, done: 0, hoursDelivered: 0, professionals: 1 } },
       periodLabel: "week 39",
     });
     expect(result.content.title).toBe("Mock weekly update");

@@ -1,4 +1,4 @@
-// White Flag Register tab (ToR 2.3): register, check at a time, withdraw, AI text check.
+// White Flag Register tab (for the problem of protection of sites and personnel): register, check at a time, withdraw, AI text check.
 import { ModulePage } from "@/components/ModulePage";
 import { WhiteFlagTab } from "@/components/WhiteFlagTab";
 import { findModule } from "@/lib/modules";

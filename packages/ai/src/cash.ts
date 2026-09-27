@@ -1,4 +1,4 @@
-// AI tasks for Cash Trail (ToR 2.2): anomaly detection on the flow (duplicates, unusual
+// AI tasks for Cash Trail (for the problem of cash and voucher assistance): anomaly detection on the flow (duplicates, unusual
 // routing, delays), a donor-ready report, and natural language questions over the
 // distributions. The model only ever sees what the ledger and the public index show:
 // step types, actors as addresses, amounts, times and public step detail. Never a

@@ -5,7 +5,7 @@ import {FaltkedjaModule} from "./FaltkedjaModule.sol";
 import {RoleIds} from "./RoleIds.sol";
 
 /// @title SupplyTrailRegistry
-/// @notice Supply Trail (ToR 2.4). A shared, append-only record of custody transfers for
+/// @notice Supply Trail (for the problem of supply distribution). A shared, append-only record of custody transfers for
 /// supply items moving from warehouses through partners to distribution points. A transfer
 /// takes two steps, hand over and accept, so both parties confirm it. Locations are
 /// warehouses and distribution points, stored as hashes; individuals are never located.

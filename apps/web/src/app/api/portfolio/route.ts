@@ -8,7 +8,7 @@ import { collection } from "@/lib/store";
 const entrySchema = z.object({
   id: z.string().min(1).max(32),
   title: z.string().min(1).max(200),
-  torRef: z.string().max(16),
+  torRef: z.string().max(120),
   description: z.string().max(4000),
   owner: z.string().max(200),
   hypothesis: z.string().max(4000),

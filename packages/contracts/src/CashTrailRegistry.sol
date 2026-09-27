@@ -5,7 +5,7 @@ import {FaltkedjaModule} from "./FaltkedjaModule.sol";
 import {RoleIds} from "./RoleIds.sol";
 
 /// @title CashTrailRegistry
-/// @notice Cash Trail (ToR 2.2). Each step of a cash distribution, from allocation through
+/// @notice Cash Trail (for the problem of cash and voucher assistance). Each step of a cash distribution, from allocation through
 /// the financial service provider and the partner society to the recipient, is recorded
 /// as a tamper-proof, time-stamped event. Recipient identity stays off-chain: a recipient
 /// step carries only the hash of the off-chain record, never a name or account.

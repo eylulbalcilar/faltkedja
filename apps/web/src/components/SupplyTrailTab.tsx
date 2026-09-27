@@ -1,5 +1,5 @@
 "use client";
-// Supply Trail tab (ToR 2.4). Logistics registers an item with its planned route; the
+// Supply Trail tab (for the problem of supply distribution). Logistics registers an item with its planned route; the
 // current custodian hands it over to a logistics or partner society address at a named
 // location; the receiver accepts, or the custodian cancels. Every write goes through the
 // confirm dialog, browser signature and relayer. The timeline reads the ledger merged

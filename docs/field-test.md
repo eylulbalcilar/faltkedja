@@ -1,8 +1,8 @@
 # Field test protocol
 
-Two usability tests, one for Verified Messages and one for Supply Trail, written so that a facilitator can run them without the Product Owner and record results that feed criterion 1 (problem fit), criterion 7 (operational readiness) and the blank rows in `docs/comparison.md`. Each test fits in one hour with one participant. Test data only: no real messages, distributions, items or people.
+Two usability tests, one for Verified Messages and one for Supply Trail, written so that a facilitator can run them without the Product Owner and record results that feed the problem fit and operational readiness criteria and the blank rows in `docs/comparison.md`. Each test fits in one hour with one participant. Test data only: no real messages, distributions, items or people.
 
-What the Terms of Reference ask these tests to answer: for 2.1, whether the process fits how the crisis communication group actually works and how it behaves offline and on low bandwidth; for 2.4, whether multi-party custody tracking is simpler than existing tracking for field staff.
+What the Terms of Reference ask these tests to answer: for verified crisis communication, whether the process fits how the crisis communication group actually works and how it behaves offline and on low bandwidth; for supply distribution, whether multi-party custody tracking is simpler than existing tracking for field staff.
 
 ## Common setup
 
@@ -18,25 +18,25 @@ What the Terms of Reference ask these tests to answer: for 2.1, whether the proc
 
 **Scenario read aloud.** "A shelter opens tonight. You need to send the official notice, make sure the public can check it is genuine, and later withdraw it because the address changes."
 
-| # | Task | Done when | Target time |
+| Task | What the participant does | Done when | Target time |
 | --- | --- | --- | --- |
-| A1 | Publish the message "Shelter opens 18:00 at Storgatan school, bring ID." | The three steps show recorded on-chain and a short code is visible | 2 min |
-| A2 | Read the short code aloud to the facilitator, who types it on the verifier on the other device | The verifier shows the official text | 1 min |
-| A3 | The facilitator pastes the text with one changed word | The participant explains why the verifier says not found | 1 min |
-| A4 | Ask the AI to check a suspicious message the facilitator hands over on paper | The participant says what the verdict means and that it is a suggestion | 2 min |
-| A5 | Revoke the message | The verifier shows revoked with both times | 1 min |
-| A6 | Low bandwidth: the facilitator switches the participant's device to a throttled connection and asks for one more publish | The publish completes or the participant can say what state it is in | 3 min |
+| Publish | Publish the message "Shelter opens 18:00 at Storgatan school, bring ID." | The three steps show recorded on-chain and a short code is visible | 2 min |
+| Short code | Read the short code aloud to the facilitator, who types it on the verifier on the other device | The verifier shows the official text | 1 min |
+| Changed word | The facilitator pastes the text with one changed word | The participant explains why the verifier says not found | 1 min |
+| AI check | Ask the AI to check a suspicious message the facilitator hands over on paper | The participant says what the verdict means and that it is a suggestion | 2 min |
+| Revoke | Revoke the message | The verifier shows revoked with both times | 1 min |
+| Low bandwidth | Low bandwidth: the facilitator switches the participant's device to a throttled connection and asks for one more publish | The publish completes or the participant can say what state it is in | 3 min |
 
 **Observation form, one row per task.**
 
 | Task | Time | Completed without help | Help requested (what) | Errors or hesitations | Participant's words |
 | --- | --- | --- | --- | --- | --- |
-| A1 | | | | | |
-| A2 | | | | | |
-| A3 | | | | | |
-| A4 | | | | | |
-| A5 | | | | | |
-| A6 | | | | | |
+| Publish | | | | | |
+| Short code | | | | | |
+| Changed word | | | | | |
+| AI check | | | | | |
+| Revoke | | | | | |
+| Low bandwidth | | | | | |
 
 **Questions after the tasks.** Ask, write the answer down, do not lead.
 
@@ -52,27 +52,27 @@ What the Terms of Reference ask these tests to answer: for 2.1, whether the proc
 
 **Scenario read aloud.** "Two hundred hygiene kits leave the warehouse for a partner and then a distribution point. Record the journey so that anyone can see where the kits are."
 
-| # | Task | Done when | Target time |
+| Task | What the participant does | Done when | Target time |
 | --- | --- | --- | --- |
-| B1 | Register the item: reference, description, quantity 200, route Warehouse Stockholm then Distribution point A | The item shows in the list with its route | 2 min |
-| B2 | Hand the item over to the partner's address at Warehouse Stockholm (the facilitator shows the address on the second device) | The transfer shows as pending | 2 min |
-| B3 | The partner accepts on the second device | The transfer shows as accepted with the location | 1 min |
-| B4 | The partner hands onward to the participant at Distribution point A; the participant accepts | Two accepted transfers in the timeline | 3 min |
-| B5 | On the verifier, the facilitator looks the item up by reference | The participant explains what a third party can and cannot see | 1 min |
-| B6 | Ask the AI to compare plan and actual | The participant says what the result means and that it is a suggestion | 1 min |
-| B7 | Start a hand over, then cancel it | The pending transfer disappears and the history keeps the cancellation | 2 min |
+| Register | Register the item: reference, description, quantity 200, route Warehouse Stockholm then Distribution point A | The item shows in the list with its route | 2 min |
+| Hand over | Hand the item over to the partner's address at Warehouse Stockholm (the facilitator shows the address on the second device) | The transfer shows as pending | 2 min |
+| Partner accepts | The partner accepts on the second device | The transfer shows as accepted with the location | 1 min |
+| Onward and accept | The partner hands onward to the participant at Distribution point A; the participant accepts | Two accepted transfers in the timeline | 3 min |
+| Verifier lookup | On the verifier, the facilitator looks the item up by reference | The participant explains what a third party can and cannot see | 1 min |
+| Plan versus actual | Ask the AI to compare plan and actual | The participant says what the result means and that it is a suggestion | 1 min |
+| Cancel | Start a hand over, then cancel it | The pending transfer disappears and the history keeps the cancellation | 2 min |
 
 **Observation form, one row per task.**
 
 | Task | Time | Completed without help | Help requested (what) | Errors or hesitations | Participant's words |
 | --- | --- | --- | --- | --- | --- |
-| B1 | | | | | |
-| B2 | | | | | |
-| B3 | | | | | |
-| B4 | | | | | |
-| B5 | | | | | |
-| B6 | | | | | |
-| B7 | | | | | |
+| Register | | | | | |
+| Hand over | | | | | |
+| Partner accepts | | | | | |
+| Onward and accept | | | | | |
+| Verifier lookup | | | | | |
+| Plan versus actual | | | | | |
+| Cancel | | | | | |
 
 **Questions after the tasks.**
 
@@ -91,4 +91,4 @@ For each task: completed without help, completed with help, or not completed; an
 - Task times and completion into `docs/comparison.md`, the "to be measured with the problem owner" tables, with the date and the participant's role.
 - Answers to questions 1 and 3 into the same tables' today columns where they give a number.
 - Anything that stopped a participant into `docs/progress.md` as an open question, and into the portfolio entry's notes.
-- The criterion 1 and 7 scores on the Portfolio tab, revised by the Product Owner with the problem owner, saved with a signed write.
+- The problem fit and operational readiness scores on the Portfolio tab, revised by the Product Owner with the problem owner, saved with a signed write.

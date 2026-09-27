@@ -103,7 +103,7 @@ function documentPassages(): Passage[] {
       id: `portfolio:${i + 1}`,
       source: "Problem portfolio",
       heading: `${e.id} ${e.title}`,
-      text: `ToR ${e.torRef || "none"}. Owner: ${e.owner || "not named"}. Status ${e.status}, ${e.goNoGo.replace("_", " ")}, priority ${e.priority}. ${e.description} Hypothesis: ${e.hypothesis} MVP scope: ${e.mvpScope} Notes: ${e.notes}`,
+      text: `${e.torRef ? `Terms of Reference problem: ${e.torRef}.` : "New problem, not in the Terms of Reference."} Owner: ${e.owner || "not named"}. Status ${e.status}, ${e.goNoGo.replace("_", " ")}, priority ${e.priority}. ${e.description} Hypothesis: ${e.hypothesis} MVP scope: ${e.mvpScope} Notes: ${e.notes}`,
     }));
   return [...splitMarkdown("tor", readOptionalDoc("tor.md")), ...splitMarkdown("progress", readDoc("progress.md")), ...portfolio];
 }

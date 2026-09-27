@@ -1,4 +1,4 @@
-// AI tasks for Verified Messages (ToR 2.1): flag content that imitates Red Cross
+// AI tasks for Verified Messages (for the problem of verified crisis communication): flag content that imitates Red Cross
 // communication, draft a message from a brief, and suggest translations. The on-chain
 // proof is the only thing that decides whether a message is authentic; the flag is a
 // heuristic to help a reader before or instead of a proof lookup.

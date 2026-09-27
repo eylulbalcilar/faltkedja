@@ -1,5 +1,5 @@
 "use client";
-// White Flag Register tab (ToR 2.3). Programme staff draft a protection notification for
+// White Flag Register tab (for the problem of protection of sites and personnel). Programme staff draft a protection notification for
 // a site, team or convoy, may ask the AI service to check it against the ToR
 // requirements (a suggestion), then register it: the relayer signs the document with
 // the platform's legal identity, the confirm dialog shows what goes on the ledger, the

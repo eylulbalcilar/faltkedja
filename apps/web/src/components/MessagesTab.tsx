@@ -1,5 +1,5 @@
 "use client";
-// Verified Messages tab (ToR 2.1). A communicator writes a message, may ask the AI service
+// Verified Messages tab (for the problem of verified crisis communication). A communicator writes a message, may ask the AI service
 // for a draft, a check or translations (all shown as suggestions), sees the hash and
 // short code the message will get, confirms in the dialog, signs in the browser and the
 // relayer anchors the hash on-chain. Published messages are listed and can be revoked.

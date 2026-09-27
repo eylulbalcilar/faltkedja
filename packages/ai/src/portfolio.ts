@@ -50,7 +50,7 @@ const SYSTEM_BASE = [
 
 function describe(e: PortfolioEntryInput): string {
   return [
-    `Entry ${e.id} (ToR ${e.torRef || "none"}): ${e.title}`,
+    `Entry ${e.id} (${e.torRef ? `Terms of Reference problem: ${e.torRef}` : "new problem"}): ${e.title}`,
     `Description: ${e.description}`,
     `Owner: ${e.owner || "not named"}`,
     `Hypothesis: ${e.hypothesis || "none"}`,

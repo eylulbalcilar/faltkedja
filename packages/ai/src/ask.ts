@@ -7,7 +7,7 @@ import { suggestion, type Suggestion } from "./suggestion";
 import type { AiProvider } from "./types";
 
 export type SourcePassage = {
-  /// Stable id the answer cites, for example "tor:12" or "portfolio:P-2.1".
+  /// Stable id the answer cites, for example "tor:12" or "portfolio:3".
   id: string;
   /// Where the passage comes from, shown to the reader.
   source: string;

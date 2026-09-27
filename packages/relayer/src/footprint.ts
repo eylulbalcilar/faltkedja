@@ -1,5 +1,5 @@
 // Records the gas and fee of every relayed transaction. This is the raw data for the
-// environmental counter (ToR criterion 4): the estimate module turns gas into energy and
+// environmental counter (the environmental footprint criterion): the estimate module turns gas into energy and
 // CO2 figures and the admin dashboard shows them. Persisted to a JSON file so a restart
 // keeps the history; null keeps it in memory for tests. Base is an OP Stack chain, so a
 // receipt also carries the L1 data share (l1GasUsed, l1Fee) when the node reports it.

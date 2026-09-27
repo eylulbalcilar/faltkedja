@@ -1,5 +1,5 @@
 "use client";
-// Problem Portfolio tab. A living registry of the ToR section 2 problems plus new ones,
+// Problem Portfolio tab. A living registry of the problems the Terms of Reference list plus new ones,
 // with the seven criteria scores and the go/no-go status per entry. Reading is open;
 // editing needs the admin role and every save is signed by the browser key. AI can
 // suggest preliminary scores and point out similar entries; the Product Owner decides.
@@ -138,7 +138,7 @@ export function PortfolioTab() {
                 title={e.title}
                 meta={
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span>{e.torRef ? `Ref ${e.torRef}` : "new entry"}</span>
+                    <span>{e.torRef ? "From the Terms of Reference" : "New problem"}</span>
                     <Dots value={averageScore(e)} label="score" />
                   </span>
                 }
@@ -160,7 +160,7 @@ export function PortfolioTab() {
               <Field label="Id">
                 <input value={draft.id} onChange={(e) => set("id", e.target.value)} disabled={!!draft.updatedAt} className="input" />
               </Field>
-              <Field label="Reference">
+              <Field label="Problem in the Terms of Reference (blank for a new problem)">
                 <input value={draft.torRef} onChange={(e) => set("torRef", e.target.value)} className="input" />
               </Field>
               <Field label="Priority (1 highest)">

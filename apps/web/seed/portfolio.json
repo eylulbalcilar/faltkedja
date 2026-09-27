@@ -1,8 +1,8 @@
 [
   {
-    "id": "P-2.1",
+    "id": "crisis-communication",
     "title": "Verified crisis communication",
-    "torRef": "2.1",
+    "torRef": "Verified crisis communication",
     "description": "During a crisis, people cannot tell whether a message that claims to come from the Red Cross is real. Evacuation instructions, shelter locations, water points and health advice circulate on social media and messaging apps next to rumours, scams and deliberate disinformation. The Red Cross has no way to prove, at the moment of reading, that a message is authentic and unaltered, and no way to revoke a message that has been spoofed.",
     "owner": "Crisis communication group (owner to be named)",
     "hypothesis": "Every official message is cryptographically signed by an authorised SRC role and its proof is anchored on a public ledger. Any reader, app or newsroom can verify a message in seconds without contacting SRC. AI classifies incoming content and flags messages that imitate Red Cross communication but carry no valid proof.",
@@ -26,9 +26,9 @@
     "updatedAt": "2026-09-24T00:00:00.000Z"
   },
   {
-    "id": "P-2.2",
+    "id": "cash-assistance",
     "title": "Cash and Voucher Assistance (CVA) transparency",
-    "torRef": "2.2",
+    "torRef": "Cash and voucher assistance transparency",
     "description": "Cash and voucher distribution runs through multiple intermediaries (financial service providers, partner societies, local agents) and the chain from donor to recipient is reconstructed afterwards from separate systems and reports. Reconciliation is slow, audit trails are partial, leakage is hard to detect, and donors ask for proof that funds reached the intended people.",
     "owner": "To be named",
     "hypothesis": "Each distribution step is recorded as a tamper-proof, time-stamped event visible to authorised parties, so the full chain from allocation to receipt is traceable in real time. AI runs anomaly detection on the flow and produces donor-ready reporting automatically. Recipient identity stays off-chain and protected.",
@@ -50,9 +50,9 @@
     "updatedAt": "2026-09-24T00:00:00.000Z"
   },
   {
-    "id": "P-2.3",
+    "id": "site-protection",
     "title": "Digital protection of humanitarian sites and personnel (White Flag Protocol)",
-    "torRef": "2.3",
+    "torRef": "Digital protection of humanitarian sites and personnel",
     "description": "In conflict, a hospital, shelter or convoy is protected by the emblem and by notifications sent to parties through channels that are slow, unverifiable and easy to dispute. There is no shared, tamper-proof record that a location or team is under protection at a given time, and no way for a third party to check it independently.",
     "owner": "To be named",
     "hypothesis": "Protected status and notifications are registered on a shared ledger that parties can verify without trusting a single intermediary. The Japanese Red Cross is developing this as the White Flag Protocol; SRC can contribute to and test it rather than build from scratch.",
@@ -74,9 +74,9 @@
     "updatedAt": "2026-09-24T00:00:00.000Z"
   },
   {
-    "id": "P-2.4",
+    "id": "supply-distribution",
     "title": "Supply distribution management",
-    "torRef": "2.4",
+    "torRef": "Supply distribution management",
     "description": "Supply items (kits, boxes, medical supplies) move from warehouses through partners to distribution points, and their status is tracked in spreadsheets, paper and separate partner systems. Stock and delivery data arrive late and disagree, so it is hard to know what reached where, what is missing and what was diverted.",
     "owner": "To be named",
     "hypothesis": "A shared, append-only record of custody transfers across organisations, with AI forecasting shortages and flagging inconsistencies between planned and actual deliveries.",
@@ -98,9 +98,9 @@
     "updatedAt": "2026-09-24T00:00:00.000Z"
   },
   {
-    "id": "P-2.5",
+    "id": "enclave-proposals",
     "title": "Enclave use cases",
-    "torRef": "2.5",
+    "torRef": "Enclave use cases",
     "description": "Enclave has proposed several blockchain applications for SRC and committed development support. These are collected and assessed in month 1 with the same criteria and, where they overlap with the problems above, merged into them rather than run in parallel.",
     "owner": "To be named",
     "hypothesis": "",
@@ -124,9 +124,9 @@
     "updatedAt": "2026-09-24T00:00:00.000Z"
   },
   {
-    "id": "P-2.6",
+    "id": "joint-unicef",
     "title": "Joint SRC and UNICEF Office of Innovation product plan",
-    "torRef": "2.6",
+    "torRef": "Joint SRC and UNICEF Office of Innovation product plan",
     "description": "Candidate joint problems, to be confirmed with UNICEF by month 3: verified field data (a shared proof layer on which both organisations can anchor and verify field submissions), cross-organisation aid tracking (shared traceability of cash and in-kind assistance), and beneficiary-safe digital identity (a privacy-preserving credential that proves eligibility without exposing identity).",
     "owner": "Innovation lead with the UNICEF Office of Innovation",
     "hypothesis": "One joint MVP is built from this list using the validation method proven here and tested with both organisations.",

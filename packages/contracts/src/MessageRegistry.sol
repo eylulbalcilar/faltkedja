@@ -5,7 +5,7 @@ import {FaltkedjaModule} from "./FaltkedjaModule.sol";
 import {RoleIds} from "./RoleIds.sol";
 
 /// @title MessageRegistry
-/// @notice Verified Messages (ToR 2.1). Communicators anchor the hash of an official message
+/// @notice Verified Messages (for the problem of verified crisis communication). Communicators anchor the hash of an official message
 /// on-chain and can revoke it later. Anyone can verify a message by its hash without
 /// contacting SRC. The message text itself never goes on-chain, only its keccak256 hash.
 contract MessageRegistry is FaltkedjaModule {

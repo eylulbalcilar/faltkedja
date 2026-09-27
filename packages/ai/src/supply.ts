@@ -1,4 +1,4 @@
-// AI tasks for Supply Trail (ToR 2.4): flag inconsistencies between the planned route and
+// AI tasks for Supply Trail (for the problem of supply distribution): flag inconsistencies between the planned route and
 // the actual custody chain, and forecast shortages across items. The model sees items,
 // quantities, locations and custody transfers with actor addresses. Nothing about people.
 import { z } from "zod";
