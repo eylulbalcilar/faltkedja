@@ -20,6 +20,7 @@ docs/comparison.md      Criterion 3: today, prototype, measured, conventional al
 docs/field-test.md      Usability test protocol for Verified Messages and Supply Trail, with observation forms
 docs/progress.md        Done, next, open questions, per step
 docs/handover.md        This file
+docs/proposal.md        Technical documentation and project proposal for the Innovation lead: architecture, evidence, teams, roles, resources, roadmap
 ```
 
 ## Tools

@@ -65,9 +65,11 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-24, field test protocol. `docs/field-test.md`: two one hour usability tests a facilitator can run without the Product Owner, Verified Messages with the crisis communication group and Supply Trail with logistics and a partner society, each with a scenario, timed tasks with done criteria, an observation form, post-test questions in the participants' own terms, a pass rule and where every result goes (comparison blanks, progress, portfolio scores for criteria 1 and 7). Test data only; participants recorded by role, never by name.
 
+- 2026-09-27, project proposal. `docs/proposal.md`: technical documentation and project proposal for the Innovation lead. Nine sections: executive summary; what was built against the ToR deliverables; the architecture layer by layer (contracts and their functions, the write path end to end, relayer endpoints, identity layer, AI service, web app, what is on-chain and what is not, security model); evidence (demonstrations, 140 tests, criteria scores, footprint figures read from the counter, the Neuro comparison track, what is not yet covered); data protection and humanitarian principles with a risk table and owners to name; teams, roles and resources in three horizons (close Phase 1, Phase 2 as the ToR describes it, a conditional production track after a go), each role as role plus responsibility with an effort band and marked ToR or new ask, no money figures; roadmap and gates with no-go and reopen conditions; risks and open decisions; annexes (addresses, commands, document map, glossary). Written for delivery as a document and a presentation. Linked from the README and the handover map.
+
 ## Next
 
-- Nothing scheduled. Candidates: filling the comparison's blank tables with the problem owners, a funded sandbox wallet for the Neuro token form, running the field tests in `docs/field-test.md`, naming the role holders, the AI hosting decision.
+- A presentation version of the proposal, if the Product Owner wants it built from the same content. Candidates otherwise: filling the comparison's blank tables with the problem owners, a funded sandbox wallet for the Neuro token form, running the field tests in `docs/field-test.md`, naming the role holders, the AI hosting decision.
 
 ## Open questions
 
