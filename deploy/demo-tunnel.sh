@@ -1,0 +1,32 @@
+#!/bin/bash
+# Shows the platform to someone remote without deploying it: starts the relayer and a
+# production build of the web app on this machine if they are not running, then opens a
+# temporary public address to the web app with Cloudflare's quick tunnel. The address
+# lives as long as this script runs and the laptop is awake. Test network only.
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LOGS="$ROOT/deploy/logs"; mkdir -p "$LOGS"
+
+listening() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
+
+if ! listening 4000; then
+  echo "starting the relayer on port 4000"
+  (cd "$ROOT/packages/relayer" && nohup corepack pnpm dev > "$LOGS/relayer.log" 2>&1 &)
+  sleep 4
+fi
+
+if ! listening 3200; then
+  echo "building and starting the web app on port 3200"
+  (cd "$ROOT/apps/web" && corepack pnpm exec next build > "$LOGS/web-build.log" 2>&1)
+  (cd "$ROOT/apps/web" && nohup corepack pnpm exec next start -p 3200 > "$LOGS/web.log" 2>&1 &)
+  sleep 4
+fi
+
+curl -sf http://localhost:3200/ > /dev/null && echo "web app is up" || { echo "web app did not start, see deploy/logs/web.log"; exit 1; }
+curl -sf http://localhost:4000/health > /dev/null && echo "relayer is up" || { echo "relayer did not start, see deploy/logs/relayer.log"; exit 1; }
+
+echo "keeping the laptop awake while the tunnel runs"
+caffeinate -dims -w $$ &
+
+echo "opening the public address (copy the trycloudflare.com line below)"
+exec cloudflared tunnel --url http://localhost:3200
