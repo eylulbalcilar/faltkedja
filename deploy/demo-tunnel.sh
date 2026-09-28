@@ -1,8 +1,9 @@
 #!/bin/bash
 # Shows the platform to someone remote without deploying it: starts the relayer and a
 # production build of the web app on this machine if they are not running, then opens a
-# temporary public address to the web app with Cloudflare's quick tunnel. The address
-# lives as long as this script runs and the laptop is awake. Test network only.
+# public address to the web app with ngrok, on the account's fixed free domain, so the
+# link stays the same from one run to the next. It lives as long as this script runs and
+# the laptop is awake. Test network only.
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOGS="$ROOT/deploy/logs"; mkdir -p "$LOGS"
@@ -28,5 +29,6 @@ curl -sf http://localhost:4000/health > /dev/null && echo "relayer is up" || { e
 echo "keeping the laptop awake while the tunnel runs"
 caffeinate -dims -w $$ &
 
-echo "opening the public address (copy the trycloudflare.com line below)"
-exec cloudflared tunnel --url http://localhost:3200
+DOMAIN="${DEMO_DOMAIN:-lactational-contrasty-debora.ngrok-free.dev}"
+echo "opening https://$DOMAIN (first visit shows a one-click ngrok notice)"
+exec ngrok http --url="$DOMAIN" 3200

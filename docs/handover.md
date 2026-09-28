@@ -137,7 +137,7 @@ Without deploying anything, run from the repository root:
 ./deploy/demo-tunnel.sh
 ```
 
-It starts the relayer and a production build of the web app if they are not running, keeps the laptop awake, and prints a temporary public address on trycloudflare.com. The address works as long as the script runs; a new run gives a new address. Anyone with the address can read and verify; writing still needs a key that holds a role on the ledger. A container build for a hosted version is in `Dockerfile` and `deploy/start.sh`; it expects a persistent folder at `/data` and the relayer and AI secrets as environment variables.
+It starts the relayer and a production build of the web app if they are not running, keeps the laptop awake, and opens the fixed public address `https://lactational-contrasty-debora.ngrok-free.dev` (the ngrok account's free domain; set `DEMO_DOMAIN` to use another). The address works as long as the script runs. A visitor's first visit shows a one-click ngrok notice. Anyone with the address can read and verify; writing still needs a key that holds a role on the ledger. A container build for a hosted version is in `Dockerfile` and `deploy/start.sh`; it expects a persistent folder at `/data` and the relayer and AI secrets as environment variables.
 
 ## Where to look first
 
