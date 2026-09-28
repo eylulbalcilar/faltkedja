@@ -71,6 +71,8 @@ Source for the weekly update to Melanie. Updated after every step in the order o
 
 - 2026-09-27, proposal rewritten in plain language. Shorter sentences, common words, no padding; the same facts. The wide score table is turned so criteria are rows and problems are columns. Word versions are produced outside the repository for delivery.
 
+- 2026-09-28, dry run of the field test protocol and two fixes. Both tests were run end to end from a second browser with fresh keys (communicator and logistics on one, partner society on the other), every task under its target time, every write confirmed within 10 seconds of the confirm click; results kept outside the repository as a rehearsal, not as evidence. Two defects found and fixed: the Messages list kept showing a revoked message as authentic until reload, because its status is read through a public node that lags a few seconds (the tab now refreshes after a pause and once more later, verified with message R8GV-YABP); the Supply Trail register form kept its values after a confirmed register (it now clears). Also fixed: the dashboard counters overflowed on narrow screens (the strip now wraps and scales its numbers) and the criteria matrix showed entry ids (now titles only). Not testable in the dry run: the low bandwidth task, which needs a phone.
+
 ## Next
 
 - A presentation version of the proposal, if the Product Owner wants it built from the same content. Candidates otherwise: filling the comparison's blank tables with the problem owners, a funded sandbox wallet for the Neuro token form, running the field tests in `docs/field-test.md`, naming the role holders, the AI hosting decision.

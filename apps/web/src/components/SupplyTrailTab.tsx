@@ -140,6 +140,13 @@ export function SupplyTrailTab() {
       const result = await relayer.relay(signed.body);
       setTx({ kind: "confirmed", result });
       const id = pending.id;
+      // Clear the form that was just confirmed so the next entry starts empty.
+      if (pending.action === "register") {
+        setReference("");
+        setDescription("");
+        setQuantity("");
+        setPlan("");
+      }
       setPending(null);
       setReceiver("");
       setLocation("");

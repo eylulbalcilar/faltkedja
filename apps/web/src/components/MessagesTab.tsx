@@ -94,7 +94,11 @@ export function MessagesTab() {
         setFlag(null);
         await recordText(body, lang);
       }
+      // The list reads each message's status from the chain through a public node that can lag
+      // a few seconds behind the confirmed block, so refresh after a short pause and once more later.
+      await new Promise((r) => setTimeout(r, 2000));
       await refresh();
+      setTimeout(() => void refresh(), 6000);
     } catch (e) {
       setTx({ kind: "error", message: e instanceof Error ? e.message : "failed" });
       setPending(null);
