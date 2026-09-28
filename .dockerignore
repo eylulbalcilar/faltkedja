@@ -1,0 +1,19 @@
+# Keep the image to what the two servers need: no local state, secrets, tests or contract toolchain.
+.git
+node_modules
+**/node_modules
+**/.next
+**/dist
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+apps/web/data
+packages/relayer/data
+packages/contracts/lib
+packages/contracts/out
+packages/contracts/cache
+packages/contracts/broadcast
+docs/tor.md
