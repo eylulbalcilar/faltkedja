@@ -30,5 +30,7 @@ echo "keeping the laptop awake while the tunnel runs"
 caffeinate -dims -w $$ &
 
 DOMAIN="${DEMO_DOMAIN:-lactational-contrasty-debora.ngrok-free.dev}"
+# The free domain can be served by one agent at a time, so an earlier agent is stopped first.
+if pgrep -x ngrok > /dev/null; then echo "stopping the ngrok agent already running"; pkill -x ngrok; sleep 2; fi
 echo "opening https://$DOMAIN (first visit shows a one-click ngrok notice)"
 exec ngrok http --url="$DOMAIN" 3200
